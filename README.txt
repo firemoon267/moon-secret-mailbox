@@ -1,0 +1,2 @@
+ROOM 08 LOCAL TEST ONLY
+Extract all files and room08-assets folder into your existing website folder. Open private.html directly in Chrome. No existing rooms are replaced. Reception link integration and authenticated access will be added before publication. Do not publish this test version yet. The laptop and academy are intentionally inactive. The game uses a fixed 6x5 board, five timing difficulties, rotating/discarding the next piece and animated water. Cross and T pieces send water straight when possible, otherwise clockwise; no branching. Progress is not persisted yet.

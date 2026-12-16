@@ -1,0 +1,1 @@
+(async()=>{try{const db=supabase.createClient(MOON_CONFIG.url,MOON_CONFIG.key);const {data,error}=await db.rpc('moon_can_publish');if(error||!data)return;const b=document.createElement('button');b.textContent='Private Writing Desk · مكتب القمر الخاص';b.onclick=()=>location.href='editor.html';document.querySelector('.terminalTabs').append(b)}catch{}})();
