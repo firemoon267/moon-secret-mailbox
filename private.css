@@ -42,3 +42,7 @@ body:has(#game:not([hidden])) header{display:none}.race{width:min(850px,96vw);gr
 #room.scene .hot {background:transparent!important;border:0; padding:0; border-radius:18%; box-shadow:none; animation:none; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation;}
 #room.scene .hot:not(:disabled):hover, #room.scene .hot:not(:disabled):focus-visible {background:transparent!important;border:0;box-shadow:inset 0 0 24px #ffdc8466,0 0 22px #ffdc8477;outline:none;}
 #room.scene .hot:not(:disabled):active {box-shadow:inset 0 0 20px #ffdc8499,0 0 18px #ffdc8477;}
+
+@media (pointer:coarse) and (orientation:landscape) and (max-width:1100px) and (max-height:520px){
+#secretTerminal{width:min(720px,94vw);max-height:calc(100dvh - 12px);padding:8px 20px;font-size:12px}#secretTerminal .terminalMoon{display:none}#terminalTitle{font-size:18px;padding-inline:28px}#terminalTitle small{display:inline;font-size:13px}#terminalTitle small::before{content:' ('}#terminalTitle small::after{content:')'}#terminalProgress{margin:2px 0}#terminalProgress:empty{display:none}.terminalTabs{margin:4px 0;gap:6px}.terminalTabs button,#terminalContent button{padding:4px 10px;margin:0;font-size:12px}#terminalContent>p{margin:4px 0;line-height:1.25}#terminalContent form{grid-template-columns:1fr auto;align-items:end;gap:8px;max-width:480px;margin:6px auto}#terminalContent form::before{display:none}#terminalContent input{margin-top:3px;padding:6px;font-size:16px}#terminalContent form button{min-height:36px}#terminalStatus{margin:3px 0}
+}

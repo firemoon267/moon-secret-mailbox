@@ -28,3 +28,9 @@ h1{font-size:23px}h2{font-size:16px}.moon{font-size:30px}.eyebrow{margin:6px 0}
 input{min-height:44px}button{min-height:48px}
 }
 @media(prefers-reduced-motion:reduce){.star{animation:none}}
+
+/* Final phone login: compact portrait and keyboard-safe focus. */
+@media (pointer:coarse) and (max-width:650px) and (orientation:portrait){
+.scene{background-size:auto 36svh;background-position:56% top;background-image:linear-gradient(180deg,transparent 15%,#080d2422 25%,#080d24 36%),url('grand-entrance.webp')}
+main{padding:27svh 12px 20px}.panel{padding:10px 16px}.moon{font-size:22px}.eyebrow{margin:3px 0}h1{font-size:20px;margin:5px 0}h2{font-size:15px;margin:5px 0}.ornament{margin:3px 0}label{margin:5px 0 3px}input{font-size:16px;scroll-margin-block:20px}button{margin-top:8px}.foot{margin-top:5px}
+}
