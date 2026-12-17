@@ -113,3 +113,52 @@
 
 .gd-entrance-art.revised-lobby .gd-hit:nth-of-type(n+6):nth-of-type(-n+9){font-size:clamp(9px,1.4vw,16px);background:#24314b;border:1px solid #e5c78b;white-space:normal}.gd-entrance-art.revised-lobby .gd-hit.chosen{background:#795b36}
 @media(pointer:coarse) and (orientation:landscape){#game[data-game=memory] .memory-grid.cards:has(>button:nth-child(20)):not(:has(>button:nth-child(21))){--mobile-cols:10;--mobile-rows:2}#game[data-game=memory] .memory-grid.cards:has(>button:nth-child(24)):not(:has(>button:nth-child(25))){--mobile-cols:8;--mobile-rows:3}#game[data-game=memory] .memory-grid.cards:has(>button:nth-child(30)){--mobile-cols:10;--mobile-rows:3}}
+
+@media (pointer:coarse) and (orientation:landscape) and (max-width:1100px) and (max-height:520px){
+#game[data-game][open]{width:98vw;height:98dvh;max-height:98dvh;padding:4px;gap:3px;overflow:hidden}
+#game[data-game][open]>header{min-height:25px;height:auto;display:flex;align-items:center;justify-content:space-between;gap:4px}
+#game[data-game][open]>header h2{font-size:13px;line-height:1.1;margin:0;text-align:left}#game[data-game][open]>header h2 small{display:inline;font-size:.85em;margin-left:4px}#game[data-game][open]>header h2 small:before{content:'('}#game[data-game][open]>header h2 small:after{content:')'}
+#game[data-game][open]>header #close{min-height:25px;padding:2px 7px;font-size:11px}#game[data-game][open]>header #close small{display:inline;font-size:9px}
+#game[data-game][open]:not(.gd-entrance){grid-template-columns:minmax(105px,19%) minmax(0,1fr)}
+#game[data-game][open] .game-companion #reaction{box-sizing:border-box;width:100%;min-height:0;padding:8px 9px 10px;font-size:11px;line-height:1.2;background:#fff5dc;border:1px solid #d4a64b;border-radius:16px;overflow-wrap:anywhere;flex:none;max-height:none}#game[data-game][open] .game-companion #reaction small{font-size:9px;line-height:1.25}#game[data-game][open] .game-companion img{height:min(18dvh,68px)}
+#game[data-game=memory]:has(.memory-grid) #play{justify-content:space-evenly;gap:2px}#game[data-game=memory] .memory-grid.cards{width:min(100%,calc((98dvh - 82px)/var(--mobile-rows)*var(--mobile-cols)*.667));gap:3px}#game[data-game=memory] .memory-status{margin:0;padding:2px;font-size:10px}#game[data-game=memory] .memory-controls button{min-height:25px;padding:2px 6px}
+#game[data-game=dice] .gd-root.constellation{grid-template-columns:minmax(0,1fr) minmax(90px,23%);gap:3px}#game[data-game=dice] .constellation .gd-tools button{min-height:24px;font-size:10px;padding:2px}#game[data-game=dice] .constellation .gd-keys button{height:30px}#game[data-game=dice] .constellation .gd-keys{align-content:end}#game[data-game=dice] .constellation .const-layout{grid-template-columns:minmax(0,1fr) minmax(75px,30%)}
+#game[data-game=dice] .gd-entrance-art.revised-lobby .gd-hit:nth-of-type(n+6):nth-of-type(-n+9){font-size:clamp(6px,1vw,9px);line-height:1;overflow:hidden}#game[data-game=dice] .gd-entrance-art.revised-lobby .gd-hit small{font-size:7px;line-height:1}#game[data-game=dice] .gd-entrance-art{width:min(100%,calc((98dvh - 36px)*1.775))}
+#game[data-game=dice]:has(.gd-tutorial)[open]{grid-template-columns:minmax(105px,19%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}#game[data-game=dice]:has(.gd-tutorial) #play{grid-column:2;grid-row:2;overflow:auto}#game[data-game=dice]:has(.gd-tutorial) .game-companion{grid-column:1;grid-row:2}#game[data-game=dice] .gd-tutorial{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:3px;padding:2px;align-items:center;justify-items:center;overflow:auto}#game[data-game=dice] .gd-tutorial h3{grid-column:1;grid-row:1;font-size:13px;margin:0}#game[data-game=dice] .gd-tutorial p{grid-column:2;grid-row:1/3;font-size:12px;line-height:1.25;margin:0}#game[data-game=dice] .gd-tutorial .gd-demo{grid-column:1;grid-row:2;width:min(100%,calc(98dvh - 105px),210px);max-height:100%}#game[data-game=dice] .gd-tutorial .demo-keys{grid-column:1;grid-row:3;width:100%;max-width:130px}#game[data-game=dice] .gd-tutorial .gd-tools{grid-column:2;grid-row:3;width:100%;max-width:none;display:flex}#game[data-game=dice] .gd-tutorial .gd-tools button{min-height:28px;font-size:10px;padding:2px}#game[data-game=dice]:has(.gd-tutorial) .game-companion #reaction{display:none}
+#game[data-game=puzzle]:has(.jp-board) #play>.panel{font-size:10px;padding:1px}#game[data-game=puzzle]:has(.jp-board) #play>.choices button{min-height:24px;padding:2px;font-size:10px}#game[data-game=puzzle] .jp-viewport{width:min(100%,calc(98dvh - 58px));max-height:100%}#game[data-game=puzzle] .jp-tray{min-height:0;overflow:auto}
+#game[data-game=catch] .cabinet{width:min(100%,calc((98dvh - 65px)*1.5));max-width:750px}
+}
+
+/* Mobile-only final game corrections. */
+.cat-mobile-status{display:none}
+@media (orientation:landscape) and (max-width:1100px) and (max-height:520px){
+#game[data-game=memory] .memory-grid.cards:has(>button:nth-child(20)):not(:has(>button:nth-child(21))){--mobile-cols:7;--mobile-rows:3;--card-w:min( calc((100dvh - 108px)/4.5), calc((100vw - 200px)/7));display:grid;grid-template-columns:repeat(14,minmax(0,1fr));column-gap:0;row-gap:3px;width:calc(7 * var(--card-w));max-width:100%;margin:0 auto;flex:none}
+#game[data-game=memory] .memory-grid.cards:has(>button:nth-child(20)):not(:has(>button:nth-child(21)))>button{grid-column:span 2;width:calc(100% - 3px);justify-self:center;margin:0;min-height:0;aspect-ratio:2/3}
+#game[data-game=memory] .memory-grid.cards:has(>button:nth-child(20)):not(:has(>button:nth-child(21)))>button:nth-child(8){grid-column:2 / span 2}
+#game[data-game=memory] .memory-grid.cards:has(>button:nth-child(20)):not(:has(>button:nth-child(21)))>button:nth-child(14){grid-column:1 / span 2}
+#game[data-game=memory]:has(.memory-grid) #play{justify-content:center;gap:3px}
+#game[data-game=dice] .gd-entrance-art.revised-lobby .gd-hit:nth-of-type(n+6):nth-of-type(-n+9){font-size:clamp(6px,.85vw,8px);line-height:1.05;box-sizing:border-box;padding:0 1px;display:flex;justify-content:center;align-items:center;white-space:nowrap;letter-spacing:-.2px}
+#game[data-game=dice] .gd-entrance-art.revised-lobby .gd-hit:nth-of-type(n+6):nth-of-type(-n+9) small{font-size:6px;line-height:1.05;margin:0;padding:0}
+#game[data-game=catch]:has(.cabinet) #play{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;overflow:hidden;container-type:size}
+#game[data-game=catch] .cat-status{margin:0;padding:2px;font-size:10px;line-height:1.2;flex:none;max-width:100%}
+#game[data-game=catch] .cat-desktop-status{display:none}
+#game[data-game=catch] .cat-mobile-status{display:inline}
+#game[data-game=catch] .cabinet{width:min(100%,calc((100cqh - 30px)*1.5));max-width:750px;flex:none;margin:0 auto}
+}
+
+/* Final mobile constellation layout: board left, stacked clues and controls right. */
+@media (orientation:landscape) and (max-width:1100px) and (max-height:520px){
+#game[data-game=dice] .gd-root.constellation{grid-template-columns:minmax(0,1fr) minmax(0,43%);grid-template-rows:auto minmax(0,1fr) auto auto;gap:4px;container-type:size;align-content:stretch;overflow:hidden}
+#game[data-game=dice] .constellation .const-layout{display:contents}
+#game[data-game=dice] .constellation .const-board{grid-column:1;grid-row:2/5;width:min(100%,calc(100cqh - 36px));max-height:none;align-self:center;justify-self:center}
+#game[data-game=dice] .constellation .gd-active-clues{grid-column:2;grid-row:2;align-self:end;justify-content:flex-start;max-height:100%;overflow:auto;font-size:clamp(10px,1.4vw,12px);line-height:1.2;gap:3px}
+#game[data-game=dice] .constellation .const-legend:empty{display:none}
+#game[data-game=dice] .constellation .gd-keys{grid-column:2;grid-row:3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:none;gap:4px;align-content:start}
+#game[data-game=dice] .constellation .gd-keys button{height:32px;width:100%;margin:0}
+#game[data-game=dice] .constellation .gd-tools{grid-column:2;grid-row:4;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:none;gap:3px;padding-bottom:3px}
+#game[data-game=dice] .constellation .gd-tools button{min-height:30px;font-size:11px;line-height:1.1;padding:2px;margin:0}
+#game[data-game=dice] .constellation .gd-tools button small{font-size:9px;line-height:1.1}
+#game[data-game=dice]:has(.constellation) .game-companion img{height:min(25dvh,100px);width:100%;object-fit:contain}
+#game[data-game=dice]:has(.constellation) .game-companion #reaction{font-size:12px;line-height:1.2;padding:9px 8px}
+#game[data-game=dice]:has(.constellation) .game-companion #reaction small{font-size:10px}
+}
