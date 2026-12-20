@@ -6,40 +6,36 @@
 <base href="../">
 <title>The Reception | الاستقبال</title>
 <link rel="stylesheet" href="bloom/portal-polish.css?v=2">
+<link rel="stylesheet" href="bloom/reception-refine.css?v=3">
 </head>
 <body class="reception-page">
 <p id="loading" role="status">Checking your key…<span lang="ar" dir="rtl">جارٍ التحقق من مفتاحك…</span></p>
 <main id="room" class="reception-scene" hidden>
   <header class="reception-head">
-    <a class="small-control mail-control" href="bloom/welcome.html?keepsake=1" aria-label="First Delivery · أول رسالة"><span class="control-symbol" aria-hidden="true">✉</span><span>First letter<span lang="ar" dir="rtl">أول رسالة</span></span></a>
+    <a class="small-control mail-control" href="bloom/welcome.html?keepsake=1" aria-label="First Delivery · أول رسالة"><span class="control-symbol" aria-hidden="true">✉︎</span><span>First letter<span lang="ar" dir="rtl">أول رسالة</span></span></a>
     <h1>The Reception<span lang="ar" dir="rtl">الاستقبال</span></h1>
-    <button class="small-control lock-control" id="exit" type="button"><span class="control-symbol" aria-hidden="true">↪</span><span>Lock door<span lang="ar" dir="rtl">أغلق الباب</span></span></button>
+    <button class="small-control lock-control" id="exit" type="button"><span class="control-symbol" aria-hidden="true">↪︎</span><span>Lock door<span lang="ar" dir="rtl">أغلق الباب</span></span></button>
   </header>
   <div class="portal" aria-label="Room portal · بوابة الغرف">
     <a id="mirror" class="mirror" href="bloom/surprise.html" aria-label="Enter The Surprise Room · ادخل غرفة المفاجآت">
       <span class="mirror-glass"><img id="destination-art" src="bloom/assets/drawers.webp" alt=""><span class="magic-shine" aria-hidden="true"></span></span>
-      <span class="destination-label"><span id="destination-en">The Surprise Room</span><span id="destination-ar" lang="ar" dir="rtl">غرفة المفاجآت</span><span class="portal-affordance" aria-hidden="true">✧</span></span>
+      <span class="destination-label"><span id="destination-en">The Surprise Room</span><span id="destination-ar" lang="ar" dir="rtl">غرفة المفاجآت</span></span>
     </a>
     <button id="prev" class="portal-arrow prev" aria-label="Previous room · الغرفة السابقة"><span aria-hidden="true">‹</span></button>
     <button id="next" class="portal-arrow next" aria-label="Next room · الغرفة التالية"><span aria-hidden="true">›</span></button>
     <div class="room-dots" id="room-dots" aria-hidden="true"></div>
     <p id="portal-announcement" class="sr-only" aria-live="polite"></p>
   </div>
-  <button id="directory-button" type="button" aria-label="Room directory · دليل الغرف"><span>Rooms<span lang="ar" dir="rtl">الغرف</span></span></button>
   <section class="ghost-host">
     <button id="ghost-button" type="button" aria-label="Talk to Ghost · تحدث مع غوست"><img id="cat" src="bloom/assets/ghost-2.webp" alt="Ghost · غوست"></button>
     <div class="ghost-speech" aria-live="polite"><p id="english"></p><p id="arabic" lang="ar" dir="rtl"></p></div>
   </section>
   <footer><a href="privacy.html">Privacy <span lang="ar" dir="rtl">الخصوصية</span></a><p id="notice" role="status"></p></footer>
-  <dialog id="directory">
-    <header><h2>Choose a room<span lang="ar" dir="rtl">اختر غرفة</span></h2><button id="directory-close" aria-label="Close · إغلاق">×</button></header>
-    <div id="directory-rooms"></div>
-    <p class="directory-note">Other rooms retain their original interiors for now.<span lang="ar" dir="rtl">تحتفظ الغرف الأخرى بتصميمها الأصلي حاليًا.</span></p>
-  </dialog>
+
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="bloom/reception.js?v=2"></script>
+<script src="bloom/reception.js?v=3"></script>
 <script src="bloom/track.js"></script>
 </body>
 </html>

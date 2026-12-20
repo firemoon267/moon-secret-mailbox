@@ -32,17 +32,9 @@ function selectRoom(i){
   $('destination-ar').textContent=r.ar;
   $('portal-announcement').textContent=r.en+' · '+r.ar;
   $('room-dots').querySelectorAll('i').forEach((dot,n)=>dot.classList.toggle('active',n===current));
-  $('directory-rooms').querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-current',n===current?'true':'false'));
 }
-function buildDirectory(){
-  rooms.forEach((r,i)=>{
-    const b=document.createElement('button'),en=document.createElement('span'),ar=document.createElement('span');
-    b.type='button';en.textContent=r.en;ar.textContent=r.ar;ar.lang='ar';ar.dir='rtl';en.append(ar);b.append(en);
-    const caret=document.createElement('span');caret.className='dir-caret';caret.textContent='›';caret.setAttribute('aria-hidden','true');b.append(caret);
-    b.addEventListener('click',()=>{selectRoom(i);$('directory').close();$('mirror').focus({preventScroll:true});});
-    $('directory-rooms').append(b);
-    $('room-dots').append(document.createElement('i'));
-  });
+function buildDots(){
+  rooms.forEach(()=>$('room-dots').append(document.createElement('i')));
 }
 function lock(){location.replace(root('index.html'));}
 async function init(){
@@ -57,13 +49,10 @@ async function init(){
       if(saved!==null&&/^\d+$/.test(saved)&&Number(saved)<rooms.length)current=Number(saved);
       last=Number(localStorage.getItem('moon-last-greeting')??-1);
     }catch{}
-    buildDirectory();selectRoom(current);greet();idle();
+    buildDots();selectRoom(current);greet();idle();
     $('loading').hidden=true;$('room').hidden=false;
     $('prev').addEventListener('click',()=>selectRoom(current-1));
     $('next').addEventListener('click',()=>selectRoom(current+1));
-    $('directory-button').addEventListener('click',()=>$('directory').showModal());
-    $('directory-close').addEventListener('click',()=>$('directory').close());
-    $('directory').addEventListener('click',e=>{if(e.target===$('directory'))$('directory').close();});
     $('ghost-button').addEventListener('click',()=>{greet();idle();});
     $('mirror').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();selectRoom(current+(e.key==='ArrowRight'?1:-1));}});
     $('mirror').addEventListener('touchstart',e=>{swipeX=e.changedTouches[0].clientX;},{passive:true});
