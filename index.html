@@ -1,1 +1,19 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Choose your world | اختر عالمك</title><link rel="stylesheet" href="bloom/bloom.css?v=1"></head><body class="worlds"><main class="world-stage scene-frame"><h1>Choose your world<span lang="ar" dir="rtl">اختر عالمك</span></h1><nav class="world-choices" aria-label="Choose your world · اختر عالمك"><a class="world-choice classic" data-world="classic" href="classic-login.html"><strong>Midnight Aurora<span lang="ar" dir="rtl">الشفق الليلي</span></strong><small>Original world<span lang="ar" dir="rtl">العالم الأصلي</span></small></a><a class="world-choice bloom" data-world="bloom" href="bloom/login.html"><strong>Moon in Bloom<span lang="ar" dir="rtl">القمر المتفتح</span></strong><small>Portrait world<span lang="ar" dir="rtl">عالم الشاشة العمودية</span></small></a></nav></main><script>document.querySelectorAll('[data-world]').forEach(a=>a.addEventListener('click',()=>sessionStorage.setItem('moon-world',a.dataset.world)));</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Choose your world | اختر عالمك</title>
+<link rel="stylesheet" href="bloom/portal-polish.css?v=2">
+</head>
+<body class="world-page">
+<main class="world-stage">
+  <h1>Choose your world<span lang="ar" dir="rtl">اختر عالمك</span></h1>
+  <nav aria-label="Choose your world · اختر عالمك">
+    <a class="gateway gateway-night" data-world="classic" href="classic-login.html"><span class="nameplate">Midnight Aurora<span lang="ar" dir="rtl">الشفق الليلي</span></span></a>
+    <a class="gateway gateway-bloom" data-world="bloom" href="bloom/login.html"><span class="nameplate">Moon in Bloom<span lang="ar" dir="rtl">القمر المتفتح</span></span></a>
+  </nav>
+</main>
+<script>document.querySelectorAll('[data-world]').forEach(a=>a.addEventListener('click',()=>{try{sessionStorage.setItem('moon-world',a.dataset.world)}catch{}}));</script>
+</body>
+</html>
