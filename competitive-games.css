@@ -1,0 +1,113 @@
+/* Room 07 / Room 08 competitive update. Loaded after prior mobile rules. */
+#game[data-game=memory][open] {
+  width:min(98vw,1100px);height:min(96dvh,780px);max-height:96dvh;
+  grid-template-columns:minmax(90px,19%) minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr);overflow:hidden;padding:8px;gap:8px;
+}
+#game[data-game=memory][open]>header {min-height:28px;padding:0}
+#game[data-game=memory][open] #play {
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  min-height:0;min-width:0;overflow:auto;container-type:size;gap:6px;padding:0;
+}
+#game[data-game=memory][open] .game-companion{max-height:100%;min-height:0}
+#game[data-game=memory][open] .game-companion #reaction {
+  box-sizing:border-box;min-height:0;background:#fff5dc;border:1px solid #d4a64b;
+  border-radius:16px;padding:10px 9px;font-size:clamp(10px,1.2vw,15px);line-height:1.2;
+}
+#game[data-game=memory][open] .game-companion img {height:min(20dvh,130px);width:100%}
+#game[data-game=memory][open] .memory-v2-menu{
+  width:min(100%,680px);display:grid;gap:10px;justify-items:stretch;
+}
+.memory-v2-menu h3,.shared-board h3{font-size:clamp(16px,2.3vw,24px);margin:0;text-align:center}
+.memory-v2-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.memory-v2-choices button{padding:10px 6px;font-size:clamp(13px,2vw,19px);margin:0}
+.memory-mode-info{display:block;border-top:1px solid #bd985744;margin-top:5px;padding-top:5px;font-size:.75em}
+.memory-mode-info small{font-size:.85em;margin-top:2px}
+.memory-board-button{margin:0;justify-self:center;min-width:55%;padding:7px}
+#game[data-game=memory][data-memory-screen=playing] #play{overflow:hidden;gap:4px}
+#game[data-game=memory] .memory-grid.cards.v2{
+  --cw:min(110px,calc((100cqw - (var(--v2-cols) - 1) * 3px) / var(--v2-cols)),calc((100cqh - 74px - (var(--v2-rows) - 1) * 3px) / var(--v2-rows) / 1.5));
+  width:auto;max-width:none;display:grid;grid-template-columns:repeat(var(--v2-cols),var(--cw));
+  grid-template-rows:repeat(var(--v2-rows),calc(var(--cw) * 1.5));
+  gap:3px;margin:0 auto;flex:none;
+}
+#game[data-game=memory] .memory-grid.cards.v2>button{
+  width:100%;height:100%;min-height:0;min-width:0;margin:0;padding:0;border-radius:5px;
+  grid-column:auto;grid-row:auto;aspect-ratio:auto;transition:none;
+}
+#game[data-game=memory] .memory-grid.cards.v2>button:disabled{opacity:1}
+#game[data-game=memory] .memory-grid.cards.v2>button img{object-fit:cover}
+#game[data-game=memory] .memory-grid.cards.v2>button.face-up{animation:none}
+#game[data-game=memory] .memory-grid.cards.v2>button.matched{filter:brightness(1.13);box-shadow:inset 0 0 10px gold;border-color:#ffe5a2}
+#game[data-game=memory] .memory-status.memory-v2-status{
+  width:100%;max-width:none;margin:0;padding:3px 4px;font-size:clamp(11px,1.6vw,16px);line-height:1.05;flex:none;
+}
+#game[data-game=memory] .memory-v2-status small{margin:2px 0 0;font-size:.77em}
+#game[data-game=memory] .memory-controls.v2-controls{margin:0;gap:5px;flex:none;flex-wrap:nowrap}
+#game[data-game=memory] .memory-controls.v2-controls button{padding:4px 9px;min-height:30px;line-height:1.05}
+#game[data-game=memory] .memory-controls.v2-controls small{margin-top:2px}
+.competitive-result{
+  box-sizing:border-box;width:min(100%,680px);max-height:100%;min-height:0;
+  border:1px solid #c9a65f;border-radius:18px;
+  background:radial-gradient(ellipse at 50% 36%,#38244b,#191127 75%);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:clamp(8px,2.4dvh,22px);gap:clamp(3px,1.2dvh,10px);color:#ffe8b5;
+  text-align:center;
+}
+.competitive-difficulty{margin:0!important;font-size:clamp(19px,4dvh,34px)!important;line-height:1.1;text-transform:uppercase;color:#ffe4a3}
+.competitive-player{font-size:clamp(12px,2.8dvh,20px);line-height:1.12}
+.competitive-time{font-size:clamp(42px,13dvh,86px);font-weight:bold;line-height:.98;letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:#ffe09a;text-shadow:0 0 22px #ffc45a55}
+.competitive-time-label{font-size:clamp(11px,2.7dvh,16px);line-height:1.05;color:#dac8aa}
+.competitive-award{font-size:clamp(12px,3dvh,20px);line-height:1.1;color:#f5d28f}
+.competitive-award.new-record{color:#ffdf83;text-shadow:0 0 12px #e6b75588}
+.competitive-result small{font-size:.72em;line-height:1.12;margin:2px 0 0;display:block;letter-spacing:0}
+.competitive-actions{width:100%;display:flex;align-items:stretch;justify-content:center;gap:5px;margin-top:4px}
+.competitive-actions button{flex:1;min-width:0;margin:0;padding:6px 4px;font-size:clamp(10px,2.8dvh,15px);line-height:1.1;min-height:34px}
+.shared-board{width:min(100%,680px);min-width:0;display:flex;flex-direction:column;gap:5px;text-align:center;color:#ffe8b5}
+.shared-board-status{font-size:clamp(10px,2.5dvh,14px);margin:0;line-height:1.1;color:#dfcba8}
+.shared-board-status small,.shared-board small{display:block;margin:2px 0 0;line-height:1.1}
+.shared-board-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #a78c57;border-radius:12px;overflow:hidden;table-layout:fixed;background:#21182f}
+.shared-board-table th,.shared-board-table td{padding:clamp(3px,1.15dvh,9px) 3px;text-align:center;font-size:clamp(11px,2.75dvh,17px);line-height:1.08;border-bottom:1px solid #ad8b543b;font-variant-numeric:tabular-nums}
+.shared-board-table thead{background:#47345b;color:#ffe2a4}
+.shared-board-table tbody th{font-weight:normal;color:#f1dbb3}
+.shared-board-table th small{font-size:.73em}
+.shared-board-table tr:last-child td,.shared-board-table tbody tr:last-child th{border-bottom:0}
+.shared-board-table .record-holder{color:#ffe18e;font-weight:bold;background:#ad85421c}
+.shared-board-actions{display:flex;justify-content:center;gap:8px}
+.shared-board-actions button{min-width:95px;padding:4px 10px;font-size:clamp(11px,2.7dvh,15px);line-height:1.1;min-height:30px}
+#pipeBoard[hidden],#result[hidden],#entrymenu[hidden]{display:none!important}
+#pipeBoard{position:fixed;inset:0;z-index:30;background:#0e091de8;display:grid;place-items:center;padding:7px}
+#pipeBoardContent{width:min(700px,95vw);max-height:96dvh;overflow:auto;padding:10px 14px;display:grid;justify-items:center}
+.pipe-menu-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:6px}
+.entrycard .pipe-menu-actions #playMoon,.entrycard .pipe-menu-actions button{width:100%;margin:0;padding:6px;font-size:14px}
+#result{padding:8px}
+#result .pipe-result-v2{
+  width:min(850px,96vw);max-height:95dvh;overflow:auto;
+  display:grid;grid-template-columns:minmax(90px,24%) minmax(0,1fr);
+  gap:10px;align-items:center;padding:clamp(8px,2dvh,20px);
+}
+.pipe-result-ghost{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.pipe-result-ghost .cloud{font-size:clamp(10px,2.7dvh,14px);padding:8px;border-radius:12px;line-height:1.15}
+.pipe-result-ghost img{width:100%;max-height:min(26dvh,140px);object-fit:contain}
+#result .competitive-result{border:0;padding:4px;background:transparent}
+#again{background:#634084;border-color:#f0cd78}
+@media(orientation:landscape) and (max-height:520px){
+  #game[data-game=memory][open]{padding:4px;gap:4px;grid-template-columns:minmax(90px,18%) minmax(0,1fr)}
+  #game[data-game=memory][open] #play{gap:4px}
+  #game[data-game=memory][open] .game-companion #reaction{font-size:10px;padding:7px 5px}
+  #game[data-game=memory][open] .game-companion #reaction small{font-size:9px}
+  .memory-v2-menu{gap:6px!important}.memory-v2-choices{gap:5px}
+  .memory-v2-choices button{padding:6px 4px}
+  .memory-mode-info{padding-top:3px;margin-top:3px}
+  .competitive-result{width:min(100%,600px);padding:8px}
+  .competitive-actions button{min-height:38px}
+}
+@media(orientation:portrait) and (max-width:600px){
+  #game[data-game=memory][open]{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto}
+  #game[data-game=memory][open] #play{grid-column:1;grid-row:2}
+  #game[data-game=memory][open] .game-companion{grid-column:1;grid-row:3;flex-direction:row}
+  #game[data-game=memory][open] .game-companion img{width:55px;height:55px}
+  #game[data-game=memory][open] .game-companion #reaction{width:auto;flex:1}
+  #result .pipe-result-v2{grid-template-columns:1fr;gap:5px}
+  .pipe-result-ghost img{max-height:70px}
+}
