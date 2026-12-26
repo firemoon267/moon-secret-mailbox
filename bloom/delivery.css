@@ -1,0 +1,157 @@
+/* Only Moon in Bloom loads this stylesheet. The four activities use the existing delivery.js. */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:light;--ink:#354a40;--muted:#665a49;--gold:#b49254;--paper:#fffaf1;--line:#cdb994}
+html,body{margin:0;min-height:100%;background:#eee8db}
+body{color:var(--ink);font:15px Georgia,"Times New Roman",serif;overflow-x:hidden}
+button,a,input,textarea,summary{-webkit-tap-highlight-color:transparent}
+button,a,summary{touch-action:manipulation}
+button{font:inherit;cursor:pointer}
+button:disabled{cursor:default;opacity:.5}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #886b36;outline-offset:3px}
+small{display:block;font-size:.78em;line-height:1.35}
+[lang=ar]{font-family:Tahoma,Arial,sans-serif;line-height:1.5}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#loading{width:min(90%,320px);margin:28px auto;padding:14px;text-align:center;border:1px solid var(--line);background:var(--paper);border-radius:14px}
+#loading a{display:block;margin:12px auto 0;color:var(--ink)}
+.scene{width:min(100%,480px);height:100dvh;min-height:580px;position:relative;margin:auto;isolation:isolate;overflow:hidden}
+.backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+@media(min-width:650px){.scene{width:min(100%,calc(100dvh * .49));min-height:580px}}
+@media(orientation:landscape) and (max-height:600px){.scene{width:min(100%,390px);height:780px;min-height:780px}}
+.room-head{position:absolute;z-index:5;top:max(1.5%,env(safe-area-inset-top));left:3%;right:3%;display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:start;gap:3px;text-align:center}
+.room-head h1{font:600 clamp(14px,4.1vw,19px)/1.08 Georgia,serif;color:#294c3d;margin:5px 0 0;text-shadow:0 1px 2px #fff,0 0 7px #fff7e6,0 0 12px #fff7e6;background:radial-gradient(ellipse,#fff8eac9,transparent 76%);padding:1px 0}
+.room-head h1 small{font:11px/1.3 Tahoma,Arial,sans-serif;margin-top:3px}
+.back{display:block;justify-self:start;padding:7px 5px;min-width:59px;min-height:44px;font-size:10px;line-height:1.05;text-decoration:none;color:#3c5141;background:#fffaf0ed;border:1px solid #c8b28b;border-radius:11px;box-shadow:0 2px 6px #86693a28}
+.back span{font-size:14px;line-height:.8}
+.back small{font-size:9px;margin-top:3px}
+.postal-clock{position:absolute;left:37.8%;top:11.85%;width:24.4%;height:3.05%;display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:nowrap;color:#665332;text-align:center;line-height:1.08;font-variant-numeric:tabular-nums;pointer-events:none}
+#clock{font:bold clamp(8px,2.65vw,12px)/1.05 Georgia,serif}
+#short-date{font:clamp(7px,2.2vw,10px)/1.2 Tahoma,Arial,sans-serif;margin-top:2px}
+
+/* Hit areas align with the four illustrated objects, not the entire furniture or room. */
+.hotspot{position:absolute;z-index:3;border:0;background:transparent;padding:0;isolation:isolate;border-radius:16%;color:#395444}
+.hotspot.mission{left:5%;top:31%;width:45%;height:20%}
+.hotspot.weather{left:64%;top:25%;width:31%;height:25%}
+.hotspot.nonsense{left:3%;top:51.5%;width:42%;height:19.8%}
+.hotspot.archives{left:55.5%;top:51.2%;width:43%;height:21.2%}
+
+
+
+.hotspot:focus-visible{outline:2px dashed #997737;outline-offset:2px}
+
+.dust{position:absolute;inset:7% 3% 26%;pointer-events:none;filter:drop-shadow(0 0 4px #f6b83d);background:
+radial-gradient(circle at 17% 20%,#fffdf0 0 1px,#d6a247 1.4px 2px,transparent 3px),
+radial-gradient(circle at 83% 12%,#fff9d6 0 1.4px,#d6a247 2px,transparent 3.5px),
+radial-gradient(circle at 27% 70%,#fffbe4 0 1px,#e0ad50 1.7px,transparent 3px),
+radial-gradient(circle at 75% 55%,#fffbe4 0 1px,#e0ad50 2px,transparent 3px),
+radial-gradient(circle at 6% 51%,#fffbe4 0 1px,#d6a247 1.4px 2.4px,transparent 3.5px),
+radial-gradient(circle at 94% 81%,#fffbe4 0 1px,#d6a247 1.4px 2px,transparent 3.5px);
+animation:dust-float 4s ease-in-out infinite}
+.dust::before,.dust::after{content:'✦';position:absolute;font-size:16px;color:#fffbe1;text-shadow:0 0 1px #b27c22,0 0 6px #dbad4f;animation:star-twinkle 2.8s infinite}
+.dust::before{top:13%;left:22%}.dust::after{right:6%;bottom:12%;font-size:12px;animation-delay:-1.4s}
+.weather .dust,.archives .dust{animation-delay:-1s}.nonsense .dust{animation-delay:-2s}
+@keyframes dust-float{0%,100%{transform:translateY(3px);opacity:.68}50%{transform:translateY(-5px);opacity:1}}
+@keyframes star-twinkle{0%,100%{transform:scale(.65);opacity:.65}50%{transform:scale(1.05);opacity:1}}
+.courier{position:absolute;z-index:4;left:50%;bottom:13%;transform:translateX(-50%);height:15.8%;width:37%;object-fit:contain;object-position:center bottom;pointer-events:none;filter:drop-shadow(0 4px 2px #987b4f33)}
+.ghost-host{position:absolute;z-index:4;left:9%;right:9%;bottom:max(1.7%,env(safe-area-inset-bottom));min-height:8.9%;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.bubble{position:relative;width:100%;max-width:370px;background:#fffaf1ed;color:#354a40;border:1px solid #c7b18b;border-radius:13px;padding:6px 10px;font:clamp(11px,3.15vw,14px)/1.25 Georgia,serif;text-align:center;box-shadow:0 2px 8px #a3845b29;overflow-wrap:anywhere}
+.bubble::before{content:'';position:absolute;top:-6px;left:calc(50% - 5px);width:10px;height:10px;border-top:1px solid #c7b18b;border-left:1px solid #c7b18b;transform:rotate(45deg);background:#fffaf1}
+.bubble p{margin:0}
+.bubble p[lang=ar]{font:clamp(10px,2.8vw,12px)/1.45 Tahoma,Arial,sans-serif;margin-top:3px;color:#415247}
+
+/* All four activities use one scrollable, keyboard-safe native dialog. */
+#contents{position:fixed;top:calc(var(--vv-top,0px) + var(--vv-height,100dvh)/2);bottom:auto;left:0;right:0;transform:translateY(-50%);margin:0 auto;width:min(calc(100% - 24px),440px);max-width:calc(100% - 24px);max-height:calc(var(--vv-height,100dvh) - max(28px,env(safe-area-inset-top) + env(safe-area-inset-bottom) + 16px));overflow:auto;overscroll-behavior:contain;border:1px solid #c4a46e;border-radius:16px;padding:14px 15px 17px;background:linear-gradient(145deg,#fffdf5,#f3e8d0);color:#3b473d;box-shadow:0 12px 50px #38413255;scrollbar-width:thin;scrollbar-color:#bea57a transparent;font:14px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;overflow-wrap:anywhere}
+#contents::backdrop{background:#28392e63;backdrop-filter:blur(3px)}
+#contents[data-kind="1"]{background:linear-gradient(145deg,#f9fcfa,#e5edf3);border-color:#aac0c8}
+#contents[data-kind="2"]{background:linear-gradient(150deg,#fff9ec,#f5ead7);border-color:#c4a46e}
+#contents[data-kind="3"]{background:linear-gradient(145deg,#fbfdf6,#e4eddf);border-color:#a9b99d}
+#close{position:sticky;float:right;top:0;z-index:5;display:grid;place-items:center;width:42px;height:42px;background:#fffaf3;border:1px solid #c6b08a;border-radius:50%;color:#405442;font:27px/1 Arial,sans-serif;box-shadow:0 2px 5px #75603b28;margin:-2px -3px 4px 7px;padding:0}
+#contents article{min-width:0}
+#contents h2{font:600 21px/1.16 Georgia,serif;color:#415746;padding:3px 48px 10px 0;margin:0 0 10px;border-bottom:1px solid #bcaa8666}
+#contents h2 small{font:13px/1.4 Tahoma,Arial,sans-serif;margin-top:4px}
+#contents p{margin:7px 0}
+#contents small{font-size:12px}
+.delivery-reset{font:11px/1.35 system-ui;color:#746b56}
+.delivery-reset small{font-size:11px!important;margin-top:2px}
+#mission{background:#fffdf6;border:1px solid #cbb48a99;border-radius:10px;padding:10px 12px;margin:11px 0;color:#4d4a37}
+#mission p{font:600 17px/1.4 Georgia,serif}
+#mission p[lang=ar]{font:14px/1.6 Tahoma,Arial,sans-serif;margin-top:7px}
+.mission-note{font-size:12px;color:#5e5a4b;background:#fffdf668;border-radius:8px;padding:7px 9px}
+.mission-note small{margin-top:3px}
+#mission-form{display:grid;gap:7px;margin-top:13px;min-width:0}
+#mission-form label{display:block;font-weight:600;font-size:13px;margin-top:5px}
+#mission-form label small{font-weight:400}
+#mission-form textarea{width:100%;min-width:0;min-height:92px;resize:vertical;font:16px/1.45 system-ui;color:#354a40;background:#fffefa;border:1px solid #c5af85;border-radius:9px;padding:10px}
+#mission-form input{font:13px system-ui;min-width:0;width:100%;color:#405442;min-height:44px}
+#mission-form input::file-selector-button{border:1px solid #c4b18b;border-radius:8px;background:#fffdf6;color:#405442;padding:8px 9px;margin-right:6px;font:inherit;min-height:40px}
+#mission-form button,#mission-history button{border:1px solid #9ba68a;border-radius:10px;background:#e7efdf;color:#334b3a;font:600 13px/1.3 system-ui;padding:8px 12px;min-height:44px}
+#mission-form button small,#mission-history button small{font-size:11px;font-weight:400;margin-top:2px}
+#mission-form #mission-send{background:#536e56;color:#fffdf5;border-color:#536e56;margin-top:4px}
+#mission-preview,#mission-history img{display:block;width:auto;max-width:100%;max-height:220px;object-fit:contain;border:1px solid #b5ad93;border-radius:8px;margin:5px auto}
+#mission-status{color:#465e48;font-size:13px;padding:7px 9px;background:#fffdf5;border-radius:8px}
+#mission-status:empty{display:none}
+
+/* Light, animated fictional forecast. */
+.wx-intro{font:12px/1.45 system-ui;color:#53626b;margin-bottom:10px}
+.wx-intro small{margin-top:3px}
+#weather{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;color:#344c5a}
+.wx-hero{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);align-items:center;overflow:hidden;border:1px solid #a8bdc6;border-radius:12px;background:linear-gradient(135deg,#d3e9ef,#f5f7f8);min-height:116px}
+.wx-sky{position:relative;overflow:hidden;min-height:116px;display:grid;place-items:center}
+.wx-icon{font-size:47px;z-index:1;filter:drop-shadow(0 0 12px #f4d58ba0)}
+.wx-heading{text-align:center;padding:9px 10px 9px 0}
+.wx-heading>.wx-en:first-child{font:600 19px/1.18 Georgia,serif}
+.wx-en{font-size:14px;line-height:1.4}
+.wx-ar{font:13px/1.5 Tahoma,Arial,sans-serif;margin-top:3px}
+.wx-temp{display:block;color:#355c6e;font:600 28px/1.12 Georgia,serif;margin:6px 0 3px}
+.wx-heading .wx-temp~div{font-size:11px}
+.wx-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.wx-bottom{display:grid;gap:8px}
+.wx-metric,.wx-panel,.wx-copy{padding:10px 11px;border:1px solid #b4c7ce;border-radius:10px;background:#fffdf8d9;min-width:0}
+.wx-metric .wx-en,.wx-metric .wx-ar{font-size:11px}
+.wx-metric strong{display:block;font:600 23px/1.2 Georgia,serif;color:#476a79;margin:7px 0 5px}
+.wx-label{color:#456172;font-weight:700;margin-bottom:5px}
+.wx-label .wx-en,.wx-label .wx-ar{font-size:12px}
+.wx-bar{height:5px;border-radius:5px;overflow:hidden;background:#dbe4e8}
+.wx-bar span{display:block;height:100%;background:linear-gradient(90deg,#7ba6bc,#adbf9b);border-radius:5px}
+.wx-particle{position:absolute;left:calc(5% + var(--i)*8%);top:calc(7% + var(--i)*7%);width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 4px #c5a55a;animation:wx-twinkle 3s infinite alternate;animation-delay:calc(var(--i)*-.3s)}
+#weather[data-sky="sun"] .wx-hero{background:linear-gradient(135deg,#f9e7b1,#e0f2f6)}
+#weather[data-sky="cloud"] .wx-hero{background:linear-gradient(135deg,#d1dee8,#e8f2f7)}
+#weather[data-sky="night"] .wx-hero{background:linear-gradient(135deg,#314b70,#687f9e);color:#fff9e9}
+#weather[data-sky="night"] .wx-temp{color:#fff1b7}
+#weather[data-sky="rain"] .wx-hero,#weather[data-sky="storm"] .wx-hero{background:linear-gradient(135deg,#d2dce9,#aebed1);color:#263c55}
+#weather[data-sky="rain"] .wx-particle,#weather[data-sky="storm"] .wx-particle{height:14px;width:2px;background:#7fa5ca;top:-20px;animation:wx-rain 1.5s linear infinite;animation-delay:calc(var(--i)*-.19s)}
+#weather[data-sky="snow"] .wx-particle{width:5px;height:5px;background:white;top:-10px;animation:wx-rain 4s linear infinite;animation-delay:calc(var(--i)*-.31s)}
+#weather[data-sky="cloud"] .wx-particle{width:27px;height:12px;background:#fff8;box-shadow:none;filter:blur(4px);animation:wx-drift 5s ease-in-out infinite alternate}
+@keyframes wx-rain{to{transform:translate(-15px,150px)}}@keyframes wx-twinkle{from{opacity:.35}to{opacity:1}}@keyframes wx-drift{to{transform:translateX(24px)}}
+
+/* Newspaper and expandable archive. */
+.gazette-masthead{font:600 18px/1.1 Georgia,serif;color:#775930;text-align:center;border-bottom:3px double #bca06b;padding:2px 44px 9px 0;margin:0 0 9px}
+.gazette-masthead small{margin-top:4px}
+#contents[data-kind="2"] h2{clear:both;padding-right:0;font-size:19px;color:#6e5337;text-align:center}
+.gazette{display:grid;gap:10px;color:#554532;text-align:center}
+.gazette [lang=ar]{margin-top:5px}
+.gazette-opening,.gazette-footer{font-size:12px;font-style:italic;color:#775930}
+.gazette-story{font:600 17px/1.45 Georgia,serif;padding:13px 4px;border-block:3px double #bca06b}
+.gazette-story [lang=ar]{font:14px/1.6 Tahoma,Arial,sans-serif}
+.gazette-label{font:600 13px/1.4 Georgia,serif;color:#7a5b30}
+.gazette-comment{background:#fffaf0;border:1px solid #c6ae83;border-radius:9px;padding:10px;font-size:14px}
+.gazette-footer{border-top:1px solid #cbb68f;padding-top:8px}
+#mission-count{background:#fdfef6;border:1px solid #bccbb3;padding:11px;border-radius:11px;text-align:center;font-weight:600;color:#476348}
+#mission-count small{font-weight:400}
+#mission-stamps{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+#mission-stamps:empty{display:none}
+#mission-stamps .stamp{border:1px solid #c3ab74;border-radius:14px;color:#73552b;background:#fff9df;padding:4px 8px;font:600 13px/1.3 Georgia,serif}
+#mission-history{display:grid;gap:8px}
+#mission-history details{min-width:0;background:#fffefa;border:1px solid #becab1;border-radius:10px;padding:9px 11px;color:#354b3b}
+#mission-history summary{padding:4px 0;cursor:pointer;font-size:14px;font-weight:600;min-height:36px}
+#mission-history p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;margin:8px 0}
+#mission-history p[lang=ar]{font-family:Tahoma,Arial,sans-serif}
+#mission-history .archive-prompt{color:#62745e;border-bottom:1px solid #dbe3d5;padding-bottom:8px}
+#mission-history button{display:block;margin-top:8px;width:100%}
+.admin-preview{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;align-items:center;margin-top:13px;padding-top:9px;border-top:1px dashed #bfae88}
+.admin-preview button{min-height:44px!important;padding:5px 9px!important;border-color:#bbaa88!important;color:#4e593d!important;background:#fffaf1!important;font-size:12px!important}
+.admin-preview button small{font-size:10px!important}
+.admin-preview>small{width:100%;text-align:center;font-size:11px!important}
+#contents[data-kind="3"] .admin-preview{display:none}
+@media(max-width:360px){.room-head{grid-template-columns:58px minmax(0,1fr) 58px}.room-head h1{font-size:14px}.ghost-host{left:6%;right:6%}#contents{padding:12px}#contents h2{font-size:19px}.wx-metric,.wx-panel,.wx-copy{padding:8px}.wx-heading>.wx-en:first-child{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.dust,.dust::before,.dust::after,.wx-particle{animation:none!important}*{scroll-behavior:auto!important}}

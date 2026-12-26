@@ -1,12 +1,12 @@
 /* The existing auth/session and original room routes are retained. Only navigation presentation changes. */
 const rooms=[
-  {en:'The Secret Mailbox',ar:'صندوق الرسائل السرية',href:'mailbox.html',art:'portal-3.webp'},
-  {en:'Emergency Mood Rescue',ar:'قسم إنقاذ المزاج',href:'mood.html',art:'portal-4.webp'},
-  {en:'The Hug Station',ar:'محطة الأحضان',href:'hug.html',art:'portal-5.webp'},
-  {en:'The Surprise Room',ar:'غرفة المفاجآت',href:'bloom/surprise.html',art:'bloom/assets/drawers.webp'},
-  {en:'The Nonsense Department',ar:'قسم السخافة',href:'nonsense.html',art:'portal-7.webp'},
-  {en:'Moon’s Private Room',ar:'غرفة القمر الخاصة',href:'private.html',art:'portal-8.webp'},
-  {en:'Daily Delivery Station',ar:'محطة البريد اليومي',href:'delivery.html',art:'portal-9.webp'}
+  {en:'The Secret Mailbox',ar:'صندوق الرسائل السرية',href:'bloom/mailbox.html',art:'bloom/assets/mirror-mailbox.webp'},
+  {en:'Emergency Mood Rescue',ar:'قسم إنقاذ المزاج',href:'bloom/mood.html',art:'bloom/assets/mirror-clinic.webp'},
+  {en:'The Hug Station',ar:'محطة الأحضان',href:'bloom/hug.html',art:'bloom/assets/mirror-hug.webp'},
+  {en:'The Surprise Room',ar:'غرفة المفاجآت',href:'bloom/surprise.html',art:'bloom/assets/mirror-surprise.webp'},
+  {en:'The Nonsense Department',ar:'قسم السخافة',href:'bloom/nonsense.html',art:'bloom/assets/mirror-nonsense.webp'},
+  {en:'Moon’s Private Room',ar:'غرفة القمر الخاصة',href:'bloom/private.html',art:'bloom/assets/mirror-private.webp'},
+  {en:'Daily Delivery Station',ar:'محطة البريد اليومي',href:'bloom/delivery.html',art:'bloom/assets/mirror-delivery.webp'}
 ];
 const greetings=[
  ['Finally! My favourite source of overtime.','أخيرًا! مصدري المفضل للعمل الإضافي.',2],
@@ -17,7 +17,7 @@ const greetings=[
 ];
 const $=id=>document.getElementById(id);
 const root=path=>new URL(path,document.baseURI).href;
-let current=3,last=-1,timer,client,swipeX=null,suppressClick=false;
+let current=0,last=-1,timer,client,swipeX=null,suppressClick=false;
 function speak(g){$('english').textContent=g[0];$('arabic').textContent=g[1];$('cat').src=root('bloom/assets/ghost-'+g[2]+'.webp');}
 function greet(){const choices=greetings.map((_,i)=>i).filter(i=>i!==last);last=choices[Math.floor(Math.random()*choices.length)];try{localStorage.setItem('moon-last-greeting',last)}catch{}speak(greetings[last]);}
 function idle(){clearTimeout(timer);timer=setTimeout(()=>speak(['Still deciding? I charge by the nap.','ما زلت تفكر؟ أحتسب أجري بالقيلولة.',3]),35000);}
@@ -36,13 +36,14 @@ function selectRoom(i){
 function buildDots(){
   rooms.forEach(()=>$('room-dots').append(document.createElement('i')));
 }
-function lock(){location.replace(root('index.html'));}
+function lock(){try{sessionStorage.removeItem('bloom-destination')}catch{}location.replace(root('index.html'));}
 async function init(){
   try{
     client=window.supabase.createClient(window.MOON_CONFIG.url,window.MOON_CONFIG.key,{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true}});
     const {data,error}=await client.auth.getUser();
     if(error||!data.user){lock();return;}
-    client.auth.onAuthStateChange((event,session)=>{if(!session&&event==='SIGNED_OUT')lock();});
+    window.BloomAtmosphere?.setAccount(data.user.id);
+    client.auth.onAuthStateChange((event,session)=>{if(!session&&event==='SIGNED_OUT'){window.BloomAtmosphere?.setAccount(null);lock();}});
     try{
       sessionStorage.setItem('moon-world','bloom');
       const saved=sessionStorage.getItem('bloom-destination');
@@ -50,6 +51,8 @@ async function init(){
       last=Number(localStorage.getItem('moon-last-greeting')??-1);
     }catch{}
     buildDots();selectRoom(current);greet();idle();
+    // Warm the seven small sprites so the mirror changes without a loading pause.
+    rooms.forEach(r=>{if(r!==rooms[current]){const preview=new Image();preview.src=root(r.art);}});
     $('loading').hidden=true;$('room').hidden=false;
     $('prev').addEventListener('click',()=>selectRoom(current-1));
     $('next').addEventListener('click',()=>selectRoom(current+1));

@@ -1,0 +1,244 @@
+/* Moon in Bloom only: no selectors or assets shared with Midnight Aurora. */
+:root{color-scheme:light;--ink:#4b4840;--muted:#67546d;--gold:#cbaa74;--paper:#fffaf0;--pink:#f5e4e6;--sage:#e1ebd8;--lav:#e9e2f3;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:#eae3e3}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;overflow:hidden}button,a{font:inherit;color:inherit;touch-action:manipulation}button{cursor:pointer;border:1px solid #c7b18b;border-radius:10px;background:linear-gradient(145deg,#fffaf3,#f0e8f1);padding:7px 9px;line-height:1.14;min-width:0}button:disabled{opacity:.5;cursor:default}button:focus-visible,a:focus-visible{outline:2px solid #8663ab;outline-offset:3px}small{display:block;font-size:.79em;line-height:1.2;color:#625064;margin-top:3px}a{text-decoration:none}h1,h2,h3,p{margin:0}h1,h2,h3{text-align:center}img{max-width:100%}[hidden]{display:none!important}#loading{margin:20px;text-align:center}#room{position:relative;height:100dvh;width:min(100vw,65dvh);margin:auto;container-type:inline-size;isolation:isolate}#scene{position:absolute;inset:0;overflow:hidden}.room-art{position:absolute;width:100%;height:100%;object-fit:fill;inset:0;pointer-events:none}#room>header{position:absolute;inset:1.5% 3% auto;display:grid;grid-template-columns:1fr minmax(0,2.5fr) 1fr;align-items:start;text-align:center;gap:4px;z-index:5}#room>header h1{font-size:clamp(13px,4.35cqw,22px);line-height:1.12;text-shadow:0 1px 4px #fff,0 1px 8px #fff;background:#fff9edb8;border-radius:9px;padding:4px 1px}#room>header a,#room>header button{background:#fffaf0e6;border:1px solid #c9b48d;border-radius:9px;padding:5px 3px;font-size:clamp(9px,2.7cqw,13px);min-height:39px;display:block}#stations{position:absolute;inset:0}.game-sphere{position:absolute;width:28.5%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;background:transparent;box-shadow:none;padding:1.5%;min-width:44px;min-height:44px;isolation:isolate}.game-sphere img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 6px #82654045);transition:transform .2s}.game-sphere:hover img,.game-sphere:focus-visible img{transform:scale(1.05)}.fairy-dust{position:absolute;inset:0;pointer-events:none;color:#fff3ae;filter:drop-shadow(0 0 4px #d59839);font-size:clamp(9px,3.3cqw,18px)}.fairy-dust b{position:absolute;animation:twinkle 3s ease-in-out infinite}.fairy-dust b:nth-child(1){left:7%;top:17%}.fairy-dust b:nth-child(2){right:5%;top:35%;animation-delay:-1s}.fairy-dust b:nth-child(3){left:45%;bottom:5%;animation-delay:-2s}@keyframes twinkle{0%,100%{opacity:.34;transform:translateY(3px) scale(.65)}50%{opacity:1;transform:translateY(-4px) scale(1.12)}}.host{position:absolute;left:10%;right:9%;bottom:8.5%;display:flex;align-items:center;gap:2%;pointer-events:none}.host #ghostTap{width:35%;flex:none;aspect-ratio:1;border:0;padding:0;background:transparent;pointer-events:auto}.host img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 3px #8f764f40)}#speech,#reaction{background:#fffcf2f2;border:1px solid #cbb88e;color:var(--ink);border-radius:13px;padding:8px;font-size:clamp(11px,3.15cqw,15px);line-height:1.25;overflow-wrap:anywhere}#speech{flex:1}#speech small,#reaction small{color:#57445f}
+/* Game shell uses the actual visual viewport and safe areas. */
+#game{margin:auto;border:1px solid var(--gold);border-radius:17px;padding:clamp(5px,1.6vw,12px);width:min(98vw,1000px);height:min(96dvh,880px);max-width:none;max-height:none;color:var(--ink);background:linear-gradient(160deg,#fffaf0,#f0e7f3 58%,#e8efdf);overflow:hidden;box-shadow:0 10px 55px #6e4b6250;box-sizing:border-box}#game::backdrop{background:#55465e69;backdrop-filter:blur(4px)}#game[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:6px}#game>header{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0 2px;min-height:35px}#game h2{font-size:clamp(15px,3.7vw,22px);font-weight:normal;text-align:left}#game>header button{padding:3px 9px;min-width:40px;font-size:16px}#game>header button small{font-size:10px;margin:0}#play{min-height:0;min-width:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:8px;padding:3px;overscroll-behavior:contain;scrollbar-width:thin}#play>button{width:min(100%,330px)}.game-companion{display:flex;align-items:center;gap:6px;min-width:0;min-height:0;max-height:86px}.game-companion img{width:62px;height:62px;object-fit:contain;flex:none}.game-companion #reaction{flex:1;min-width:0;font-size:12px;max-height:76px;overflow:auto;padding:6px 7px;line-height:1.16}.panel,.gd-status{background:#fffaf2;border:1px solid #d4be98;border-radius:10px;padding:7px;text-align:center;font-size:14px;width:100%;line-height:1.2}.choices{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;width:100%}.choices button{flex:1 1 100px;max-width:240px;min-height:39px;font-size:13px}.chosen,.selected,.memory-primary{background:linear-gradient(145deg,#dceacc,#f9e8be);border-color:#a39153;box-shadow:inset 0 0 0 1px #fff6ce}.memory-v2-menu{width:min(100%,600px);display:grid;gap:12px}.memory-v2-menu h3,.shared-board h3{font-size:19px;font-weight:normal}.memory-v2-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.memory-v2-choices button{padding:10px 5px;font-size:15px}.memory-mode-info{display:block;font-size:11px;border-top:1px solid #cbb88e55;padding-top:5px;margin-top:5px}.memory-board-button{justify-self:center;padding:8px 18px}.memory-status{padding:4px;font-size:12px}.memory-status small{margin-top:1px}#game[data-game=memory][data-memory-screen=playing] #play{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;gap:4px;padding:0;align-items:stretch}.memory-board-space{width:100%;height:100%;min-height:0;min-width:0;display:flex;justify-content:center;align-items:center;overflow:hidden}.memory-grid.cards.v2{--cw:20px;display:grid;grid-template-columns:repeat(var(--v2-cols),var(--cw));grid-template-rows:repeat(var(--v2-rows),calc(var(--cw)*1.5));gap:3px;flex:none}.memory-grid button{border:1px solid #c9af7c;padding:0;min-height:0;min-width:0;border-radius:5px;overflow:hidden;display:block;width:100%;height:100%}.memory-grid button img{display:block;width:100%;height:100%;object-fit:cover}.memory-grid button:disabled{opacity:1}.memory-grid button.matched{filter:brightness(1.13);border:2px solid #d9b453;box-shadow:0 0 5px #dab55b}.memory-controls{display:flex;gap:7px;justify-content:center;align-items:center}.memory-controls button{min-height:35px;padding:4px 10px;font-size:12px}.competitive-result{background:radial-gradient(ellipse,#fff9e4,#e8e0ef);border:1px solid #d1b27a;border-radius:17px;padding:clamp(10px,2dvh,22px);width:min(100%,640px);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.competitive-difficulty{font-size:clamp(19px,4dvh,30px);color:#77604a}.round-orientation{font-size:12px;color:#665673}.competitive-time{font-size:clamp(42px,12dvh,75px);line-height:.95;color:#866332;font-variant-numeric:tabular-nums}.competitive-time-label,.competitive-player,.competitive-award{font-size:14px}.new-record{color:#87621d;font-weight:bold}.competitive-actions{display:flex;gap:5px;width:100%;justify-content:center}.competitive-actions button{flex:1;min-width:0;padding:5px 3px;font-size:12px}.shared-board{width:100%;text-align:center;display:flex;flex-direction:column;gap:6px}.shared-board-status{font-size:12px}.shared-board-table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;background:#fff9ee;border:1px solid #d0b98e}.shared-board-table th,.shared-board-table td{padding:6px 3px;border-bottom:1px solid #d0b98e66;overflow-wrap:anywhere}.shared-board-table thead{background:#e6dded}.record-holder{font-weight:bold;background:#eee4bc;color:#76571c}.shared-board-actions{display:flex;justify-content:center;gap:6px}
+/* Catch: identical six targets, responsive arrangement. */
+#game[data-game=catch] #play:has(.cabinet){display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}.cat-status{font-size:12px}.cat-mobile-status{display:none}.cabinet{align-self:center;justify-self:center;width:min(100%,420px);height:min(100%,520px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:10px;padding:14px;border:2px solid #d1b37d;border-radius:24px;background:linear-gradient(145deg,#f7e7e2,#e1d7ee);box-shadow:inset 0 0 15px #fff8e8}.cabinet button{display:grid;place-items:center;width:100%;height:100%;min-height:0;padding:6px;background:radial-gradient(ellipse,#aa8baa,#745d85 58%,#e1bf91 63%,#f7e4b6 68%,#b89abe 76%);border:1px solid #c0a16c;border-radius:50%;overflow:hidden;position:relative}.cabinet button img{height:100%;width:100%;object-fit:contain;max-height:100%;pointer-events:none}.cabinet button:disabled{opacity:.75}
+/* Jigsaw: the tray scrolls independently of the board. */
+.jp-gallery{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.jp-gallery button{min-height:70px}.jp-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.jp-controls button{font-size:11px;padding:4px 2px;min-height:32px}.jp-controls button small{font-size:9px;margin-top:1px}
+#game[data-game=puzzle] #play:has(.jp-board){display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:5px;overflow:hidden;container-type:size}.jp-viewport{min-width:0;min-height:0;width:min(100%,calc(100cqh - 165px));aspect-ratio:1;max-height:100%;justify-self:center;align-self:center;overflow:auto;border:1px solid #c3a674;border-radius:8px;background:#f3eced;touch-action:pan-x pan-y;overscroll-behavior:contain}.jp-board{display:block;width:100%;max-width:none;height:auto;aspect-ratio:1}.jp-tray{display:flex;flex-wrap:nowrap;gap:5px;width:100%;height:77px;min-height:77px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding:3px;border:1px solid #d1ba91;background:#fffaf2;border-radius:9px;touch-action:pan-x}.jp-tray button{flex:0 0 67px;height:65px;display:grid;place-items:center;padding:0}.jp-tray button small:empty{display:none}.jp-tray canvas{width:100%;height:100%}.jp-tray button.selected{outline:2px solid #9d6ab5;outline-offset:-2px}
+/* Ghostdoku: flexible lobby and board, touch-friendly controls. */
+.gd-lobby{width:min(100%,600px);display:grid;gap:7px}.gd-menu-section{background:#fffcf3b0;border:1px solid #dac7a5;border-radius:10px;padding:6px;display:grid;gap:4px}.gd-menu-section p{font-size:13px;text-align:center}.gd-menu-section p small{margin-top:1px}.gd-menu-section .choices{flex-wrap:nowrap}.gd-menu-section button{font-size:12px;padding:5px 2px;min-height:36px;flex:1}.gd-menu-section button small:empty{display:none}.gd-level{flex:1;align-self:center;text-align:center;font-size:16px}.gd-lobby-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.gd-lobby-actions button{font-size:12px;min-height:39px}
+.gd-root{width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px}.gd-status{font-size:12px}.gd-frame{width:min(100%,420px);border:2px solid #c9a972;background:#e7d3b7;border-radius:9px;padding:3px}.gd-grid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:repeat(var(--n),minmax(0,1fr));aspect-ratio:1;width:100%;gap:0;background:#c3a38a}.gd-cell{border:1px solid #baa78a;border-radius:0;background:#fff9ef;color:#554465;padding:0;min-height:0;min-width:0;aspect-ratio:1;font-size:clamp(13px,5vw,23px);display:grid;place-items:center;line-height:1;position:relative;overflow:hidden}.gd-cell.given{font-weight:bold;color:#564935;background:#e8dfcc}.gd-cell.selected,.gd-cell.gd-focus{box-shadow:inset 0 0 0 2px #9d70b6;background:#f4e4fc}.gd-cell.wrong,.gd-cell.gd-bad{background:#f8d0d5;color:#922843}.gd-cell.gd-good{box-shadow:inset 0 0 0 2px #81a267}.gd-notes{font-size:.5em;color:#685679;line-height:1.1;white-space:normal}.gd-cell img,.gd-notes img{max-width:90%;max-height:90%;object-fit:contain}.gd-notes img{width:25%}.gd-keys,.gd-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;width:100%}.gd-keys button{flex:1 1 30px;max-width:56px;min-height:35px;font-size:19px;padding:3px;display:grid;place-items:center}.gd-keys img{width:30px;height:30px;object-fit:contain}.gd-tools button{flex:1 1 56px;min-height:36px;font-size:11px;padding:3px}.gd-tools small{font-size:9px}.gd-drag{position:fixed;z-index:9999;transform:translate(-50%,-50%);width:42px;height:42px;pointer-events:none}.gd-drag img{width:100%;height:100%;object-fit:contain}
+.const-layout{display:flex;flex-direction:column;align-items:center;gap:5px;width:100%}.const-board{width:min(100%,420px);aspect-ratio:1;display:grid;grid-template-columns:repeat(calc(var(--n) + 1),minmax(0,1fr));grid-template-rows:repeat(calc(var(--n) + 1),minmax(0,1fr));gap:0;border:1px solid #c5ab81;border-radius:6px;padding:2px;background:#fff9ee}.const-board .gd-cell{font-size:16px}.const-count{display:grid;place-items:center;font-size:10px;text-align:center;line-height:1.1;color:#6f5169}.const-count img{width:13px;max-height:13px;object-fit:contain}.const-count.red{color:#b32545}.const-legend:empty{display:none}.const-legend,.gd-active-clues,.const-rules{width:100%;font-size:11px;line-height:1.15;color:#5a485f}.gd-active-clues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.gd-active-clues strong{grid-column:1/-1;text-align:center}.gd-active-clues>div,.const-rules{padding:4px;background:#fffcf5;border:1px solid #d5c1a0;border-radius:6px}.const-rules p{margin:3px 0}.const-legend img,.gd-active-clues img{width:14px;height:14px;object-fit:contain;vertical-align:middle}.gd-tutorial{display:flex;flex-direction:column;align-items:center;gap:7px;width:100%;text-align:center}.gd-tutorial p{font-size:13px;line-height:1.2}.gd-tutorial h3{font-size:17px}.gd-demo{width:min(100%,210px);aspect-ratio:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr)}.gd-demo button{border-radius:0;padding:0;font-size:21px;display:grid;place-items:center}.gd-demo img{max-width:80%;max-height:80%;object-fit:contain}.demo-target{outline:3px solid #b6984d;outline-offset:-3px}.demo-keys button{touch-action:none}.gd-tutorial .gd-good{box-shadow:inset 0 0 0 3px #8bb37b}.gd-tutorial .gd-bad{box-shadow:inset 0 0 0 3px #c75d76}
+/* Landscape game play always uses the full width even though the room art remains portrait. */
+@media(orientation:landscape){#room{width:min(100vw,56.3dvh)}#game[open]{grid-template-columns:minmax(85px,18%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:5px}#game>header{grid-column:1/-1}#play{grid-column:2;grid-row:2}#game .game-companion{grid-column:1;grid-row:2;align-self:center;display:flex;flex-direction:column;max-height:none;gap:4px}#game .game-companion img{width:100%;height:min(24dvh,115px)}#game .game-companion #reaction{max-height:40dvh;flex:0 1 auto;font-size:11px;text-align:center}.cabinet{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));width:min(100%,650px);height:100%;max-height:410px}.gd-root:not(.constellation){display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,35%);grid-template-rows:auto 1fr 1fr;container-type:inline-size;align-items:center}.gd-status{grid-column:1/-1}.gd-frame{grid-column:1;grid-row:2/4;width:min(100%,calc(87dvh - 77px));justify-self:center}.gd-root:not(.constellation) .gd-keys{grid-column:2;grid-row:2;align-self:end}.gd-root:not(.constellation) .gd-tools{grid-column:2;grid-row:3;align-self:start}.gd-root.constellation{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,42%);grid-template-rows:auto auto auto auto;align-content:start}.constellation .const-layout{display:contents}.constellation .const-board{grid-column:1;grid-row:2/5;width:min(100%,calc(87dvh - 77px));justify-self:center}.constellation .gd-active-clues,.constellation .const-legend,.constellation .const-rules{grid-column:2}.constellation .gd-keys,.constellation .gd-tools{grid-column:2}.constellation .gd-keys button{min-height:30px;touch-action:none}.gd-lobby{gap:4px}.gd-menu-section{padding:3px;gap:2px}.gd-menu-section p small{display:inline;margin-left:5px}.gd-menu-section button{min-height:28px;padding:2px}.gd-lobby-actions{grid-template-columns:repeat(4,minmax(0,1fr))}.gd-lobby-actions button{min-height:32px;font-size:11px}.gd-tutorial{display:grid;grid-template-columns:1fr 1fr;align-items:center}.gd-tutorial h3,.gd-tutorial p{grid-column:1/-1}.gd-demo{grid-column:1;grid-row:3/5;width:min(100%,calc(85dvh - 115px))}.gd-tutorial .gd-keys,.gd-tutorial .gd-tools{grid-column:2}
+#game[data-game=puzzle] #play:has(.jp-board){grid-template-columns:minmax(0,1fr) minmax(112px,29%);grid-template-rows:auto minmax(0,1fr) auto;gap:4px}.jp-viewport{grid-column:1;grid-row:2/4;width:min(100%,calc(100cqh - 38px));max-height:100%;align-self:center}.jp-controls{grid-column:2;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr));align-self:start;overflow:auto;max-height:100%;gap:3px}.jp-tray{grid-column:2;grid-row:3;height:74px;min-height:74px}.jp-tray button{flex-basis:64px;height:62px}#game[data-game=puzzle] #play>.panel{grid-column:1/-1;padding:3px;font-size:11px}.competitive-result{gap:4px;padding:6px}.competitive-actions button{min-height:30px}.memory-controls button{min-height:28px}.memory-v2-menu{gap:6px}.memory-v2-choices button{padding:6px 4px}.memory-mode-info{margin-top:2px;padding-top:2px}.shared-board-table td,.shared-board-table th{padding:3px}.shared-board{gap:3px}}
+@media(max-height:740px) and (orientation:portrait){#game .game-companion img{width:47px;height:47px}#game .game-companion #reaction{font-size:11px;max-height:57px}.gd-status,.panel{font-size:12px}.gd-root{gap:4px}.gd-frame,.const-board{width:min(100%,calc(100dvh - 235px))}.gd-keys button,.gd-tools button{min-height:30px}.gd-lobby{gap:4px}.gd-menu-section{padding:4px}}
+@media(prefers-reduced-motion:reduce){.fairy-dust b{animation:none}.game-sphere img{transition:none}}
+/* Measure the actual remaining board slot, including wrapping controls and browser chrome. */
+.jp-board-space{min-width:0;min-height:0;width:100%;height:100%;display:grid;place-items:center;overflow:hidden}
+.jp-board-space .jp-viewport{width:100%;height:100%;max-width:100%;max-height:100%;aspect-ratio:1;align-self:center;justify-self:center}
+@media(orientation:landscape){.jp-board-space{grid-column:1;grid-row:2/4}}
+
+/* PHASE 4 POLISH. Full-width board slots prevent intrinsic-content collapse.
+   These rules apply only to Moon in Bloom's Nonsense Department. */
+#game[data-game=memory][data-memory-screen=playing] #play,
+#game[data-game=catch] #play:has(.enchanted-garden){
+  grid-template-columns:minmax(0,1fr);
+  justify-content:stretch;justify-items:stretch;
+  width:100%;min-width:0;min-height:0;
+}
+#game[data-game=memory][data-memory-screen=playing] #play{
+  grid-template-rows:auto minmax(0,1fr) auto;gap:4px;
+}
+.memory-board-space{width:100%;min-width:0;min-height:0;align-self:stretch;justify-self:stretch;contain:size layout}
+.memory-grid.cards.v2{margin:0 auto;gap:3px}
+#game[data-game=memory] .memory-status{width:100%;max-width:none;margin:0;font-variant-numeric:tabular-nums}
+#game[data-game=memory] .memory-controls{gap:6px;justify-content:center}
+#game[data-game=memory] .memory-controls button{min-height:33px}
+@media(orientation:portrait){
+ #game[data-game=memory][open]{gap:4px;padding:5px;width:99vw;height:98dvh}
+ #game[data-game=memory] .game-companion{max-height:62px}
+ #game[data-game=memory] .game-companion img{width:46px;height:46px}
+ #game[data-game=memory] .game-companion #reaction{max-height:57px;font-size:11px}
+}
+@media(orientation:landscape){
+ #game[data-game=memory][data-memory-screen=playing] #play{grid-template-columns:minmax(0,1fr)}
+}
+/* Enchanted garden: the six pots are permanent and independent of live targets. */
+#game[data-game=catch] #play:has(.enchanted-garden){
+ grid-template-rows:auto minmax(0,1fr);gap:6px;overflow:hidden;
+}
+#game[data-game=catch] .cat-status{width:100%;max-width:none;min-height:44px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+#game[data-game=catch] .enchanted-garden{
+ width:100%;max-width:440px;height:100%;max-height:585px;
+ min-width:0;min-height:0;align-self:center;justify-self:center;
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));
+ gap:5px;padding:8px;border:1px solid #baa575;border-radius:18px;
+ background:
+ radial-gradient(ellipse at 15% 13%,#fff3d6a8 0,transparent 30%),
+ radial-gradient(ellipse at 90% 25%,#e5c7eaa8 0,transparent 28%),
+ repeating-linear-gradient(0deg,#d5e2c53b 0 1px,transparent 1px 18px),
+ linear-gradient(165deg,#f4e6d7,#f8f1e5 45%,#dde9cf);
+ box-shadow:inset 0 0 18px #fff9e4;
+}
+#game[data-game=catch] .garden-pot{
+ position:relative;display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:none;
+ padding:0;border:0;border-radius:12px;overflow:hidden;background:transparent;
+ box-shadow:none;isolation:isolate;touch-action:manipulation;opacity:1;
+}
+#game[data-game=catch] .garden-pot:disabled{opacity:1;cursor:default}
+#game[data-game=catch] .garden-pot:active:not(:disabled){transform:scale(.98)}
+.garden-pot .pot-art{
+ position:absolute;z-index:2;bottom:1%;left:50%;transform:translateX(-50%);
+ width:94%;height:62%;object-fit:contain;object-position:center bottom;
+ filter:drop-shadow(0 3px 3px #8a78553d);pointer-events:none;
+}
+.garden-pot .pot-target{
+ z-index:1;position:absolute;left:50%;top:0;width:88%;height:67%;transform:translateX(-50%);
+ display:flex;align-items:flex-end;justify-content:center;pointer-events:none;
+}
+.garden-pot .pot-target img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:center bottom;animation:peekIn .16s ease-out}
+@keyframes peekIn{from{transform:translateY(24%);opacity:.35}to{transform:translateY(0);opacity:1}}
+.garden-pot[data-target=gold] .pot-target{filter:drop-shadow(0 0 7px #e7b14e) drop-shadow(0 0 4px #ffe997)}
+.garden-pot[data-target=gold]::after{content:'✧';font-size:23px;position:absolute;z-index:4;top:5%;right:8%;color:#bb8b20;text-shadow:0 0 8px #ffdf83;animation:twinkle 1s ease-in-out infinite;pointer-events:none}
+.pot-petals{position:absolute;z-index:4;inset:0;pointer-events:none;overflow:hidden}
+.pot-petals i{position:absolute;left:50%;top:43%;font-style:normal;font-size:18px;color:#cd8ca3;opacity:0}
+.pot-petals i:nth-child(1){--px:-42px;--py:-48px;color:#d3aa55}
+.pot-petals i:nth-child(2){--px:40px;--py:-45px}
+.pot-petals i:nth-child(3){--px:-24px;--py:-67px;color:#d3aa55}
+.pot-petals i:nth-child(4){--px:28px;--py:-72px;color:#c2a4db}
+.caught .pot-petals i{animation:petalBurst .47s ease-out both}
+@keyframes petalBurst{0%{transform:translate(0,0) scale(.6);opacity:1}100%{transform:translate(var(--px),var(--py)) scale(.85);opacity:0}}
+@media(orientation:landscape){
+ #game[data-game=catch] .enchanted-garden{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));max-width:650px;max-height:410px}
+ #game[data-game=catch] .cat-status{min-height:32px;padding:2px}
+}
+@media(prefers-reduced-motion:reduce){.garden-pot .pot-target img,.caught .pot-petals i,.garden-pot[data-target=gold]::after{animation:none}}
+/* Free Sudoku/Ghostdoku lobby and simple one-moon rules. */
+.free-lobby{width:min(100%,450px);gap:10px}
+.free-lobby .gd-difficulties{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.free-lobby .gd-difficulties button{width:100%;max-width:none;padding:7px 4px}
+.gd-size{display:block;font-size:11px;color:#776653;margin-top:4px}
+.gd-best{text-align:center;font-size:13px}
+.free-lobby .gd-lobby-actions{display:flex;flex-wrap:wrap;justify-content:center}
+.free-lobby .gd-lobby-actions button{flex:1 1 110px;max-width:220px}
+.gd-root.simple-moons .const-board{
+ grid-template-columns:repeat(var(--n),minmax(0,1fr));
+ grid-template-rows:repeat(var(--n),minmax(0,1fr));border:2px solid #a18b9b;
+ padding:0;overflow:hidden;width:min(100%,420px);
+}
+.simple-moons .gd-cell{font-size:clamp(14px,4.7vw,24px);border-color:#a48f9e8c;box-shadow:none}
+.simple-moons .gd-cell.given{font-weight:bold;color:#766675}
+.simple-moons .gd-cell.given img{opacity:.85}
+.simple-moons .gd-cell.selected{outline:2px solid #a679b7;outline-offset:-2px}
+.simple-moons .gd-cell.gd-bad{outline:3px solid #b74965;outline-offset:-3px}
+.gd-active-clues.moon-rules{display:grid;grid-template-columns:1fr 1fr;gap:4px;text-align:center;font-size:11px}
+.gd-active-clues.moon-rules>div:last-child{grid-column:1/-1}
+.moon-tools button{font-size:13px;max-width:170px;flex:1 1 110px;padding:5px}
+.moon-tools button small{font-size:10px}
+.gd-tutorial .moon-tools button{max-width:160px}
+@media(orientation:landscape){
+ .free-lobby{gap:4px}
+ .free-lobby .gd-difficulties{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .free-lobby .gd-difficulties button{padding:2px}
+ .gd-root.simple-moons{grid-template-columns:minmax(0,1fr) minmax(134px,40%);grid-template-rows:auto auto auto auto;align-items:center}
+ .gd-root.simple-moons .const-board{grid-column:1;grid-row:2/5;width:min(100%,calc(87dvh - 77px))}
+ .simple-moons .moon-rules{grid-column:2;grid-row:2;grid-template-columns:1fr}
+ .simple-moons .moon-rules>div:last-child{grid-column:1}
+ .simple-moons .moon-tools{grid-column:2;grid-row:3;align-self:center}
+ .simple-moons .gd-tools{grid-column:2;grid-row:4;align-self:start}
+ .moon-tools button{min-height:28px;font-size:11px;flex:1 1 65px}
+}
+/* Jigsaw controls are compact; the tray sits directly below the measured board. */
+#game[data-game=puzzle] #play:has(.jp-board){grid-template-columns:minmax(0,1fr);justify-content:stretch;justify-items:stretch;gap:4px}
+.jp-controls{grid-template-columns:repeat(3,minmax(0,1fr))}
+.jp-controls button{width:100%;max-width:none;padding:3px 2px;min-height:31px}
+.jp-board-space{contain:size layout;place-items:end center}
+.jp-board-space .jp-viewport{align-self:end}
+.jp-tray{height:80px;min-height:80px}
+.jp-tray button{height:69px;flex-basis:70px}
+@media(orientation:landscape){
+ #game[data-game=puzzle] #play:has(.jp-board){grid-template-columns:minmax(0,1fr) minmax(112px,29%);grid-template-rows:auto minmax(0,1fr) auto}
+ .jp-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .jp-tray{height:70px;min-height:70px}
+ .jp-tray button{height:59px;flex-basis:60px}
+ .jp-board-space{place-items:center}
+ .jp-board-space .jp-viewport{align-self:center}
+}
+
+/* Phase 4 responsive revision — only the Bloom Nonsense game dialog. */
+#game[data-game=memory] .memory-grid.cards.v2{gap:var(--card-gap,3px)}
+#game[data-game=memory] .memory-grid button{min-width:0;min-height:0}
+@media(orientation:landscape){
+ #game[data-game=memory][open],#game[data-game=dice][open]{
+  width:99vw;height:98dvh;max-width:1000px;max-height:880px;padding:5px;gap:4px;
+  grid-template-columns:minmax(72px,13%) minmax(0,1fr)
+ }
+ #game[data-game=memory] .game-companion img,#game[data-game=dice] .game-companion img{height:min(20dvh,94px)}
+ #game[data-game=memory] .game-companion #reaction,#game[data-game=dice] .game-companion #reaction{font-size:10px;padding:5px;max-height:34dvh}
+ #game[data-game=memory] .memory-controls button{min-height:30px;padding:3px 7px}
+}
+
+/* Allocate the board's exact leftover height instead of estimating from screen height. */
+#game[data-game=dice] #play:has(.fit-puzzle){
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+ align-items:stretch;justify-items:stretch;justify-content:stretch;
+ min-width:0;min-height:0;overflow:hidden;padding:0;gap:0
+}
+#game[data-game=dice] .gd-root.fit-puzzle{
+ display:grid;width:100%;height:100%;min-width:0;min-height:0;
+ grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;
+ gap:5px;align-items:stretch;align-content:stretch
+}
+#game[data-game=dice] .fit-puzzle .gd-status{grid-column:1/-1;grid-row:1;padding:4px;font-variant-numeric:tabular-nums}
+#game[data-game=dice] .gd-board-space{
+ grid-column:1;grid-row:2;display:grid;place-items:center;
+ min-width:0;min-height:0;width:100%;height:100%;contain:size layout;overflow:hidden
+}
+#game[data-game=dice] .fit-puzzle .gd-frame,#game[data-game=dice] .fit-puzzle .const-board{
+ grid-column:auto;grid-row:auto;max-width:100%;max-height:100%;min-width:0;min-height:0;
+ width:100%;height:100%;aspect-ratio:1;align-self:center;justify-self:center
+}
+#game[data-game=dice] .fit-puzzle .gd-grid{width:100%;height:100%;min-width:0;min-height:0}
+#game[data-game=dice] .fit-puzzle .gd-cell{width:100%;height:100%;aspect-ratio:auto;font-size:clamp(11px,3.8dvh,24px)}
+#game[data-game=dice] .gd-side{
+ grid-column:1;grid-row:3;display:flex;flex-direction:column;gap:4px;
+ width:100%;min-width:0;min-height:0;align-self:center;justify-self:center;
+}
+#game[data-game=dice] .gd-side .gd-keys,#game[data-game=dice] .gd-side .gd-tools{
+ width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;align-self:center;
+}
+#game[data-game=dice] .gd-side .gd-classic-keys{grid-template-columns:repeat(var(--key-cols),minmax(0,1fr));max-width:260px}
+#game[data-game=dice] .gd-side .gd-keys button{width:100%;max-width:none;min-height:32px;padding:3px;font-size:17px}
+#game[data-game=dice] .gd-side .gd-tools{grid-template-columns:repeat(auto-fit,minmax(48px,1fr))}
+#game[data-game=dice] .gd-side .gd-tools button{width:100%;max-width:none;min-height:32px;padding:3px 2px;font-size:11px}
+#game[data-game=dice] .gd-side .moon-tools button{font-size:12px}
+#game[data-game=dice] .gd-side small{margin-top:1px;font-size:10px;line-height:1.12}
+#game[data-game=dice] .gd-side .moon-rules{gap:3px;font-size:11px}
+#game[data-game=dice] .gd-side .moon-rules>div{padding:3px 2px}
+@media(orientation:landscape){
+ #game[data-game=dice] .gd-root.fit-puzzle{
+  grid-template-columns:minmax(0,1fr) minmax(150px,40%);
+  grid-template-rows:auto minmax(0,1fr);gap:4px
+ }
+ #game[data-game=dice] .gd-side{grid-column:2;grid-row:2;gap:4px;max-height:100%;overflow:auto;scrollbar-width:thin}
+ #game[data-game=dice] .gd-side .moon-rules{grid-template-columns:1fr}
+ #game[data-game=dice] .gd-side .moon-rules>div:last-child{grid-column:1}
+ #game[data-game=dice] .gd-side .gd-tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #game[data-game=dice] .gd-side .gd-tools button{min-height:28px;font-size:10px}
+ #game[data-game=dice] .gd-side .gd-keys button{min-height:29px}
+ #game[data-game=dice] .gd-side small{font-size:9px}
+ #game[data-game=dice] .fit-puzzle .gd-cell{font-size:clamp(10px,4.3dvh,20px)}
+}
+@media(orientation:portrait) and (max-height:740px){
+ #game[data-game=dice] .gd-side .gd-classic-keys{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #game[data-game=dice] .gd-side .gd-keys button{min-height:29px}
+}
+
+/* A back pot + a clipped copy of its front gives the original sprites real depth. */
+#game[data-game=catch] .enchanted-garden{
+ background:
+ radial-gradient(ellipse at 0% 10%,#c4ddaf9e 0,transparent 35%),
+ radial-gradient(ellipse at 95% 18%,#e7cadea8 0,transparent 30%),
+ radial-gradient(ellipse at 8% 85%,#d2e7b9ad 0,transparent 35%),
+ radial-gradient(ellipse at 92% 90%,#b9d5a0a3 0,transparent 31%),
+ radial-gradient(circle at 50% 48%,#fffae6 0,transparent 75%),
+ linear-gradient(155deg,#eef2d9,#fff4e2 48%,#d5e5bd);
+}
+#game[data-game=catch] .garden-pot{container-type:size;--pot-width:min(96cqw,82cqh)}
+#game[data-game=catch] .garden-pot .pot-art,
+#game[data-game=catch] .garden-pot .pot-front{
+ position:absolute;left:50%;bottom:1%;transform:translateX(-50%);
+ width:var(--pot-width);height:auto;aspect-ratio:380/312;max-height:none;max-width:none;
+ object-fit:contain;pointer-events:none
+}
+#game[data-game=catch] .garden-pot .pot-art{z-index:1;filter:drop-shadow(0 4px 3px #61744b4a)}
+#game[data-game=catch] .garden-pot .pot-front{z-index:3;clip-path:inset(25% 0 0 0)}
+#game[data-game=catch] .garden-pot .pot-target{
+ z-index:2;top:auto;bottom:calc(1% + var(--pot-width)*.56);
+ width:min(88cqw,80cqh);height:min(50cqh,84cqw)
+}
+#game[data-game=catch] .garden-pot .pot-target img{object-fit:contain;object-position:center bottom}

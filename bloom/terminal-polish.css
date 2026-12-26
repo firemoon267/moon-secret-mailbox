@@ -1,0 +1,86 @@
+/* Enchanted Mirror: illustrated objects float inside the existing painted arch.
+   Reception-only changes; the actual room pages are untouched. */
+.reception-page .mirror-glass {
+ background:radial-gradient(ellipse at 50% 47%,#fff9eac4 0%,#f7edfa43 43%,transparent 70%),
+ linear-gradient(135deg,#ccbee65c,#e3f7ef54 45%,#fbe5d85c 72%,#d7c9f04d);
+}
+.reception-page .mirror-glass::before{
+ content:'';position:absolute;left:50%;top:46%;width:88%;aspect-ratio:1;
+ transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle,#fff8d9b3 0%,#fff7d061 32%,#efd9f13b 57%,transparent 74%);
+ animation:mirror-glow 5.5s ease-in-out infinite;
+}
+.reception-page .mirror-glass::after{
+ box-shadow:inset 0 0 18px #fff6dd9c,inset 0 0 6px #fff5da;
+ background:linear-gradient(112deg,#fff7e725,transparent 47%,#e8d5f522 75%,#fff1d625);
+}
+.reception-page .mirror-glass img.portal-object{
+ position:absolute;inset:auto;left:50%;top:46%;
+ width:79%;height:64%;object-fit:contain;object-position:center;
+ border-radius:0;mask-image:none;-webkit-mask-image:none;
+ filter:drop-shadow(0 5px 5px #85634448) drop-shadow(0 0 7px #fff3d297);
+ transform:translate(-50%,-50%);
+ animation:mirror-float 5s ease-in-out infinite;
+ pointer-events:none;
+}
+.reception-page .mirror:hover .portal-object,.reception-page .mirror:focus-visible .portal-object{
+ filter:drop-shadow(0 5px 7px #9d6d425e) drop-shadow(0 0 10px #fff1ac) brightness(1.04);
+}
+@keyframes mirror-float{
+ 0%,100%{transform:translate(-50%,-50%)}
+ 50%{transform:translate(-50%,calc(-50% - 6px))}
+}
+@keyframes mirror-glow{0%,100%{opacity:.7;scale:.95}50%{opacity:1;scale:1.07}}
+@media(prefers-reduced-motion:reduce){
+ .reception-page .mirror-glass::before,.reception-page .mirror-glass img.portal-object{animation:none}
+}
+.reception-page .mirror-glass .fairy-dust{
+ position:absolute;inset:0;pointer-events:none;z-index:1;
+}
+.reception-page .fairy-dust::before,.reception-page .fairy-dust::after{
+ content:"";position:absolute;inset:6% 4% 9%;pointer-events:none;
+ background:
+ radial-gradient(circle at 18% 31%,#fff 0 1px,#eec66b 1.6px,transparent 4px),
+ radial-gradient(circle at 78% 20%,#fff 0 .8px,#f3d383 1.4px,transparent 3px),
+ radial-gradient(circle at 12% 62%,#fffdf7 0 .8px,#eec66b 1.5px,transparent 4px),
+ radial-gradient(circle at 83% 68%,#fff 0 1px,#edc46f 2px,transparent 5px),
+ radial-gradient(circle at 45% 11%,#fff 0 .75px,#f7d989 1.4px,transparent 3px),
+ radial-gradient(circle at 33% 80%,#fff 0 .8px,#f8dea0 1.5px,transparent 3px),
+ radial-gradient(circle at 92% 45%,#fff 0 .8px,#f3d383 1.7px,transparent 3px);
+ filter:drop-shadow(0 0 3px #ffdda2);animation:terminal-dust 4s ease-in-out infinite;
+}
+.reception-page .fairy-dust::after{transform:rotate(70deg);animation-delay:-2s}
+@keyframes terminal-dust{0%,100%{opacity:.35;translate:0 2px}50%{opacity:.94;translate:0 -5px}}
+/* Printed dedication on the existing illustrated stand, not a button. */
+.reception-page .m11-dedication{
+ position:absolute;left:77.9%;top:51.6%;width:14.8%;height:5.1%;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ transform:rotate(3.3deg) skewX(-15deg);color:#6e5737;text-align:center;
+ font-size:clamp(9px,2.55vw,12px);line-height:1.05;font-weight:500;
+ text-shadow:0 1px 2px #fff9eb;pointer-events:none;
+}
+.reception-page .m11-dedication span{font-size:.68em;margin-top:2px}
+@media(prefers-reduced-motion:reduce){.reception-page .fairy-dust::before,.reception-page .fairy-dust::after{animation:none}}
+
+/* Room titles appear written in the mirror's light, not on a rectangular button. */
+.reception-page .destination-label{
+ bottom:3%;left:50%;transform:translateX(-50%);
+ width:100%;max-width:100%;min-width:0;padding:7px 2px 4px;
+ border:0;border-radius:0;box-shadow:none;
+ background:radial-gradient(ellipse at center,#fff9edda 0%,#fff7eac4 47%,#fff5e333 70%,transparent 87%);
+ color:#77532e;text-shadow:0 1px 2px #fffcf2,0 0 6px #fff7df;
+ font:500 italic clamp(11px,3.2vw,15px)/1.13 'Palatino Linotype','Book Antiqua',Georgia,serif;
+ letter-spacing:.012em;
+}
+.reception-page .destination-label::before{
+ content:'';display:block;margin:0 auto 4px;width:42%;height:5px;
+ background:linear-gradient(90deg,transparent,#bc9a5b80 35%,transparent 48%,transparent 52%,#bc9a5b80 65%,transparent) center/100% 1px no-repeat,
+ radial-gradient(ellipse at center,#fff7dc 0 1px,#caa559 1.5px 2px,transparent 2.6px);
+}
+.reception-page .destination-label #destination-en{
+ display:block;white-space:normal;overflow-wrap:normal;
+}
+.reception-page .destination-label #destination-ar{
+ display:block;margin:4px 0 0;font:500 clamp(9px,2.6vw,12px)/1.28 Tahoma,Arial,sans-serif;
+ color:#735637;letter-spacing:0;
+}

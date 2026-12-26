@@ -1,1 +1,47 @@
-(async()=>{try{const db=supabase.createClient(MOON_CONFIG.url,MOON_CONFIG.key,{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true}});const {data,error}=await db.rpc('moon_can_publish');if(error||!data)return;const b=document.createElement('button');b.textContent='Private Writing Desk · مكتب القمر الخاص';b.onclick=()=>location.href='editor.html';document.querySelector('.terminalTabs').append(b)}catch{}})();
+(() => {
+  // A shared editor has no room of its own. Carry the originating world in
+  // every navigation link, rather than relying on stale browser-wide state.
+  const current = new URL(location.href);
+  const bloomRoom = new URL('bloom/private.html', document.baseURI);
+  const terminalTabs = document.querySelector('.terminalTabs');
+
+  if (terminalTabs) {
+    // Both private rooms load this script. Bloom's <base> points to the
+    // website root, so compare the real page URL, not document.baseURI.
+    const inBloom = current.pathname === bloomRoom.pathname;
+    const desk = new URL('editor.html', document.baseURI);
+    if (inBloom) desk.searchParams.set('world', 'bloom');
+
+    (async () => {
+      try {
+        const db = supabase.createClient(MOON_CONFIG.url, MOON_CONFIG.key, {
+          auth: { storage: window.sessionStorage, persistSession: true, autoRefreshToken: true }
+        });
+        const { data, error } = await db.rpc('moon_can_publish');
+        if (error || !data) return;
+        const button = document.createElement('button');
+        button.textContent = 'Private Writing Desk · مكتب القمر الخاص';
+        button.onclick = () => { location.href = desk.href; };
+        terminalTabs.append(button);
+      } catch {}
+    })();
+    return;
+  }
+
+  // Shared admin pages: keep the existing original-world default. Only a
+  // known Bloom entry can opt into the Bloom return route.
+  const inBloom = current.searchParams.get('world') === 'bloom';
+  if (!inBloom) return;
+
+  const sharedPages = new Set(['editor.html', 'welcome-editor.html', 'observatory.html']);
+  for (const link of document.querySelectorAll('a[href]')) {
+    const target = link.getAttribute('href');
+    if (target === 'private.html') {
+      link.setAttribute('href', 'bloom/private.html');
+    } else if (sharedPages.has(target)) {
+      const destination = new URL(target, document.baseURI);
+      destination.searchParams.set('world', 'bloom');
+      link.setAttribute('href', destination.href);
+    }
+  }
+})();
