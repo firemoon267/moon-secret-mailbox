@@ -23,19 +23,19 @@ body.aurora [hidden]{display:none!important}
 .aurora.bloom-mailbox #letter .moon-writing,.aurora.bloom-mailbox #letter .moon-writing p,.aurora.bloom-mailbox #letter .moon-writing h2{color:#3a2d22;color-scheme:light}
 .aurora.bloom-mailbox #letter .moon-writing{font-size:var(--letter-size,14px)!important}
 .aurora.bloom-mailbox #letter .moon-writing p[dir=rtl]{font-size:var(--letter-size,14px)!important}
-.aurora.bloom-clinic #clinic{background-image:url(assets/clinic-room.png)}
+.aurora.bloom-clinic #clinic{background-image:url(assets/clinic-room.webp)}
 .aurora.bloom-clinic #clinic .consult article{background:#142039f2;color:#f8e7c9;border:1px solid #b99b6a;box-shadow:0 4px 16px #0007}
 .aurora.bloom-clinic #clinic .consult #speech,.aurora.bloom-clinic #clinic .consult #speech span,.aurora.bloom-clinic #clinic .consult #choices span,.aurora.bloom-clinic #clinic .consult #clinic-room-back span,.aurora.bloom-clinic #clinic .consult #activity span,.aurora.bloom-clinic #clinic .audio-bar span{color:#f8e7c9}
 .aurora.bloom-clinic #clinic .consult #choices button,.aurora.bloom-clinic #clinic #clinic-room-back,.aurora.bloom-clinic #clinic #activity button:not(.float-target){background:#263653;color:#f8e7c9;border:1px solid #a98e5d}
 .aurora.bloom-clinic.clinic-explore #clinic .consult aside{top:66.5%;width:32%;height:16%}
 .aurora.bloom-clinic.clinic-explore #clinic .consult article{top:83%;max-height:15.7%;left:8%;right:8%;padding:7px}
 .aurora.bloom-clinic.clinic-explore #clinic .consult #speech{font-size:13px}
-.aurora.bloom-clinic .full{background:linear-gradient(#10162cc2,#0d142ac9),url(assets/clinic-room.png) center/cover;isolation:isolate}
+.aurora.bloom-clinic .full{background:linear-gradient(#10162cc2,#0d142ac9),url(assets/clinic-room.webp) center/cover;isolation:isolate}
 .aurora.bloom-clinic .full .game-top,.aurora.bloom-clinic .full .arcade-foot,.aurora.bloom-clinic .full .recipe,.aurora.bloom-clinic .full .game-comment,.aurora.bloom-clinic .full .arcade-pop,.aurora.bloom-clinic .full .arcade-award{background:#16233bf2;color:#f8e7c9;border-color:#b99b6a}
 .aurora.bloom-clinic .full .game-top span,.aurora.bloom-clinic .full .arcade-foot span,.aurora.bloom-clinic .full .recipe span,.aurora.bloom-clinic .full .game-comment span,.aurora.bloom-clinic .full .arcade-pop span,.aurora.bloom-clinic .full .arcade-award p span{color:#f8e7c9}
 .aurora.bloom-clinic .full .game-top button,.aurora.bloom-clinic .full .arcade-foot button,.aurora.bloom-clinic .full .arcade-ingredients button{background:#263653!important;color:#f8e7c9;border-color:#b99b6a}
 .aurora.bloom-clinic .full .arcade-lab{background:#1420394a}
-.aurora.bloom-clinic .full .victory-field{background:linear-gradient(#10172ddd,#10172deb),url(assets/clinic-room.png) center/cover}
+.aurora.bloom-clinic .full .victory-field{background:linear-gradient(#10172ddd,#10172deb),url(assets/clinic-room.webp) center/cover}
 .aurora.bloom-surprise .surprise-stage{position:relative;width:min(100%,480px,calc(100dvh * .51));height:100dvh;min-height:540px;max-width:none;container-type:inline-size;overflow:hidden}
 @media(max-width:600px) and (orientation:portrait){.aurora.bloom-surprise .surprise-stage{width:100%}}
 @media(orientation:landscape) and (max-height:600px){.aurora.bloom-surprise .surprise-stage{width:min(100%,355px);height:720px;min-height:720px}}
@@ -49,7 +49,7 @@ body.aurora [hidden]{display:none!important}
 .aurora.bloom-surprise #drawers .drawer:focus-visible{outline:2px solid #ffe29c}
 .aurora-login .aurora-world-back{display:inline-block;color:#f5dbad;font:12px/1.25 Georgia,serif;text-decoration:none;margin:0 auto 7px}
 .aurora-login .aurora-world-back span{display:block;font-size:10px}.aurora-login .panel{background:#0e1c34ef}
-.aurora-welcome{background:linear-gradient(#08112370,#081123aa),url(assets/reception.png) center/cover fixed!important;color:#f8e7c9}
+.aurora-welcome{background:linear-gradient(#08112370,#081123aa),url(assets/reception.webp) center/cover fixed!important;color:#f8e7c9}
 .aurora-welcome .panel{background:#121c34ee;color:#f8e7c9;max-height:80dvh;overflow:auto}
 .aurora-welcome .ghost{height:min(26dvh,215px)}
 
@@ -60,7 +60,7 @@ body.aurora [hidden]{display:none!important}
 
 /* Phase 1 polish: mobile Midnight Gateway, never applied to classic or Bloom. */
 body.aurora-login{min-height:100svh;isolation:isolate;overflow-x:hidden}
-.aurora-login .scene{position:fixed;inset:0;width:min(100%,480px);height:100svh;margin:0 auto;z-index:-2;background:linear-gradient(180deg,transparent 58%,#0b102325 100%),url(assets/gateway.png) center/cover no-repeat}
+.aurora-login .scene{position:fixed;inset:0;width:min(100%,480px);height:100svh;margin:0 auto;z-index:-2;background:linear-gradient(180deg,transparent 58%,#0b102325 100%),url(assets/gateway.webp) center/cover no-repeat}
 .aurora-login #stars{position:fixed;inset:0;width:min(100%,480px);height:100svh;margin:0 auto;z-index:-1}
 .aurora-login .star{width:2px;height:2px;opacity:.5}
 .aurora-login .gateway-main{position:relative;max-width:480px;width:100%;margin:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:max(37svh,240px) 15px max(18px,env(safe-area-inset-bottom));}

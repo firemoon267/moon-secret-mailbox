@@ -21,6 +21,24 @@ let current=0,last=-1,timer,client,swipeX=null,suppressClick=false;
 function speak(g){$('english').textContent=g[0];$('arabic').textContent=g[1];$('cat').src=root('ghost-'+g[2]+'.webp');}
 function greet(){const choices=greetings.map((_,i)=>i).filter(i=>i!==last);last=choices[Math.floor(Math.random()*choices.length)];try{localStorage.setItem('moon-last-greeting',last)}catch{}speak(greetings[last]);}
 function idle(){clearTimeout(timer);timer=setTimeout(()=>speak(['Still deciding? I charge by the nap.','ما زلت تفكر؟ أحتسب أجري بالقيلولة.',3]),35000);}
+const sceneArt=['mailbox-room.webp','clinic-room.webp','drawers.webp','hug-room.webp','delivery-room.webp','nonsense-room.webp','private-room.webp'];
+let roomWarmTimer;
+const warmedRooms=new Set();
+function warmSelectedScene(){
+  clearTimeout(roomWarmTimer);
+  const selected=current;
+  // Avoid speculative downloads in reduced-data mode or on very slow connections.
+  const network=navigator.connection;
+  if(network?.saveData || ['slow-2g','2g'].includes(network?.effectiveType))return;
+  if(warmedRooms.has(selected))return;
+  roomWarmTimer=setTimeout(()=>{
+    if(current!==selected || document.visibilityState!=='visible')return;
+    const art=new Image();
+    art.fetchPriority='low';
+    art.onload=()=>warmedRooms.add(selected);
+    art.src=root('aurora/assets/'+sceneArt[selected]);
+  },700);
+}
 function selectRoom(i){
   current=(i+rooms.length)%rooms.length;
   const r=rooms[current];
@@ -32,6 +50,7 @@ function selectRoom(i){
   $('destination-ar').textContent=r.ar;
   $('portal-announcement').textContent=r.en+' · '+r.ar;
   $('room-dots').querySelectorAll('i').forEach((dot,n)=>dot.classList.toggle('active',n===current));
+  warmSelectedScene();
 }
 function buildDots(){
   rooms.forEach(()=>$('room-dots').append(document.createElement('i')));

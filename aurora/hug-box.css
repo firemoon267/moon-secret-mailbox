@@ -6,7 +6,7 @@
 /* The 2172×724 transparent sheet has five equal-width charm cells.
    A 434.4×600 crop removes the unused vertical margin without modifying the art. */
 .aurora.bloom-hug #hotspots .box-charm{left:27%;top:21%;width:44%;height:17.9%;touch-action:pan-y;border-radius:42%;isolation:isolate}
-.box-charm-art{position:absolute;left:50%;top:0;transform:translateX(-50%);height:calc(100% - 30px);aspect-ratio:434.4/600;max-width:95%;background-image:url(assets/hug-charms.png);background-size:500% auto;background-position:var(--sprite-x,0%) 43%;background-repeat:no-repeat;filter:drop-shadow(0 0 8px #e8b66b66);pointer-events:none}
+.box-charm-art{position:absolute;left:50%;top:0;transform:translateX(-50%);height:calc(100% - 30px);aspect-ratio:434.4/600;max-width:95%;background-image:url(assets/hug-charms.webp);background-size:500% auto;background-position:var(--sprite-x,0%) 43%;background-repeat:no-repeat;filter:drop-shadow(0 0 8px #e8b66b66);pointer-events:none}
 .box-charm-name{position:absolute;bottom:1%;left:0;right:0;text-align:center;color:#ffdfaa;line-height:1.12;text-shadow:0 1px 4px #000;font:600 clamp(12px,3.8cqw,17px)/1.1 Georgia,serif;pointer-events:none}
 .box-charm-name>span{display:block;font:inherit;margin:0;direction:ltr}
 .box-charm-name small{display:block;margin-top:3px;color:#fff0d4;font:clamp(9px,2.85cqw,12px)/1.17 Tahoma,Arial,sans-serif}

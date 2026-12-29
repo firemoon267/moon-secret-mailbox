@@ -26,7 +26,7 @@ button,a,input{font:inherit;touch-action:manipulation}button,a{color:inherit}but
 .login-card #status{font-size:13px;margin:6px 0 0}.login-card #status:empty{display:none}
 #stars,#sparkles{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}.star,.spark{position:absolute;width:3px;height:3px;background:#fff8ce;border-radius:100%;box-shadow:0 0 8px #fcf4d0;animation:twinkle 4s ease-in-out infinite alternate}@keyframes twinkle{from{opacity:.15;transform:translateY(0)}to{opacity:.8;transform:translateY(-9px)}}
 .loading{text-align:center;padding:24px;background:#fffaf0d9;max-width:350px;margin:30px auto;border-radius:18px}
-.bloom-reception .reception-stage{background-image:url(assets/reception.png);min-height:max(100dvh,640px)}
+.bloom-reception .reception-stage{background-image:url(assets/reception.webp);min-height:max(100dvh,640px)}
 .reception-head{position:absolute;top:calc(env(safe-area-inset-top) + 7px);left:5%;right:5%;text-align:center;display:block;background:none;padding:0;z-index:3}
 .reception-head h1{font-size:clamp(22px,6vw,32px);margin:0 auto 5px;text-shadow:0 1px 4px #fffdf3;color:#354f43}.reception-head h1 span{font-size:.64em}
 .reception-head nav{display:flex;justify-content:space-between;gap:6px}

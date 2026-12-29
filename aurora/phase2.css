@@ -81,7 +81,7 @@
 /* Clinic: the objects are the game entrypoints; doctor opens original consultation. */
 .bloom-clinic{background:#f2e4d9}
 .bloom-clinic:before{display:none}
-.bloom-clinic #clinic{background-image:url(assets/clinic-room.png)}
+.bloom-clinic #clinic{background-image:url(assets/clinic-room.webp)}
 .bloom-clinic #clinic-spots{position:absolute;inset:0;z-index:2;pointer-events:none}
 .bloom-clinic #clinic-spots button{pointer-events:auto}
 .bloom-clinic:not(.clinic-explore) #clinic-spots{visibility:hidden;pointer-events:none}
@@ -105,7 +105,7 @@
 .bloom-clinic.clinic-explore #choices{grid-template-columns:1fr;gap:0}
 .bloom-clinic.clinic-explore #choices button{min-height:33px;font-size:11px;padding:4px}
 .bloom-clinic #activity:empty{display:none}
-.bloom-clinic .full{position:fixed;inset:0;z-index:1000;width:100%;height:100dvh;max-height:none;max-width:none;min-height:0;margin:0;background:linear-gradient(#fff3df7f,#f5e3d28e),url(assets/clinic-room.png) center/cover;display:flex;flex-direction:column;overflow:hidden;border:none;border-radius:0}
+.bloom-clinic .full{position:fixed;inset:0;z-index:1000;width:100%;height:100dvh;max-height:none;max-width:none;min-height:0;margin:0;background:linear-gradient(#fff3df7f,#f5e3d28e),url(assets/clinic-room.webp) center/cover;display:flex;flex-direction:column;overflow:hidden;border:none;border-radius:0}
 .bloom-clinic .full.arcade{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 .bloom-clinic .full .game-top,.bloom-clinic .full .arcade-foot{flex:none;background:#fff8ecef;color:#405344;min-height:0;padding:6px 9px;gap:5px;font-size:13px}
 .bloom-clinic .full .game-top button,.bloom-clinic .full .arcade-foot button,.bloom-clinic .full .arcade-ingredients button{background:#f1eddf;color:#405344;border:1px solid #b5bb97;padding:6px 8px;min-height:40px;font-size:12px}
@@ -113,7 +113,7 @@
 .bloom-clinic .full .arcade-lab{justify-content:center;background:#fffaf03b;gap:6px;padding:8px;overflow:auto}
 .bloom-clinic .full .recipe{color:#405344;background:#fff9eedd;padding:6px 8px}
 .bloom-clinic .full .arcade-bubble{color:#334839;text-shadow:0 1px 3px #fff;background:radial-gradient(circle at 25% 20%,#fff9,transparent 22%),radial-gradient(circle at 65% 75%,#d8bbfc77,#f9d9c999 65%,#c9f0ebaa);border-color:#fff}
-.bloom-clinic .full .victory-field{overflow:auto;min-height:0;background:linear-gradient(#fff7ebbd,#f4e0d8ce),url(assets/clinic-room.png) center/cover;display:grid;align-items:center}
+.bloom-clinic .full .victory-field{overflow:auto;min-height:0;background:linear-gradient(#fff7ebbd,#f4e0d8ce),url(assets/clinic-room.webp) center/cover;display:grid;align-items:center}
 .bloom-clinic .full .arcade-award{color:#405344;background:linear-gradient(145deg,#fff9e9,#f0e6df);border-color:#c5a870;width:min(94%,430px);max-height:calc(100% - 12px);padding:12px;overflow:auto;box-shadow:0 5px 22px #b5956b4d}
 .bloom-clinic .full .arcade-award h2{font-size:21px;margin:7px 0;line-height:1.2}
 .bloom-clinic .full .arcade-award p{font-size:14px;margin:7px 0}

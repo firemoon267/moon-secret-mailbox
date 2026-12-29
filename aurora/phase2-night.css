@@ -2,7 +2,7 @@
 body.aurora.bloom-hug,body.aurora.bloom-delivery,body.aurora.bloom-nonsense{background:#080e20;color:#f8e7c9;color-scheme:dark}
 .aurora :is(button,a):focus-visible{outline:2px solid #ffda88;outline-offset:3px}
 /* Hugs */
-.aurora.bloom-hug #roomview{background:url(assets/hug-room.png) center/100% 100% no-repeat;border:0;border-radius:0;isolation:isolate;margin:0 auto;container-type:inline-size}
+.aurora.bloom-hug #roomview{background:url(assets/hug-room.webp) center/100% 100% no-repeat;border:0;border-radius:0;isolation:isolate;margin:0 auto;container-type:inline-size}
 .aurora.bloom-hug #roomview::before{background:none}
 .aurora.bloom-hug #hotspots{pointer-events:none}
 .aurora.bloom-hug #hotspots .aurora-touch{position:absolute;min-width:44px;min-height:44px;padding:0;background:transparent!important;border:0;box-shadow:none;pointer-events:auto;border-radius:20%;touch-action:manipulation}
