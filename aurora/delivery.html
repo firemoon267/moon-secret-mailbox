@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="../">
+<title>Daily Delivery Station | محطة البريد اليومي</title>
+<link rel="stylesheet" href="aurora/delivery.css?v=2">
+<link rel="stylesheet" href="aurora/aurora.css?v=2"><link rel="stylesheet" href="aurora/phase2-night.css?v=1"><script src="aurora/world.js"></script></head>
+<body class="aurora bloom-delivery">
+<p id="loading" role="status">Checking your postal pass…<small lang="ar" dir="rtl">جارٍ التحقق من تصريح البريد…</small><a href="aurora/reception.html">‹ Reception <small lang="ar" dir="rtl">الاستقبال</small></a></p>
+<main id="room" hidden>
+  <div class="scene">
+    <img class="backdrop" src="aurora/assets/delivery-room.png" alt="">
+    <header class="room-head">
+      <a class="back" href="aurora/reception.html" aria-label="Back to Reception · العودة إلى الاستقبال"><span aria-hidden="true">‹</span> Reception<small lang="ar" dir="rtl">الاستقبال</small></a>
+      <h1>Daily Delivery Station<small lang="ar" dir="rtl">محطة البريد اليومي</small></h1>
+    </header>
+    <div id="time" class="postal-clock" aria-label="Saudi Arabia time · توقيت السعودية">
+      <span id="clock"></span><span id="date" class="sr-only"></span><span id="short-date" aria-hidden="true"></span>
+    </div>
+    <button class="hotspot mission" data-tab="0" type="button" aria-label="Daily Mission — مهمة اليوم"><span class="dust" aria-hidden="true"></span></button>
+    <button class="hotspot weather" data-tab="1" type="button" aria-label="Moon Weather Station — محطة طقس القمر"><span class="dust" aria-hidden="true"></span></button>
+    <button class="hotspot nonsense" data-tab="2" type="button" aria-label="Daily Nonsense — سخافة اليوم"><span class="dust" aria-hidden="true"></span></button>
+    <button class="hotspot archives" data-tab="3" type="button" aria-label="Mission Archives — أرشيف المهام"><span class="dust" aria-hidden="true"></span></button>
+    <img class="courier" src="bloom/assets/delivery-ghost.webp" alt="Courier Ghost · غوست ساعي البريد">
+    <aside class="ghost-host"><div class="bubble" id="greeting" aria-live="polite"></div></aside>
+  </div>
+  <dialog id="contents" aria-label="Daily Delivery Station · محطة البريد اليومي">
+    <button id="close" type="button" aria-label="Close — إغلاق" autofocus>×</button>
+    <article>
+      <h2>Daily Mission<small lang="ar" dir="rtl">مهمة اليوم</small></h2>
+      <p class="delivery-reset">New deliveries at midnight KSA<small lang="ar" dir="rtl">طرود جديدة عند منتصف الليل بتوقيت السعودية</small></p>
+      <div id="mission"></div>
+      <p class="mission-note">Use your imagination, creativity or AI. No pressure, no wrong answers. Just have fun!<small lang="ar" dir="rtl">استخدم خيالك وإبداعك أو الذكاء الاصطناعي. لا ضغوط ولا إجابات خاطئة، استمتع فقط!</small></p>
+      <p id="mission-final-note" class="mission-note" hidden>Just your own words. For a longer letter, attach a picture of it.<small lang="ar" dir="rtl">بكلماتك أنت فقط. إذا كانت الرسالة طويلة، أرفق صورة لها.</small></p>
+      <form id="mission-form">
+        <label for="mission-response">Your response<small lang="ar" dir="rtl">إجابتك</small></label>
+        <textarea id="mission-response" maxlength="1000" rows="4" dir="auto"></textarea>
+        <label for="mission-image">Optional picture (JPG, PNG, WEBP · 8 MB)<small lang="ar" dir="rtl">صورة اختيارية (حتى ٨ ميغابايت)</small></label>
+        <input id="mission-image" type="file" accept="image/jpeg,image/png,image/webp">
+        <img id="mission-preview" hidden alt="Picture preview · معاينة الصورة">
+        <button type="button" id="remove-image" hidden>Remove picture<small lang="ar" dir="rtl">إزالة الصورة</small></button>
+        <button id="mission-send" type="submit" disabled>💌 Submit to Firemoon<small lang="ar" dir="rtl">إرسال إلى فايرمون</small></button>
+      </form>
+      <p id="mission-status" role="status" aria-live="polite"></p>
+    </article>
+    <article hidden>
+      <h2>Moon Weather Station<small lang="ar" dir="rtl">محطة طقس القمر</small></h2>
+      <div class="wx-intro">Your daily imaginary forecast of Firemoon’s emotional climate, brought to you by M11 Weather Services. Scientifically questionable, emotionally entertaining.<small lang="ar" dir="rtl">توقعات يومية خيالية لأجواء فايرمون العاطفية، تقدمها لكم خدمات الطقس الخاصة بـ M11. مشكوك فيها علميًا، ومسلية عاطفيًا.</small></div>
+      <div id="weather"></div>
+    </article>
+    <article hidden>
+      <div class="gazette-masthead">The Daily Nonsense Gazette<small lang="ar" dir="rtl">صحيفة السخافات اليومية</small></div>
+      <h2>Today’s Unnecessary Information<small lang="ar" dir="rtl">معلومات اليوم غير الضرورية</small></h2>
+      <div id="fact" class="gazette"></div>
+    </article>
+    <article hidden>
+      <h2>M11’s Mission Archives<small lang="ar" dir="rtl">أرشيف مهام M11</small></h2>
+      <div id="mission-record">
+        <p id="mission-count">Loading records… / جارٍ تحميل السجل…</p>
+        <div id="mission-stamps" aria-label="Earned milestones · الإنجازات المكتسبة"></div>
+        <div id="mission-history"></div>
+      </div>
+    </article>
+  </dialog>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="delivery.js?v=2"></script>
+<script src="bloom/delivery-layout.js?v=1"></script>
+<script src="bloom/track.js?v=atmosphere-1"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+/* Midnight Aurora phase 2: isolated visual skin, shared gameplay and data. */
+body.aurora.bloom-hug,body.aurora.bloom-delivery,body.aurora.bloom-nonsense{background:#080e20;color:#f8e7c9;color-scheme:dark}
+.aurora :is(button,a):focus-visible{outline:2px solid #ffda88;outline-offset:3px}
+/* Hugs */
+.aurora.bloom-hug #roomview{background:url(assets/hug-room.png) center/100% 100% no-repeat;border:0;border-radius:0;isolation:isolate;margin:0 auto;container-type:inline-size}
+.aurora.bloom-hug #roomview::before{background:none}
+.aurora.bloom-hug #hotspots{pointer-events:none}
+.aurora.bloom-hug #hotspots .aurora-touch{position:absolute;min-width:44px;min-height:44px;padding:0;background:transparent!important;border:0;box-shadow:none;pointer-events:auto;border-radius:20%;touch-action:manipulation}
+.aurora-touch::before,.aurora-touch::after{content:'✦';position:absolute;color:#ffe8a6;text-shadow:0 0 3px #825124,0 0 8px #ffd078,0 0 14px #ffb83c;pointer-events:none;font-size:clamp(15px,4.4cqw,21px)}
+.aurora-touch::before{top:9%;left:22%}
+.aurora-touch::after{bottom:8%;right:8%;font-size:12px}
+.aurora.bloom-hug #hotspots .aurora-touch:active,.aurora.bloom-hug #hotspots .aurora-touch:focus-visible{box-shadow:inset 0 0 20px #ffdc8455,0 0 15px #ffdc8466}
+.aurora.bloom-hug #roomview #time{top:7.1%;left:35%;width:30%;height:auto;min-height:30px;padding:4px 6px;background:#101b32e8;border:1px solid #b99a68;border-radius:12px;line-height:1.15;color:#ffe7b6;z-index:4;font-size:11px;white-space:normal}
+.aurora.bloom-hug #roomview .stage.bloom-host{inset:74% 6% auto 6%;height:25%;display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:3px;justify-items:center;max-height:none;margin:0;align-items:end}
+.aurora.bloom-hug #roomview .stage.bloom-host #ghost{width:36%;height:100%;max-width:150px;object-fit:contain;object-position:center bottom}
+.aurora.bloom-hug #roomview .stage.bloom-host .bubble{position:relative;inset:auto;transform:none;width:min(100%,350px);max-width:none;max-height:105px;margin:0;padding:6px 10px;background:#111c33ef;border:1px solid #c8a66c;color:#f8e7c9;text-align:center;overflow:auto;box-shadow:0 4px 15px #0008}
+.aurora.bloom-hug #roomview .stage.bloom-host #speech span{color:#e3cda9}
+.gold-hint{font:11px/1.3 Georgia,serif;color:#ffda8d;margin-top:4px;padding-top:4px;border-top:1px solid #a78a5455}
+.gold-hint small{display:block!important;font:10px/1.3 Tahoma,Arial,sans-serif;color:#e4cda5}
+.aurora.bloom-hug #panel{background:linear-gradient(155deg,#25314d,#111a31);border-color:#c8a66c;color:#f8e7c9;box-shadow:0 0 0 100vmax #040916ae,0 8px 32px #0009}
+.aurora.bloom-hug #heading,.aurora.bloom-hug #panel .moonquote,.aurora.bloom-hug #panel .talkreply,.aurora.bloom-hug #panel .scene-card{color:#f8e7c9}
+.aurora.bloom-hug #panel :is(.moonquote,.talkreply,.scene-card){background:#253552;border-color:#a88d5f}
+.aurora.bloom-hug #panel button:not(.hold){color:#f8e7c9;background:#2c3b5b;border-color:#b89a68}
+.aurora.bloom-hug #panel :is(textarea,input:not([type=range])){background:#10192f;color:#f8e7c9;border:1px solid #b89a68}
+.aurora.bloom-hug #panel .love-card .moonquote,.aurora.bloom-hug #panel .receipt .moonquote{background:transparent;color:inherit!important}
+/* Delivery */
+.aurora.bloom-delivery .room-head h1{color:#ffe0a4;background:none;text-shadow:0 2px 4px #000,0 0 9px #111b32}
+.aurora.bloom-delivery .back,.aurora.bloom-delivery #close{background:#132039ed;color:#f8e7c9;border-color:#b99a68;box-shadow:0 3px 8px #0006}
+.aurora.bloom-delivery .postal-clock{top:7.4%;left:35%;width:30%;height:auto;min-height:31px;padding:4px 6px;background:#101b32eb;border:1px solid #b99a68;border-radius:12px;color:#ffe7b6;z-index:4}
+.aurora.bloom-delivery .hotspot.mission{left:17%;top:22%;width:35%;height:13%}
+.aurora.bloom-delivery .hotspot.weather{left:60%;top:16%;width:33%;height:19%}
+.aurora.bloom-delivery .hotspot.nonsense{left:2%;top:42%;width:47%;height:15%}
+.aurora.bloom-delivery .hotspot.archives{left:54%;top:44%;width:44%;height:21%}
+.aurora.bloom-delivery .dust{opacity:1;animation:none;filter:drop-shadow(0 0 4px #ffd88f)}
+.aurora.bloom-delivery .dust::before,.aurora.bloom-delivery .dust::after{animation:none;color:#ffe9a9;text-shadow:0 0 3px #a37025,0 0 10px #ffcc65}
+.aurora.bloom-delivery .courier{bottom:12%;height:18%;filter:drop-shadow(0 4px 7px #000a)}
+.aurora.bloom-delivery .bubble,.aurora.bloom-delivery .bubble::before{background:#121d35ed;color:#f8e7c9;border-color:#ba9b69}
+.aurora.bloom-delivery .bubble p[lang=ar]{color:#e6d0ad}
+.aurora.bloom-delivery #contents{background:linear-gradient(150deg,#25314b,#10182e);color:#f8e7c9;border-color:#b99a68}
+.aurora.bloom-delivery #contents::backdrop{background:#050b19a8}
+.aurora.bloom-delivery #contents :is(h2,.gazette-masthead,.gazette-label,.gazette-opening,.gazette-footer,.delivery-reset,.wx-intro,.gazette,.archive-prompt){color:#efd5a5}
+.aurora.bloom-delivery #contents :is(#mission,.mission-note,.gazette-comment,#mission-count,#mission-history details,.wx-metric,.wx-panel,.wx-copy,#mission-status){background:#243451;color:#f8e7c9;border-color:#9f895f}
+.aurora.bloom-delivery #contents :is(.wx-label,.wx-metric strong){color:#ffe3ab}
+.aurora.bloom-delivery #contents .wx-hero{color:#243046}
+.aurora.bloom-delivery #weather[data-sky=night] .wx-hero{color:#fff6e1}
+.aurora.bloom-delivery #contents button{background:#2b3b5d;color:#f8e7c9;border-color:#b99a68}
+.aurora.bloom-delivery #contents #mission-form :is(textarea,input){background:#10192f;color:#f8e7c9;border-color:#b99a68}
+.aurora.bloom-delivery #contents .admin-preview button{background:#2c3b5b!important;color:#f8e7c9!important;border-color:#b99a68!important}
+.aurora.bloom-delivery #contents .stamp{background:#4b3c37;color:#ffe3a5;border-color:#b99a68}
+/* Nonsense: one permanent sphere with interchangeable artwork. */
+.aurora.bloom-nonsense #room>header h1{background:none;color:#ffe0a4;text-shadow:0 2px 4px #000,0 0 8px #111a30}
+.aurora.bloom-nonsense #room>header :is(a,button){background:#15213aeb;color:#f8e7c9;border-color:#c3a36b;min-height:44px}
+.aurora.bloom-nonsense #room>header small{color:#e5cfad}
+.aurora.bloom-nonsense #stations{pointer-events:none}
+.aurora.bloom-nonsense #stations button{pointer-events:auto}
+.aurora-sphere{position:absolute;left:19%;top:18%;width:62%;height:33%;border:0;border-radius:50%;background:transparent;padding:0;isolation:isolate;touch-action:pan-y}
+.aurora-sphere .sphere-icon{position:absolute;left:50%;top:43%;width:67%;height:62%;transform:translate(-50%,-50%);object-fit:contain;filter:drop-shadow(0 0 11px #f6bf9c70)}
+.sphere-caption{position:absolute;left:0;right:0;bottom:8%;padding:4px 5px;background:#0b1731d9;border:1px solid #bfa26c99;border-radius:10px;color:#ffe4af;font:600 clamp(12px,3.9cqw,17px)/1.12 Georgia,serif;text-align:center;text-shadow:0 1px 2px #000}
+.sphere-caption small{margin:3px 0 0;color:#ead4b3;font:11px/1.25 Tahoma,Arial,sans-serif}
+.sphere-arrow{position:absolute;top:33%;transform:translateY(-50%);width:max(44px,11%);height:44px;border-radius:50%;padding:0;border:1px solid #c5a36b;background:#15213ae6;color:#ffe2a7;font:30px/1 Georgia,serif}
+.sphere-arrow.prev{left:3%}.sphere-arrow.next{right:3%}
+.sphere-dots{position:absolute;left:50%;top:54%;transform:translateX(-50%);display:flex;gap:6px;pointer-events:none}
+.sphere-dots i{height:7px;width:7px;border-radius:50%;border:1px solid #c9a66c;background:#11203b}
+.sphere-dots i.active{background:#ffda8d;box-shadow:0 0 6px #ffda8d}
+.aurora-sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.aurora.bloom-nonsense .host{left:7%;right:7%;bottom:3%;height:29%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:4px;justify-items:center;align-items:end}
+.aurora.bloom-nonsense .host #ghostTap{width:39%;height:100%;max-height:145px;aspect-ratio:auto}
+.aurora.bloom-nonsense #speech,.aurora.bloom-nonsense #reaction{background:#14213aef;color:#f8e7c9;border-color:#b99a68;box-shadow:0 3px 8px #0007}
+.aurora.bloom-nonsense .host #speech{width:100%;text-align:center}
+.aurora.bloom-nonsense #speech small,.aurora.bloom-nonsense #reaction small{color:#e3cda9}
+/* The tested responsive game geometry is unchanged. Skin only the chrome. */
+.aurora.bloom-nonsense #game{background:linear-gradient(155deg,#222e4b,#10182f);color:#f8e7c9;border-color:#b99a68;box-shadow:0 8px 35px #000a}
+.aurora.bloom-nonsense #game::backdrop{background:#050a18b5}
+.aurora.bloom-nonsense #game small{color:#e4cfae}
+.aurora.bloom-nonsense #game button:not(.gd-cell):not(.const-cell):not(.garden-pot):not(.piece):not(.tile){background:#2a3a5a;color:#f8e7c9;border-color:#ad9367}
+.aurora.bloom-nonsense #game :is(.panel,.gd-status,.gd-menu-section,.gd-active-clues>div,.const-rules,.competitive-result,.shared-board-table){background:#243451;color:#f8e7c9;border-color:#a78c60}
+.aurora.bloom-nonsense #game :is(.gd-active-clues,.const-legend,.gd-size,.new-record,.memory-mode-info){color:#ffe1a7}
+.aurora.bloom-nonsense #game .shared-board-table thead{background:#364563}
+.aurora.bloom-nonsense #game .record-holder{background:#594a34;color:#ffe3ac}
+.aurora.bloom-nonsense #game :is(.chosen,.selected,.memory-primary):not(.gd-cell):not(.const-cell){background:#685039;color:#fff2d6;border-color:#e1bd7d}
+.aurora.bloom-nonsense #game .gd-cell{color:#554465}
+.aurora.bloom-nonsense #game .gd-cell.given{color:#564935}
+.aurora.bloom-nonsense #game .gd-cell.gd-bad,.aurora.bloom-nonsense #game .gd-cell.wrong{color:#922843}
+.aurora.bloom-nonsense #game .gd-cell small{color:#685679}
+.aurora.bloom-nonsense #game[data-game=catch] .enchanted-garden{background:radial-gradient(ellipse at 22% 20%,#44365c88,transparent 45%),radial-gradient(ellipse at 80% 70%,#224d6d8c,transparent 50%),#141e38;border-color:#b99a68}
+.aurora.bloom-nonsense #game[data-game=catch] .garden-pot .pot-art,.aurora.bloom-nonsense #game[data-game=catch] .garden-pot .pot-front{display:none}
+.aurora.bloom-nonsense #game[data-game=catch] .garden-pot::before{content:'';position:absolute;left:50%;top:50%;width:min(86cqw,86cqh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#0b1532 5%,#29345b 57%,#7b688b 65%,#dabb80 67%,#ffe0a0 70%,#8f6b46 72%,transparent 74%);box-shadow:0 0 10px #8ca5da33;pointer-events:none}
+.aurora.bloom-nonsense #game[data-game=catch] .garden-pot .pot-target{top:50%;bottom:auto;left:50%;width:min(69cqw,69cqh);height:min(69cqw,69cqh);transform:translate(-50%,-50%);align-items:center}
+.aurora.bloom-nonsense #game[data-game=catch] .garden-pot .pot-target img{object-position:center;object-fit:contain}
+@media(orientation:landscape) and (max-height:600px){.aurora.bloom-delivery .scene{width:min(100%,390px);height:780px;min-height:780px}}
+
+.aurora.bloom-hug #hotspots .aurora-touch::before,.aurora.bloom-hug #hotspots .aurora-touch::after{inset:auto;background:none;animation:none;transform:none;opacity:1;content:'✦';color:#ffe8a6;pointer-events:none}
+.aurora.bloom-hug #hotspots .aurora-touch::before{top:9%;left:22%}
+.aurora.bloom-hug #hotspots .aurora-touch::after{bottom:8%;right:8%;font-size:12px}
+.aurora.bloom-delivery #mission-form input::file-selector-button{background:#2b3b5d;color:#f8e7c9;border-color:#b99a68}
+.aurora.bloom-nonsense #game .jp-tray{background:#152139;border-color:#a78c60}
+.aurora.bloom-nonsense #game .gd-tutorial .gd-demo .gd-cell{color:#554465}
+
+/* Darken the actual jigsaw board, not the placed or tray puzzle pieces. */
+.aurora.bloom-nonsense #game[data-game=puzzle] .jp-viewport{background:#172139;border:1px solid #bfa16b}
+.aurora.bloom-nonsense #game[data-game=puzzle] .jp-board{background:#172139}

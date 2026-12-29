@@ -1,0 +1,29 @@
+/* The Aurora music box is artwork, with three independently tappable stations. */
+.aurora.bloom-hug #roomview #hotspots{position:absolute;inset:0;pointer-events:none}
+.aurora.bloom-hug #hotspots button{position:absolute;min-width:44px;min-height:44px;margin:0;padding:0;background:none!important;box-shadow:none;border:0;color:#ffe4af;pointer-events:auto;cursor:pointer;touch-action:manipulation;overflow:visible}
+.aurora.bloom-hug #hotspots button:focus-visible{outline:2px solid #ffe29c;outline-offset:2px;border-radius:12px}
+.aurora.bloom-hug #hotspots button:active{filter:brightness(1.15)}
+/* The 2172×724 transparent sheet has five equal-width charm cells.
+   A 434.4×600 crop removes the unused vertical margin without modifying the art. */
+.aurora.bloom-hug #hotspots .box-charm{left:27%;top:21%;width:44%;height:17.9%;touch-action:pan-y;border-radius:42%;isolation:isolate}
+.box-charm-art{position:absolute;left:50%;top:0;transform:translateX(-50%);height:calc(100% - 30px);aspect-ratio:434.4/600;max-width:95%;background-image:url(assets/hug-charms.png);background-size:500% auto;background-position:var(--sprite-x,0%) 43%;background-repeat:no-repeat;filter:drop-shadow(0 0 8px #e8b66b66);pointer-events:none}
+.box-charm-name{position:absolute;bottom:1%;left:0;right:0;text-align:center;color:#ffdfaa;line-height:1.12;text-shadow:0 1px 4px #000;font:600 clamp(12px,3.8cqw,17px)/1.1 Georgia,serif;pointer-events:none}
+.box-charm-name>span{display:block;font:inherit;margin:0;direction:ltr}
+.box-charm-name small{display:block;margin-top:3px;color:#fff0d4;font:clamp(9px,2.85cqw,12px)/1.17 Tahoma,Arial,sans-serif}
+/* Tap the actual painted dial. A tiny rotating arrow reinforces the action. */
+.aurora.bloom-hug #hotspots .box-dial{left:42.4%;top:41.9%;width:15.6%;height:5.7%;border-radius:50%}
+.box-turn{position:absolute;left:50%;top:-15%;margin:0!important;transform:translateX(-50%) rotate(var(--dial-turn,0deg));transition:transform .28s ease;font:600 clamp(17px,5cqw,23px)/1 Georgia,serif!important;color:#ffe4a6;text-shadow:0 0 3px #29170b,0 0 8px #ffbd5b;pointer-events:none}
+.box-dots{position:absolute;left:49.5%;top:49.3%;transform:translateX(-50%);display:flex;gap:5px;pointer-events:none}
+.box-dots i{width:6px;height:6px;border:1px solid #d8b87b;border-radius:50%;background:#231d37}
+.box-dots i.active{background:#ffdf96;box-shadow:0 0 5px #ffdc85}
+.aurora.bloom-hug #hotspots .custom-station{left:.6%;top:49%;width:38.6%;height:25%;border-radius:16%}
+.aurora.bloom-hug #hotspots .random-station{left:63%;top:44%;width:36.5%;height:29%;border-radius:16%}
+.hug-station::after{content:'✦';position:absolute;color:#fff0bb;font:19px Georgia,serif;text-shadow:0 0 7px #e2a94e,0 0 13px #d59e47;pointer-events:none}
+.custom-station::after{left:12%;top:10%}.random-station::after{right:12%;top:12%}
+.station-plaque{position:absolute;display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:1px;color:#51361f;text-shadow:0 .3px #f8e9ca;font:700 clamp(8px,2.75cqw,11px)/1 Georgia,serif!important;text-align:center;pointer-events:none;margin:0!important;white-space:nowrap}
+.station-plaque>span{display:block;font:inherit!important;margin:0!important;direction:ltr}
+.station-plaque small{display:block!important;font:600 clamp(7px,2.3cqw,10px)/1.05 Tahoma,Arial,sans-serif!important;color:#593c25;margin:1px 0 0}
+.custom-station .station-plaque{left:33%;top:67.5%;width:47%;height:12%}
+.random-station .station-plaque{left:19%;top:80.5%;width:54%;height:11%}
+.box-sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.box-turn{transition:none}}

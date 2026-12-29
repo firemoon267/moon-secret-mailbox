@@ -14,6 +14,27 @@
     <a class="gateway gateway-bloom" data-world="bloom" href="bloom/login.html"><span class="nameplate">Moon in Bloom<span lang="ar" dir="rtl">القمر المتفتح</span></span></a>
   </nav>
 </main>
-<script>document.querySelectorAll('[data-world]').forEach(a=>a.addEventListener('click',()=>{try{sessionStorage.setItem('moon-world',a.dataset.world)}catch{}}));</script>
+<script>
+(() => {
+  const night = document.querySelector('.gateway-night');
+  function isPhone() {
+    return navigator.userAgentData?.mobile === true ||
+      /iPhone|iPod|Android.*Mobile/i.test(navigator.userAgent) ||
+      (matchMedia('(pointer: coarse)').matches &&
+       matchMedia('(max-width: 600px), (max-height: 600px)').matches);
+  }
+  function routeNight() {
+    const mobile = isPhone();
+    night.href = mobile ? 'aurora/login.html' : 'classic-login.html';
+    night.dataset.world = mobile ? 'aurora' : 'classic';
+  }
+  routeNight();
+  window.addEventListener('resize', routeNight);
+  document.querySelectorAll('[data-world]').forEach(a => a.addEventListener('click', () => {
+    if (a === night) routeNight();
+    try { sessionStorage.setItem('moon-world', a.dataset.world); } catch {}
+  }));
+})();
+</script>
 </body>
 </html>

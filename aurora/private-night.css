@@ -1,0 +1,104 @@
+/* Midnight Aurora mobile Phase 3. Shared functionality and tested layout remain in the
+   local copies of the Bloom modules; this file contains only Aurora presentation. */
+body.aurora.bloom-private,body.aurora.bloom-chapter{background:#090914;color:#f0d9b2;color-scheme:dark}
+body.aurora .bloom-scene,body.aurora.bloom-chapter #scene{background:#0c0a1b;container-type:inline-size}
+body.aurora .bloom-scene .bloom-header{background:linear-gradient(#090915ed,#09091580 65%,transparent)}
+body.aurora .bloom-header a{background:#17132de6;color:#ffe3ae;border-color:#a17b4c}
+body.aurora .bloom-header h1{color:#f5d59a;text-shadow:0 2px 6px #000;font-weight:600;font-size:clamp(16px,4.6cqw,24px)}
+body.aurora .bloom-header small{color:#edcfaa}
+body.aurora .firemoon-frame{left:39.75%;top:20.95%;width:45.55%;height:13.58%;object-fit:cover;object-position:center 53%}
+body.aurora .chapter-door{left:1.5%;top:18.5%;width:27.5%;height:36%}
+body.aurora .laptop-hot{left:41.5%;top:45.5%;width:25.8%;height:9.5%}
+body.aurora .globe{left:80%;top:40.5%;width:18.8%;height:10.4%}
+body.aurora .bookshelf-hot{left:8.8%;top:50.4%;width:16%;height:15%}
+body.aurora .journal-hot{left:31%;top:50.4%;width:15%;height:15%}
+body.aurora .diary-hot{left:54.7%;top:50.4%;width:15%;height:15%}
+body.aurora .keepsake-hot{left:75.3%;top:50.4%;width:16%;height:15%}
+body.aurora .bloom-glitter i{opacity:.7;filter:drop-shadow(0 0 3px #a05f12)}
+body.aurora .bloom-host{left:5%;right:5%;bottom:6%;gap:6px}
+body.aurora .bloom-host button{width:34%}
+body.aurora .bloom-host img{max-height:22dvh;filter:drop-shadow(0 5px 8px #05040ba0)}
+body.aurora .bloom-speech{background:#17132deb;border-color:#ac814c;color:#f7dfb4;box-shadow:0 4px 16px #04030990}
+body.aurora .bloom-speech small{color:#e1c9af}
+/* Four ribbon targets and the corresponding index on the parchment page. */
+body.aurora .chapter-dedication,body.aurora .chapter-page-links{position:absolute;z-index:2;color:#432a2c;text-align:center;font-family:Georgia,"Times New Roman",serif;min-width:0;box-sizing:border-box}
+body.aurora .chapter-dedication{left:15%;width:33%;top:34.5%;height:14%;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:2px 1px;line-height:1.13}
+body.aurora .chapter-dedication strong{font-size:clamp(10px,4.1cqw,20px);color:#593345}
+body.aurora .chapter-dedication p{margin:0;font-size:clamp(8px,2.85cqw,14px);font-style:italic;line-height:1.2}
+body.aurora .chapter-dedication small{display:block;font-size:.86em;color:inherit;line-height:1.2;margin-top:2px}
+body.aurora .chapter-page-links{left:53.5%;width:34.4%;top:33.55%;height:15.8%;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:0}
+body.aurora .chapter-page-links button{width:100%;min-width:0;min-height:0;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;box-sizing:border-box;padding:0 1px;margin:0;border:0;border-bottom:1px solid #88664355;border-radius:0;background:transparent;box-shadow:none;text-shadow:none;font:bold clamp(8px,3.03cqw,14px)/1.04 Georgia,"Times New Roman",serif;color:#672e47;cursor:pointer;touch-action:manipulation;white-space:normal}
+body.aurora .chapter-page-links button:nth-child(2){color:#4d2f71}
+body.aurora .chapter-page-links button:nth-child(3){color:#175b5e}
+body.aurora .chapter-page-links button:nth-child(4){color:#734718;border-bottom:0}
+body.aurora .chapter-page-links small{display:block;font-size:.82em;color:inherit;line-height:1.12;margin:1px 0 0}
+body.aurora .chapter-page-links button:focus-visible,body.aurora .chapter-page-links button:hover{outline:1px solid currentColor;background:#fff4cd5c;border-radius:4px}
+/* Moonstream: warm, dark interface, no gameplay or board-sizing changes. */
+body.aurora.bloom-private #game:not([hidden]){background:radial-gradient(ellipse at top,#211632,#10142d 75%,#0b0d20);color:#f2dcbb}
+body.aurora.bloom-private #game .toolbar h2,body.aurora.bloom-private #game .dispenser h3,body.aurora.bloom-private #game #status,body.aurora.bloom-private #game .help{color:#f2d4a4}
+body.aurora.bloom-private #game .toolbar button,body.aurora.bloom-private #game .pipeactions button,body.aurora.bloom-private #game .entrycard button{background:#28233d;color:#f6dfbc;border-color:#9e805b}
+body.aurora.bloom-private #game .race{background:#15142c;border-color:#826744}
+body.aurora.bloom-private #game .race :is(#clock,#score,#best){background:#28233c;color:#f6dfbc;border-color:#997b54}
+body.aurora.bloom-private #game .boardwrap #grid{background:#23213d;border-color:#a78350}
+body.aurora.bloom-private #game .race .cell{background:#393650;border-color:#615778}
+body.aurora.bloom-private #game .race .cell.valid{background:#386c57;box-shadow:inset 0 0 0 2px #a4dbab}
+body.aurora.bloom-private #game .race .cell.spill{background:#4090ad}
+body.aurora.bloom-private #game .race #queue .pickpipe{background:#2b2740;border-color:#9b7952}
+body.aurora.bloom-private #game .race #queue .chosen{background:#51432c;outline-color:#e8c477}
+body.aurora.bloom-private #game .race .cloud{background:#201b35;border-color:#a58355;color:#f4ddc2}
+body.aurora.bloom-private #game .entrycard{background:linear-gradient(#151126,#242245);color:#f8dfb3;border-color:#ac8953}
+body.aurora.bloom-private #game .entrycard button[aria-pressed=true]{background:#5d486d;color:#ffebc9;border-color:#f2cf8d}
+/* Chapter record and exam: retain the proven portrait spacing; do not recolor book
+   pages, qualification certificates, or the certificate ceremony. */
+body.aurora.bloom-chapter #panel:not(.certificateFit):not(.ceremonyActive):not(.readingActive):is(.bloom-journey,.bloom-exam){
+  --ink:#f1dbbb;--rose:#dfade3;--muted:#dcc5ba;--gold:#e4bf83;--line:#765c4e;
+  background:radial-gradient(ellipse at 8% 0%,#2a1c3c,transparent 46%),linear-gradient(#111126,#191932);
+  color:var(--ink);border-color:#a78353;box-shadow:0 0 0 3px #ba925419 inset,0 18px 60px #050412ad
+}
+body.aurora.bloom-chapter #panel:not(.certificateFit):not(.ceremonyActive):not(.readingActive):is(.bloom-journey,.bloom-exam) #content>h2{color:#f3d39b;border-color:#73583d}
+body.aurora.bloom-chapter #panel:not(.certificateFit):not(.ceremonyActive):not(.readingActive):is(.bloom-journey,.bloom-exam) #content>h2 small{color:#ddc6b2}
+body.aurora.bloom-chapter #panel:not(.certificateFit):not(.ceremonyActive):not(.readingActive):is(.bloom-journey,.bloom-exam) #close{background:#29213b;border-color:#a4835b;color:#efd39b}
+body.aurora.bloom-chapter #panel :is(.journey-identity,.chapter-rank-strip,.chapter-exam-detail,.chapter-exam-brief,.chapter-metrics,.journey-history){background:#262039;border-color:#84684f;color:var(--ink)}
+body.aurora.bloom-chapter #panel .journey-identity:before{border-color:#b0915b4d}
+body.aurora.bloom-chapter #panel :is(.journey-identity,.chapter-rank-strip,.chapter-exam-detail) h3,
+body.aurora.bloom-chapter #panel .chapter-metrics strong,
+body.aurora.bloom-chapter #panel .journey-step-info strong,
+body.aurora.bloom-chapter #panel .journey-score,
+body.aurora.bloom-chapter #panel .journey-history summary{color:#f4d39a}
+body.aurora.bloom-chapter #panel .chapter-metrics>div+div,body.aurora.bloom-chapter #panel .journey-step,body.aurora.bloom-chapter #panel .journey-history p{border-color:#67536b}
+body.aurora.bloom-chapter #panel :is(.chapter-metrics span,.journey-step-status,.journey-history p,.chapter-exam-note,.chapter-unlock-note,.chapter-goal){color:#d9c3b5}
+body.aurora.bloom-chapter #panel :is(.chapter-actions,.chapter-exam-brief) button{background:#302641;color:#f2d9b3;border-color:#a3845b}
+body.aurora.bloom-chapter #panel .chapter-actions button:hover{background:#4a3558}
+body.aurora.bloom-chapter #panel .chapter-level{background:linear-gradient(145deg,#2a2541,#1d1d35);border-color:#8c7051;color:#f4dbb5}
+body.aurora.bloom-chapter #panel .chapter-level .chapter-level-state{color:#d4c1c0}
+body.aurora.bloom-chapter #panel .chapter-level[data-state=locked]{background:#18172c;color:#c5b5bf}
+body.aurora.bloom-chapter #panel .chapter-level[data-state=passed]{background:#223b37;border-color:#6c9a80}
+body.aurora.bloom-chapter #panel .chapter-level[data-state=passed] .chapter-level-state{color:#b6edc8}
+body.aurora.bloom-chapter #panel .chapter-level[aria-pressed=true]{background:#4a355e;color:#fff0d1;border-color:#e3bc82;outline-color:#e3bc82}
+body.aurora.bloom-chapter #panel .chapter-start button{background:#604575;border-color:#c6a075;color:#fff0d4}
+body.aurora.bloom-chapter #panel .chapter-start button:disabled{background:#282437;color:#c5b8bd;border-color:#71647a}
+body.aurora.bloom-chapter #panel .chapter-start button:disabled small{color:#c5b8bd}
+body.aurora.bloom-chapter #panel .chapter-start button:not(:disabled):hover{background:#71548a}
+body.aurora.bloom-chapter #panel.bloom-exam .examPlay :is(.examMain,.examAssistant,.examRight){background:#212039;color:var(--ink);border-color:#80664c}
+body.aurora.bloom-chapter #panel.bloom-exam .examPlay .examMain{background:#212039}
+body.aurora.bloom-chapter #panel.bloom-exam .examPlay :is(.examCounter,.examCounter small,.questionSheet h3,.questionSheet h3 small,.examSpeech,.examSpeech small){color:#f2dbb6}
+body.aurora.bloom-chapter #panel.bloom-exam .examPlay .answerGrid button{background:#302941;color:#f4e4cb;border-color:#80674e}
+body.aurora.bloom-chapter #panel.bloom-exam .examPlay .answerGrid button[aria-pressed=true]{background:#594572;border-color:#e5bf86;color:#fff2d6}
+body.aurora.bloom-chapter #panel.bloom-exam .examPlay :is(.examNav button,.examAssistant button,.examRight>button){background:#322942;color:#f2dbb6;border-color:#96794f}
+body.aurora.bloom-chapter #panel.bloom-exam .examPlay :is(.examNav button:last-child:not(:disabled),.examRight>button:nth-last-child(2)){background:#614d79;color:#fff0d4;border-color:#baa071}
+body.aurora.bloom-chapter #panel.bloom-exam .examPlay .questionNavigator{background:#25213b;border-color:#9b805e}
+body.aurora.bloom-chapter #panel.bloom-exam .examPlay .questionNavigator :is(summary,summary small,.examLegend){color:#edcfaa}
+body.aurora.bloom-chapter #panel.bloom-exam .examPlay .questionMap button{background:#322b48;color:#f7dfb7;border-color:#9a805e}
+body.aurora.bloom-chapter #panel.bloom-exam .examPlay .questionMap button.answered{background:#315c48;color:#def4d7;border-color:#91c49a}
+body.aurora.bloom-chapter #panel.bloom-exam .examPlay .questionMap button.current{outline-color:#edc777}
+body.aurora.bloom-chapter #panel.bloom-exam .examPlay .examLegend span:first-child{color:#b5e2af}
+body.aurora.bloom-chapter #panel.bloom-exam .examPlay :is(.flagMark,.examLegend span:nth-child(2)){color:#e9bb69}
+body.aurora .chapter-answer-progress{background:#393149;color:#c7a6df}
+body.aurora .chapter-answer-progress::-webkit-progress-bar{background:#393149}
+body.aurora .chapter-answer-progress::-webkit-progress-value{background:#c7a6df}
+body.aurora .chapter-answer-progress::-moz-progress-bar{background:#c7a6df}
+@media(orientation:landscape) and (max-height:520px){
+ body.aurora .bloom-header h1{font-size:clamp(11px,4.6cqw,14px)}
+ body.aurora .chapter-page-links button{font-size:clamp(6px,3.03cqw,10px)}
+ body.aurora .chapter-dedication p{font-size:clamp(6px,2.85cqw,10px)}
+}

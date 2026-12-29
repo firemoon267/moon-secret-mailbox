@@ -1,0 +1,113 @@
+/* Moon in Bloom Phase 2 polish — isolated from the original world and Surprise Room. */
+/* Respect the existing reader's per-language saved font sizes. */
+.bloom-mailbox #letter.reading-letter .moon-writing,
+.bloom-mailbox #letter.reading-letter .moon-writing p[dir=rtl]{
+ font-size:var(--letter-size,14px)!important;
+}
+.bloom-mailbox #letter.reading-letter .moon-writing h2{font-size:1.2em!important}
+.bloom-mailbox #letter .moon-letter-languages button.letterFont{min-width:38px;min-height:36px;padding:4px 8px;font-size:14px}
+
+/* Hug Station: clock is centred on the painted floral clock face. */
+.bloom-hug #roomview #time{
+ top:18.4%;left:74.5%;width:15.6%;height:5.5%;
+ color:#534333;font:600 clamp(8px,2.5vw,11px)/1.16 Georgia,serif;
+ text-shadow:none;white-space:nowrap;gap:2px;
+}
+.bloom-hug #roomview #time strong{font:inherit}
+.bloom-hug #roomview #time span{font-size:.83em;margin:0}
+/* Match the stage and dialogue to the room, not the old desktop stage. */
+.bloom-hug #roomview .stage.bloom-host{
+ position:absolute;inset:auto 5% max(2.2%,env(safe-area-inset-bottom)) 5%;
+ width:auto;height:15.5%;max-height:none;max-width:none;margin:0;
+ display:grid;grid-template-columns:minmax(0,32%) minmax(0,1fr);
+ gap:7px;align-items:center;z-index:5;
+}
+.bloom-hug #roomview .stage.bloom-host #ghost{
+ width:100%;height:100%;min-width:0;max-height:100%;max-width:100%;
+ object-fit:contain;align-self:center;pointer-events:auto;
+}
+.bloom-hug #roomview .stage.bloom-host .bubble{
+ position:relative;inset:auto;transform:none;translate:none;
+ width:100%;max-width:none;min-width:0;height:auto;max-height:100%;
+ padding:7px 9px;overflow:auto;overscroll-behavior:contain;
+ font-size:clamp(11px,3.05vw,14px);line-height:1.3;
+ background:#fffaf2f5;color:#405344;border:1px solid #cbb38f;
+ border-radius:12px;text-align:left;box-shadow:0 2px 8px #a3845b35;
+ pointer-events:auto;visibility:visible;overflow-wrap:anywhere;
+}
+.bloom-hug #roomview .stage.bloom-host .bubble:after,
+.bloom-hug #roomview .stage.bloom-host .bubble:before{display:none}
+.bloom-hug #roomview .stage.bloom-host #speech{margin:0;padding:0;min-width:0}
+.bloom-hug #roomview .stage.bloom-host #speech span{color:#465745;font-size:11px;line-height:1.35}
+.bloom-hug:has(#panel:not([hidden])) #roomview .stage.bloom-host{visibility:hidden;pointer-events:none}
+
+/* Clinic: keep light backgrounds and bilingual text legible.
+   Doctor greets from the carpet; the conversation uses a compact scrollable panel. */
+.bloom-clinic #clinic .consult{margin:0;min-width:0;min-height:0}
+.bloom-clinic #clinic .consult #speech span,
+.bloom-clinic #clinic .consult #choices span,
+.bloom-clinic #clinic .consult #clinic-room-back span,
+.bloom-clinic #clinic .consult #activity span,
+.bloom-clinic #clinic .bloom-head span,
+.bloom-clinic #clinic .bloom-head small,
+.bloom-clinic #clinic .audio-bar span{color:#405344}
+.bloom-clinic #clinic .consult #speech span{display:block;font:clamp(11px,3.1vw,13px)/1.42 Tahoma,Arial,sans-serif;margin-top:5px}
+.bloom-clinic #clinic .consult #choices button{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.bloom-clinic #clinic .consult #choices span{display:block;font:11px/1.3 Tahoma,Arial,sans-serif}
+.bloom-clinic.clinic-explore #clinic .consult{
+ inset:0;left:0;right:0;bottom:0;top:0;width:100%;height:100%;
+ display:block;pointer-events:none;
+}
+.bloom-clinic.clinic-explore #clinic .consult aside{
+ position:absolute;left:50%;top:66%;height:14%;width:30%;
+ transform:translateX(-50%);justify-content:center;pointer-events:auto;margin:0;
+}
+.bloom-clinic.clinic-explore #clinic .consult #doctor{
+ height:100%;width:100%;min-width:0;display:block;
+}
+.bloom-clinic.clinic-explore #clinic .consult #doctor img{
+ width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;
+}
+.bloom-clinic.clinic-explore #clinic .consult article{
+ position:absolute;top:80.6%;bottom:max(1.5%,env(safe-area-inset-bottom));
+ left:12%;right:12%;width:auto;height:max-content;max-height:17.8%;
+ overflow:auto;overscroll-behavior:contain;min-width:0;min-height:0;
+ padding:6px 8px;text-align:center;pointer-events:auto;
+}
+.bloom-clinic.clinic-explore #clinic .consult #speech{font-size:12px;line-height:1.25;margin-bottom:4px}
+.bloom-clinic.clinic-explore #clinic .consult #speech span{font-size:10px;line-height:1.3;margin-top:3px}
+.bloom-clinic.clinic-explore #clinic #choices{grid-template-columns:1fr;gap:0}
+.bloom-clinic.clinic-explore #clinic #choices button{font-size:11px;min-height:35px;padding:4px}
+.bloom-clinic.clinic-explore #clinic #choices button span{font-size:10px;margin-top:1px}
+.bloom-clinic:not(.clinic-explore) #clinic .consult{
+ inset:15% 4% max(2%,env(safe-area-inset-bottom));max-height:none;
+ display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
+ gap:7px;
+}
+.bloom-clinic:not(.clinic-explore) #clinic .consult aside{
+ flex:0 1 15%;height:15%;width:100%;min-height:55px;max-height:100px;
+}
+.bloom-clinic:not(.clinic-explore) #clinic .consult #doctor{height:100%;width:30%}
+.bloom-clinic:not(.clinic-explore) #clinic .consult #doctor img{height:100%;width:100%;max-height:100%}
+.bloom-clinic:not(.clinic-explore) #clinic .consult article{
+ flex:0 1 auto;width:100%;max-width:100%;height:auto;min-height:0;max-height:100%;
+ overflow:auto;overscroll-behavior:contain;padding:10px;
+}
+.bloom-clinic:not(.clinic-explore) #clinic .consult #speech{font-size:14px;line-height:1.35}
+.bloom-clinic:not(.clinic-explore) #clinic .consult #choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bloom-clinic #clinic .consult #activity{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.bloom-clinic #clinic .consult #activity:not(:has(.full)) img{max-width:100%;height:auto}
+/* Measure each game's floating dialogue before positioning it. */
+.bloom-clinic .full .arcade-pop{
+ max-width:min(230px,calc(100% - 20px));width:max-content;
+ white-space:normal;overflow-wrap:anywhere;font-size:12px;line-height:1.3;
+ padding:7px 9px;color:#405344;background:#fff8ecf8;border-color:#d4b88a;
+ text-align:center;animation:bloom-room-pop 1.8s both;
+}
+.bloom-clinic .full .arcade-pop span,.bloom-clinic .full .game-comment span,
+.bloom-clinic .full .game-top span,.bloom-clinic .full .arcade-foot span,
+.bloom-clinic .full .arcade-award p span,.bloom-clinic .full .recipe span{color:#405344}
+@keyframes bloom-room-pop{0%{opacity:0}12%,82%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.bloom-clinic .full .arcade-pop{animation:none}}
+/* Keep the standalone game board independent of the conversation scrollbox. */
+.bloom-clinic:has(.full) #clinic .consult article{overflow:visible}
