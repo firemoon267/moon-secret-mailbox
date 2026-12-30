@@ -23,6 +23,14 @@
         button.textContent = 'Private Writing Desk · مكتب القمر الخاص';
         button.onclick = () => { location.href = desk.href; };
         terminalTabs.append(button);
+        if(inBloom){
+          const pillow=document.getElementById('observatoryPillow');
+          if(pillow){
+            pillow.hidden=false;
+            pillow.onclick=()=>{location.href=new URL('observatory.html?world=bloom&from=pillow',document.baseURI).href};
+            db.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT')pillow.hidden=true});
+          }
+        }
       } catch {}
     })();
     return;
@@ -32,6 +40,7 @@
   // known Bloom entry can opt into the Bloom return route.
   const inBloom = current.searchParams.get('world') === 'bloom';
   if (!inBloom) return;
+  const deskObservatory=document.getElementById('deskObservatoryLink');if(deskObservatory)deskObservatory.hidden=true;
 
   const sharedPages = new Set(['editor.html', 'welcome-editor.html', 'observatory.html']);
   for (const link of document.querySelectorAll('a[href]')) {

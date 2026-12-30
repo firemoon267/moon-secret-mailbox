@@ -102,3 +102,7 @@ body.aurora .chapter-answer-progress::-moz-progress-bar{background:#c7a6df}
  body.aurora .chapter-page-links button{font-size:clamp(6px,3.03cqw,10px)}
  body.aurora .chapter-dedication p{font-size:clamp(6px,2.85cqw,10px)}
 }
+/* Admin-only pink pillow: above the laptop, without overlapping its tap area. */
+body.aurora .observatory-pillow{left:47.7%;top:41.3%;width:16%;height:4.1%;min-height:0;z-index:4;border-radius:40%}
+body.aurora .observatory-pillow[hidden]{display:none!important}
+body.aurora .observatory-pillow .bloom-glitter i{font-size:12px}

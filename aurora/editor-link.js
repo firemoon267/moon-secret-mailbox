@@ -16,5 +16,8 @@
     button.append(arabic);
     button.onclick = () => { location.href = new URL('aurora/editor.html', document.baseURI).href; };
     tabs.append(button);
+    const pillow=document.getElementById('observatoryPillow');
+    if(pillow){pillow.hidden=false;pillow.onclick=()=>{location.href=new URL('aurora/observatory.html?from=pillow',document.baseURI).href};db.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT')pillow.hidden=true})}
+
   } catch {}
 })();

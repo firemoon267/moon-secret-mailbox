@@ -359,3 +359,9 @@ body.bloom-private .pipe-menu-actions button{white-space:normal;overflow-wrap:an
   body.bloom-private #result .competitive-actions button{min-height:44px}
   body.bloom-private #result .competitive-time{font-size:clamp(42px,16vw,65px)}
 }
+
+/* Small pink flower pillow above the laptop; no overlap with the laptop art. */
+body.bloom-private .observatory-pillow{left:62.5%;top:42.4%;width:15%;height:4.5%;min-height:0;z-index:4;border-radius:40%}
+body.bloom-private .observatory-pillow[hidden]{display:none!important}
+body.bloom-private .observatory-pillow .bloom-glitter i{font-size:12px}
+body.bloom-private .laptop-hot{top:46.9%;height:8.3%}
