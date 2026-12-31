@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Moon's Private Exam Editor</title>
 <link rel="stylesheet" href="editor.css?v=planner3">
-<link rel="stylesheet" href="exam-editor.css?v=4">
+<link rel="stylesheet" href="exam-editor.css?v=5">
 </head>
 <body>
 <main class="exam-studio">
@@ -18,6 +18,7 @@
       <select id="bankLevel"></select>
     </label>
     <p id="bankCount" aria-live="polite"></p>
+    <progress class="bank-size-progress" id="bankProgress" value="0" max="1" aria-label="Bank size · حجم البنك"></progress>
     <label for="questionSearch">Find a question <small lang="ar" dir="rtl">البحث عن سؤال</small>
       <input id="questionSearch" type="search" placeholder="Search · بحث">
     </label>
@@ -31,6 +32,8 @@
   <section class="exam-import" aria-labelledby="importTitle">
     <h2 id="importTitle">Quick Paste, Import &amp; Replace <small lang="ar" dir="rtl">اللصق السريع والاستيراد والاستبدال</small></h2>
     <label for="importLevel">Target level <small lang="ar" dir="rtl">المستوى المستهدف</small><select id="importLevel"></select></label>
+    <p id="importBankCount" aria-live="polite"></p>
+    <progress class="bank-size-progress" id="importBankProgress" value="0" max="1" aria-label="Bank size · حجم البنك"></progress>
     <label for="importMode">Action <small lang="ar" dir="rtl">الإجراء</small>
       <select id="importMode">
         <option value="add">Add new questions · إضافة أسئلة جديدة</option>
@@ -52,6 +55,7 @@
       <div id="slotList" class="slot-list slot-grid" role="group" aria-label="Question slots · خانات الأسئلة"></div>
       <div class="slot-legend">
         <span><i class="legend-replaced" aria-hidden="true"></i>Replaced <small lang="ar" dir="rtl">مستبدل</small></span>
+        <span><i class="legend-added" aria-hidden="true"></i>Added <small lang="ar" dir="rtl">مضاف</small></span>
         <span><i class="legend-selected" aria-hidden="true"></i>Selected <small lang="ar" dir="rtl">محدد</small></span>
         <span><i class="legend-original" aria-hidden="true"></i>Not replaced <small lang="ar" dir="rtl">غير مستبدل</small></span>
       </div>
@@ -117,6 +121,6 @@
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="exam-editor.js?v=4"></script>
+<script src="exam-editor.js?v=5"></script>
 </body>
 </html>

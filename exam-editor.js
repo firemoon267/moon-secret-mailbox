@@ -5,6 +5,9 @@ const levels=[
  ['Beginner','المبتدئ',20],['Intermediate','المتوسط',25],['Advanced','المتقدم',30],
  ['Expert','الخبير',40],['Master','المتمرس',50],['Grand Final','الاختبار النهائي',60]
 ];
+// Original bank boundaries recorded before the dedicated-bank expansion.
+const originalSizes=[20,25,30,20,15,20];
+const prefixes=['B','I','A','E','M','G'];
 const world=new URL(location.href).searchParams.get('world');
 $('back').href=world==='aurora'?'aurora/editor.html':world==='bloom'?'editor.html?world=bloom':'editor.html';
 const client=supabase.createClient(MOON_CONFIG.url,MOON_CONFIG.key,{
@@ -17,6 +20,17 @@ const selectedSlots=new Set();
 const slotId=q=>q?slotIds.get(q):null;
 const sortedSlots=level=>group[level].slice().sort((a,b)=>slotId(a).localeCompare(slotId(b),'en',{numeric:true}));
 const bySlot=(level,id)=>group[level].find(q=>slotId(q)===id);
+function isAdded(q){
+ const id=slotId(q),level=q.level;
+ return typeof id==='string'&&id.startsWith(prefixes[level])&&/^\d+$/.test(id.slice(1))&&Number(id.slice(1))>originalSizes[level];
+}
+function bankProgress(level, labelId, progressId){
+ const count=group[level].length,goal=levels[level][2],missing=Math.max(0,goal-count);
+ const detail=missing?missing+' more needed · '+(level>=3?'earlier questions may still fill the exam':'own bank incomplete'):'Dedicated bank ready';
+ const ar=missing?'متبقي '+missing+' سؤال · '+(level>=3?'قد يُستكمل الاختبار بأسئلة سابقة':'بنك المستوى غير مكتمل'):'بنك المستوى المستقل جاهز';
+ bilingual($(labelId),count+' / '+goal+' bank questions · '+detail,count+' / '+goal+' سؤال في البنك · '+ar);
+ const bar=$(progressId);bar.max=goal;bar.value=Math.min(count,goal);
+}
 let replacementPending=null;
 let current=null,dirty=false,busy=false,authorized=false,pending=null,signedOut=false,bulkPending=[];
 const labels='ABCD';
@@ -67,10 +81,7 @@ function bankLevel(){return Number($('bankLevel').value)}
 function canLeave(){return !busy&&(!dirty||confirm('Discard unsaved changes? / تجاهل التغييرات غير المحفوظة؟'))}
 function renderPicker(){
  const level=bankLevel(),questions=group[level],query=$('questionSearch').value.trim().toLowerCase();
- const count=questions.length,required=levels[level][2];
- const en=count+' bank questions · '+required+' per examination'+(level>=3?' · earlier levels may fill remaining places':'');
- const ar=count+' سؤال في البنك · '+required+' سؤالًا في الاختبار'+(level>=3?' · قد تُستكمل من المستويات السابقة':'');
- bilingual($('bankCount'),en,ar);
+ bankProgress(level,'bankCount','bankProgress');
  const pick=$('questionPick');pick.replaceChildren();
  option(pick,'','Choose an existing question… / اختر سؤالاً موجوداً…');
  questions.forEach((q,i)=>{
@@ -285,25 +296,27 @@ function renderSlots(){
  $('quickFill').hidden=mode!=='add';
  $('slotControls').hidden=mode!=='selected';
  bilingual($('bulkReview'),mode==='add'?'Review new questions':'Review replacement',mode==='add'?'مراجعة الأسئلة الجديدة':'مراجعة الاستبدال');
- const all=sortedSlots(importLevel());
+ const level=importLevel(),all=sortedSlots(level);
+ bankProgress(level,'importBankCount','importBankProgress');
  const valid=new Set(all.map(slotId));
  for(const id of selectedSlots)if(!valid.has(id))selectedSlots.delete(id);
  const list=$('slotList');list.replaceChildren();
  if(mode==='add')return;
- const revised=all.filter(q=>revisedSlots.has(slotId(q))).length;
- bilingual($('revisionCount'),revised+' / '+all.length+' replaced',revised+' / '+all.length+' مستبدلة');
- $('revisionProgress').max=Math.max(1,all.length);$('revisionProgress').value=revised;
+ const original=all.filter(q=>!isAdded(q)),added=all.length-original.length;
+ const revised=original.filter(q=>revisedSlots.has(slotId(q))).length;
+ bilingual($('revisionCount'),revised+' / '+original.length+' originals replaced · '+added+' added',revised+' / '+original.length+' من الأصلية مستبدلة · '+added+' مضافة');
+ $('revisionProgress').max=Math.max(1,original.length);$('revisionProgress').value=revised;
  updateGridCount();
  for(const q of all){
-  const id=slotId(q),replaced=revisedSlots.has(id);
+  const id=slotId(q),added=isAdded(q),replaced=revisedSlots.has(id);
   const tile=node('button',list,id);tile.type='button';tile.className='slot-tile';
-  tile.dataset.replaced=String(replaced);
+  tile.dataset.replaced=String(replaced);tile.dataset.added=String(added);
   tile.title=q.q||id;
   const refresh=()=>{
    const selected=mode==='entire'||selectedSlots.has(id);
    tile.dataset.selected=String(selected);
    tile.setAttribute('aria-pressed',String(selected));
-   tile.setAttribute('aria-label',id+' · '+(replaced?'Replaced · مستبدل':'Not replaced · غير مستبدل')+(selected?' · Selected · محدد':''));
+   tile.setAttribute('aria-label',id+' · '+(added?'Added · مضاف':replaced?'Replaced · مستبدل':'Not replaced · غير مستبدل')+(selected?' · Selected · محدد':''));
    if(mode==='entire')tile.setAttribute('aria-disabled','true');
   };
   refresh();
@@ -317,7 +330,7 @@ function renderSlots(){
 $('importMode').onchange=()=>{selectedSlots.clear();renderSlots()};
 $('importLevel').onchange=()=>{selectedSlots.clear();renderSlots()};
 $('selectSlots').onclick=()=>{for(const q of sortedSlots(importLevel()))selectedSlots.add(slotId(q));renderSlots()};
-$('selectRemaining').onclick=()=>{selectedSlots.clear();for(const q of sortedSlots(importLevel()))if(!revisedSlots.has(slotId(q)))selectedSlots.add(slotId(q));renderSlots()};
+$('selectRemaining').onclick=()=>{selectedSlots.clear();for(const q of sortedSlots(importLevel()))if(!isAdded(q)&&!revisedSlots.has(slotId(q)))selectedSlots.add(slotId(q));renderSlots()};
 $('clearSlots').onclick=()=>{selectedSlots.clear();renderSlots()};
 $('resetRevision').onclick=async()=>{
  if(!authorized||busy)return;

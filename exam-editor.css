@@ -101,3 +101,13 @@
 .legend-replaced{background:#326b54}.legend-selected{background:#d6b574}.legend-original{background:#34413e}
 .exam-studio button.revision-reset{display:block;width:auto;max-width:100%;min-height:36px;margin:12px 0 2px;padding:6px 10px;border:1px solid #796b4c;background:transparent;color:#d7c9aa;font-size:12px}
 @media(max-width:340px){.exam-studio .slot-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.exam-studio .slot-actions button{font-size:11px}}
+
+/* Dedicated-bank progress and compact added-slot colour. */
+#bankCount,#importBankCount{margin:8px 0 6px;color:#f0d6a5;font-size:14px;font-weight:700}
+.bank-size-progress{display:block;width:100%;height:7px;appearance:none;border:0;border-radius:9px;overflow:hidden;background:#42504b;accent-color:#70a9c5;margin:0 0 12px}
+.bank-size-progress::-webkit-progress-bar{background:#42504b}
+.bank-size-progress::-webkit-progress-value{background:#70a9c5;border-radius:9px}
+.bank-size-progress::-moz-progress-bar{background:#70a9c5;border-radius:9px}
+.exam-studio .slot-grid button.slot-tile[data-added=true]{background:#315d78;border-color:#77a9c7;color:#fff}
+.exam-studio .slot-grid button.slot-tile[data-added=true][data-selected=true]{background:#d6b574;border-color:#e2c88b;color:#332410;box-shadow:inset 0 0 0 2px #315d78}
+.legend-added{background:#315d78}
