@@ -26,8 +26,8 @@ function isAdded(q){
 }
 function bankProgress(level, labelId, progressId){
  const count=group[level].length,goal=levels[level][2],missing=Math.max(0,goal-count);
- const detail=missing?missing+' more needed · '+(level>=3?'earlier questions may still fill the exam':'own bank incomplete'):'Dedicated bank ready';
- const ar=missing?'متبقي '+missing+' سؤال · '+(level>=3?'قد يُستكمل الاختبار بأسئلة سابقة':'بنك المستوى غير مكتمل'):'بنك المستوى المستقل جاهز';
+ const detail=missing?missing+' more needed · Exam not ready':'Dedicated bank ready';
+ const ar=missing?'متبقي '+missing+' سؤال · الاختبار غير جاهز':'بنك المستوى المستقل جاهز';
  bilingual($(labelId),count+' / '+goal+' bank questions · '+detail,count+' / '+goal+' سؤال في البنك · '+ar);
  const bar=$(progressId);bar.max=goal;bar.value=Math.min(count,goal);
 }
