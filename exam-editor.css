@@ -73,3 +73,31 @@
 .slot-choice strong{color:#efc77a}
 .current-slot{border:1px solid #796b4c;border-radius:8px;padding:10px}
 .slot-old{background:#e9dfce;color:#514334;border-radius:8px;padding:10px;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* Compact colour-coded revision grid. Selected uses gold; an emerald
+   inset outline indicates a previously replaced tile that is selected. */
+.slot-panel{padding:10px}
+.revision-progress{margin-bottom:10px}
+#revisionCount{color:#f0d6a5;font-weight:700;font-size:15px;margin:0 0 7px}
+#revisionProgress{display:block;width:100%;height:7px;appearance:none;border:0;border-radius:9px;overflow:hidden;background:#42504b;accent-color:#4baf86}
+#revisionProgress::-webkit-progress-bar{background:#42504b;border-radius:9px}
+#revisionProgress::-webkit-progress-value{background:#4baf86;border-radius:9px}
+#revisionProgress::-moz-progress-bar{background:#4baf86;border-radius:9px}
+.exam-studio .slot-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.exam-studio .slot-actions button{width:100%;min-width:0;min-height:42px;margin:0;padding:5px 2px;font-size:13px;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
+.exam-studio .slot-actions button small{font-size:10px;line-height:1.3}
+#slotCount{font-size:13px;margin:10px 0 6px}
+.exam-studio .slot-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-height:none;overflow:visible;margin:0;padding:0}
+.exam-studio .slot-grid button.slot-tile{display:flex;align-items:center;justify-content:center;min-width:0;width:100%;min-height:40px;padding:5px 1px;margin:0;border-radius:8px;border:1px solid #68746f;background:#34413e;color:#f1ede3;font-size:13px;line-height:1.15;font-weight:700;letter-spacing:0;box-shadow:none;white-space:nowrap;cursor:pointer}
+.exam-studio .slot-grid button.slot-tile[data-replaced=true]{background:#326b54;border-color:#65a88a;color:#fff}
+.exam-studio .slot-grid button.slot-tile[data-selected=true]{background:#d6b574;border-color:#e2c88b;color:#332410}
+.exam-studio .slot-grid button.slot-tile[data-replaced=true][data-selected=true]{box-shadow:inset 0 0 0 2px #327b60}
+.exam-studio .slot-grid button.slot-tile:focus-visible{outline:2px solid #fff2c8;outline-offset:2px}
+.exam-studio .slot-grid button.slot-tile[aria-disabled=true]{cursor:default}
+.slot-legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:12px 0 8px;font-size:11px;color:#e8dfce}
+.slot-legend>span{display:grid;grid-template-columns:10px 1fr;align-items:center;gap:0 4px}
+.slot-legend small{grid-column:2;font-size:10px}
+.slot-legend i{width:10px;height:10px;display:inline-block;border-radius:3px;border:1px solid #9d9b8e}
+.legend-replaced{background:#326b54}.legend-selected{background:#d6b574}.legend-original{background:#34413e}
+.exam-studio button.revision-reset{display:block;width:auto;max-width:100%;min-height:36px;margin:12px 0 2px;padding:6px 10px;border:1px solid #796b4c;background:transparent;color:#d7c9aa;font-size:12px}
+@media(max-width:340px){.exam-studio .slot-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.exam-studio .slot-actions button{font-size:11px}}

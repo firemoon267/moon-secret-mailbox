@@ -12,6 +12,7 @@ const client=supabase.createClient(MOON_CONFIG.url,MOON_CONFIG.key,{
 });
 const group=Array.from({length:6},()=>[]);
 const slotIds=new WeakMap();
+const revisedSlots=new Set();
 const selectedSlots=new Set();
 const slotId=q=>q?slotIds.get(q):null;
 const sortedSlots=level=>group[level].slice().sort((a,b)=>slotId(a).localeCompare(slotId(b),'en',{numeric:true}));
@@ -109,16 +110,20 @@ async function fetchBank(){
  if(signedOut)throw Error('Administrator access required.');
  if(!Array.isArray(data)||data.length!==6)throw Error('Question bank not available.');
  const next=Array.from({length:6},()=>null);
+ const revisedNext=new Set();
  for(const item of data){
   if(!Number.isInteger(item.level)||item.level<0||item.level>5||!Array.isArray(item.questions)||next[item.level])throw Error('Invalid question bank response.');
   const seen=new Set();
   next[item.level]=item.questions.map(entry=>{
    if(typeof entry.id!=='string'||!entry.id||seen.has(entry.id)||!entry.question||entry.question.level!==item.level)throw Error('Invalid slot response.');
+   if(typeof entry.replaced!=='boolean')throw Error('Revision colours are not installed yet. Run the new SQL first.');
+   if(entry.replaced)revisedNext.add(entry.id);
    seen.add(entry.id);slotIds.set(entry.question,entry.id);return entry.question;
   }).sort((a,b)=>slotId(a).localeCompare(slotId(b),'en',{numeric:true}));
  }
  if(next.some(x=>!x))throw Error('Incomplete question bank.');
  for(let i=0;i<6;i++)group[i]=next[i];
+ revisedSlots.clear();for(const id of revisedNext)revisedSlots.add(id);
  renderSlots();
 }
 function values(){
@@ -269,6 +274,11 @@ function targets(){
  const mode=$('importMode').value;
  return sortedSlots(importLevel()).filter(q=>mode==='entire'||selectedSlots.has(slotId(q)));
 }
+function updateGridCount(){
+ const total=sortedSlots(importLevel()).length;
+ const picked=targets().length;
+ bilingual($('slotCount'),picked+' of '+total+' selected',picked+' من '+total+' محددة');
+}
 function renderSlots(){
  const mode=$('importMode').value||'add';
  $('slotPanel').hidden=mode==='add';
@@ -280,27 +290,56 @@ function renderSlots(){
  for(const id of selectedSlots)if(!valid.has(id))selectedSlots.delete(id);
  const list=$('slotList');list.replaceChildren();
  if(mode==='add')return;
- if(mode==='entire'){
-  bilingual($('slotCount'),'All '+all.length+' slots selected','تم تحديد جميع الخانات: '+all.length);
-  node('p',list,all.map(slotId).join(' · '));
- }else{
-  bilingual($('slotCount'),selectedSlots.size+' of '+all.length+' slots selected',selectedSlots.size+' من '+all.length+' خانة محددة');
-  for(const q of all){
-   const row=node('label',list);row.className='slot-choice';
-   const check=node('input',row);check.type='checkbox';check.checked=selectedSlots.has(slotId(q));
-   const caption=node('span',row);node('strong',caption,slotId(q));node('span',caption,' · '+String(q.q||'').slice(0,100));
-   node('small',caption,String(q.ar||'').slice(0,100)).dir='rtl';
-   check.onchange=()=>{
-    if(check.checked)selectedSlots.add(slotId(q));else selectedSlots.delete(slotId(q));
-    bilingual($('slotCount'),selectedSlots.size+' of '+all.length+' slots selected',selectedSlots.size+' من '+all.length+' خانة محددة');
-   };
-  }
+ const revised=all.filter(q=>revisedSlots.has(slotId(q))).length;
+ bilingual($('revisionCount'),revised+' / '+all.length+' replaced',revised+' / '+all.length+' مستبدلة');
+ $('revisionProgress').max=Math.max(1,all.length);$('revisionProgress').value=revised;
+ updateGridCount();
+ for(const q of all){
+  const id=slotId(q),replaced=revisedSlots.has(id);
+  const tile=node('button',list,id);tile.type='button';tile.className='slot-tile';
+  tile.dataset.replaced=String(replaced);
+  tile.title=q.q||id;
+  const refresh=()=>{
+   const selected=mode==='entire'||selectedSlots.has(id);
+   tile.dataset.selected=String(selected);
+   tile.setAttribute('aria-pressed',String(selected));
+   tile.setAttribute('aria-label',id+' · '+(replaced?'Replaced · مستبدل':'Not replaced · غير مستبدل')+(selected?' · Selected · محدد':''));
+   if(mode==='entire')tile.setAttribute('aria-disabled','true');
+  };
+  refresh();
+  tile.onclick=()=>{
+   if(busy||!authorized||mode!=='selected')return;
+   if(selectedSlots.has(id))selectedSlots.delete(id);else selectedSlots.add(id);
+   refresh();updateGridCount();
+  };
  }
 }
 $('importMode').onchange=()=>{selectedSlots.clear();renderSlots()};
 $('importLevel').onchange=()=>{selectedSlots.clear();renderSlots()};
 $('selectSlots').onclick=()=>{for(const q of sortedSlots(importLevel()))selectedSlots.add(slotId(q));renderSlots()};
+$('selectRemaining').onclick=()=>{selectedSlots.clear();for(const q of sortedSlots(importLevel()))if(!revisedSlots.has(slotId(q)))selectedSlots.add(slotId(q));renderSlots()};
 $('clearSlots').onclick=()=>{selectedSlots.clear();renderSlots()};
+$('resetRevision').onclick=async()=>{
+ if(!authorized||busy)return;
+ const level=importLevel();
+ if(!confirm('Reset revision colours for '+levels[level][0]+' only? No questions or exam results will change. / إعادة ضبط ألوان هذا المستوى فقط؟ لن تتغير الأسئلة أو النتائج.'))return;
+ setBusy(true);
+ let saved=false;
+ try{
+  const {error}=await client.rpc('moon_admin_exam_reset_revision_v1',{p_level:level});
+  if(error)throw error;saved=true;
+  await fetchBank();
+  if(signedOut)return;
+  selectedSlots.clear();renderSlots();
+  if(current&&!dirty){const fresh=bySlot(current.level,slotId(current));show(fresh||null);}
+  importStatus('Revision colours reset for '+levels[level][0]+'. Questions unchanged.','تمت إعادة ضبط ألوان المستوى دون تغيير الأسئلة.');
+ }catch(e){
+  if(!signedOut){
+   if(saved){authorized=false;$('examStudio').hidden=true;status('Colours reset. Reload to refresh the editor.','تمت إعادة ضبط الألوان. أعد تحميل المحرر.',true);}
+   else importStatus('Reset not confirmed. Reload to check colours. '+(e.message||''),'لم يتم تأكيد إعادة الضبط. أعد تحميل الصفحة للتحقق.',true);
+  }
+ }finally{setBusy(false)}
+};
 function validateReplacement(qs,old){
  if(!old.length)throw Error('Select at least one question slot.');
  if(qs.length!==old.length)throw Error('Selected '+old.length+' slots but pasted '+qs.length+' questions. Counts must match.');
@@ -473,7 +512,7 @@ client.auth.onAuthStateChange(event=>{
  if(event==='SIGNED_OUT'){
   signedOut=true;authorized=false;current=null;pending=null;dirty=false;for(const list of group)list.length=0;
   $('examStudio').hidden=true;if($('questionPreview').open)$('questionPreview').close();
-  if($('bulkPreview').open)$('bulkPreview').close();bulkPending=[];replacementPending=null;selectedSlots.clear();$('slotList').replaceChildren();$('bulkQuestions').replaceChildren();$('importText').value='';
+  if($('bulkPreview').open)$('bulkPreview').close();bulkPending=[];replacementPending=null;selectedSlots.clear();revisedSlots.clear();$('slotList').replaceChildren();$('bulkQuestions').replaceChildren();$('importText').value='';
   $('previewQuestion').replaceChildren();$('questionForm').reset();$('questionPick').replaceChildren();
   status('Administrator access required.','يلزم دخول المسؤول.',true);
  }

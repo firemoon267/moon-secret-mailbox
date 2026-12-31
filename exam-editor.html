@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Moon's Private Exam Editor</title>
 <link rel="stylesheet" href="editor.css?v=planner3">
-<link rel="stylesheet" href="exam-editor.css?v=3">
+<link rel="stylesheet" href="exam-editor.css?v=4">
 </head>
 <body>
 <main class="exam-studio">
@@ -39,12 +39,23 @@
       </select>
     </label>
     <section id="slotPanel" class="slot-panel" hidden>
-      <p id="slotCount" aria-live="polite"></p>
-      <div id="slotControls" class="import-buttons">
-        <button type="button" id="selectSlots">Select all <small lang="ar" dir="rtl">تحديد الكل</small></button>
-        <button type="button" id="clearSlots">Clear <small lang="ar" dir="rtl">إلغاء التحديد</small></button>
+      <div class="revision-progress">
+        <p id="revisionCount" aria-live="polite"></p>
+        <progress id="revisionProgress" value="0" max="1" aria-label="Revision progress · تقدم المراجعة"></progress>
       </div>
-      <div id="slotList" class="slot-list"></div>
+      <div id="slotControls" class="slot-actions">
+        <button type="button" id="selectRemaining">Remaining <small lang="ar" dir="rtl">المتبقية</small></button>
+        <button type="button" id="selectSlots">All <small lang="ar" dir="rtl">الكل</small></button>
+        <button type="button" id="clearSlots">Clear <small lang="ar" dir="rtl">إلغاء</small></button>
+      </div>
+      <p id="slotCount" aria-live="polite"></p>
+      <div id="slotList" class="slot-list slot-grid" role="group" aria-label="Question slots · خانات الأسئلة"></div>
+      <div class="slot-legend">
+        <span><i class="legend-replaced" aria-hidden="true"></i>Replaced <small lang="ar" dir="rtl">مستبدل</small></span>
+        <span><i class="legend-selected" aria-hidden="true"></i>Selected <small lang="ar" dir="rtl">محدد</small></span>
+        <span><i class="legend-original" aria-hidden="true"></i>Not replaced <small lang="ar" dir="rtl">غير مستبدل</small></span>
+      </div>
+      <button type="button" id="resetRevision" class="revision-reset">Reset progress colours <small lang="ar" dir="rtl">إعادة ضبط ألوان التقدم</small></button>
       <p class="bilingual-hint">Paste the exact number of selected questions, in the displayed slot order. Their IDs and levels stay the same. <small lang="ar" dir="rtl">ألصق عدد الأسئلة المحددة بالضبط وبترتيب الخانات المعروض. تبقى المعرفات والمستويات كما هي.</small></p>
     </section>
     <label for="importText">Paste one or more questions <small lang="ar" dir="rtl">ألصق سؤالاً واحداً أو أكثر</small>
@@ -106,6 +117,6 @@
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="exam-editor.js?v=3"></script>
+<script src="exam-editor.js?v=4"></script>
 </body>
 </html>
