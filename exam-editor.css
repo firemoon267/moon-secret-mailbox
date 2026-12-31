@@ -61,3 +61,15 @@
 #bulkProgress{font-weight:bold;overflow-wrap:anywhere}
 @media(max-width:580px){.exam-import{padding:12px}.import-buttons button{flex-basis:100%}}
 .bilingual-hint{color:#d7c9aa;font-size:14px;line-height:1.5;margin:12px 0}
+
+/* Stable slot replacement controls */
+.exam-studio [hidden]{display:none!important}
+.slot-panel{border:1px solid #796b4c;border-radius:10px;padding:12px;margin:12px 0;background:#102d23}
+#slotCount,.current-slot{color:#f0d6a5;font-size:15px;font-weight:bold}
+.slot-list{max-height:340px;overflow-y:auto;margin-top:8px;border-radius:8px;overflow-wrap:anywhere}
+.exam-studio label.slot-choice{display:flex;align-items:flex-start;gap:10px;padding:10px 4px;margin:0;border-bottom:1px solid #526b58;cursor:pointer}
+.exam-studio label.slot-choice input{width:19px;height:19px;flex:none;margin:2px 0 0;accent-color:#d9b56e}
+.slot-choice span{min-width:0}
+.slot-choice strong{color:#efc77a}
+.current-slot{border:1px solid #796b4c;border-radius:8px;padding:10px}
+.slot-old{background:#e9dfce;color:#514334;border-radius:8px;padding:10px;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}

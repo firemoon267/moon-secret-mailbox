@@ -11,6 +11,12 @@ const client=supabase.createClient(MOON_CONFIG.url,MOON_CONFIG.key,{
  auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true}
 });
 const group=Array.from({length:6},()=>[]);
+const slotIds=new WeakMap();
+const selectedSlots=new Set();
+const slotId=q=>q?slotIds.get(q):null;
+const sortedSlots=level=>group[level].slice().sort((a,b)=>slotId(a).localeCompare(slotId(b),'en',{numeric:true}));
+const bySlot=(level,id)=>group[level].find(q=>slotId(q)===id);
+let replacementPending=null;
 let current=null,dirty=false,busy=false,authorized=false,pending=null,signedOut=false,bulkPending=[];
 const labels='ABCD';
 const bilingual=(el,en,ar)=>{el.textContent=en;const small=document.createElement('small');small.lang='ar';small.dir='rtl';small.textContent=ar;el.append(small)};
@@ -67,23 +73,25 @@ function renderPicker(){
  const pick=$('questionPick');pick.replaceChildren();
  option(pick,'','Choose an existing question… / اختر سؤالاً موجوداً…');
  questions.forEach((q,i)=>{
-  if(query&&!([q.q,q.ar,...(q.ref||[])].join(' ').toLowerCase().includes(query)))return;
-  option(pick,i,(i+1)+'. '+String(q.q||q.ar||'Untitled').replace(/\s+/g,' ').slice(0,125));
+  if(query&&!([slotId(q),q.q,q.ar,...(q.ref||[])].join(' ').toLowerCase().includes(query)))return;
+  option(pick,slotId(q),slotId(q)+' · '+String(q.q||q.ar||'Untitled').replace(/\s+/g,' ').slice(0,125));
  });
- const i=questions.indexOf(current);
- pick.value=i<0?'':String(i);
+ pick.value=slotId(current)||'';
  if(pick.selectedIndex<0)pick.value='';
 }
 function show(q=null){
  current=q;dirty=false;pending=null;
  $('questionLevel').value=q?String(q.level):String(bankLevel());
+ $('questionLevel').disabled=Boolean(q);
+ $('currentSlot').hidden=!q;
+ if(q)bilingual($('currentSlot'),'Replacing slot '+slotId(q),'استبدال الخانة '+slotId(q));
  setPair('question',q?[q.q,q.ar]:[]);
  for(let i=0;i<4;i++)setPair('option_'+i,q?.options?.[i]);
  $('correctAnswer').value=Number.isInteger(q?.answer)&&q.answer>=0&&q.answer<4?String(q.answer):'';
  setPair('explanation',q?.explanation);
  setPair('reference',q?.ref);
- bilingual($('formTitle'),q?'Edit question':'New question',q?'تعديل السؤال':'سؤال جديد');
- bilingual($('reviewQuestion'),q?'Review & update':'Review & publish',q?'مراجعة وتحديث':'مراجعة ونشر');
+ bilingual($('formTitle'),q?'Replace question':'New question',q?'استبدال السؤال':'سؤال جديد');
+ bilingual($('reviewQuestion'),q?'Review & replace':'Review & publish',q?'مراجعة واستبدال':'مراجعة ونشر');
  $('deleteQuestion').hidden=!q;renderPicker();
 }
 function setBusy(value){
@@ -93,19 +101,25 @@ function setBusy(value){
  $('publishQuestion').disabled=value;
  $('closeBulk').disabled=value;
  $('publishBulk').disabled=value;
+ if(!value)$('questionLevel').disabled=Boolean(current);
 }
 async function fetchBank(){
- const {data,error}=await client.rpc('moon_admin_exam_export',{p_level:null});
+ const {data,error}=await client.rpc('moon_admin_exam_slots_v1');
  if(error)throw error;
  if(signedOut)throw Error('Administrator access required.');
  if(!Array.isArray(data)||data.length!==6)throw Error('Question bank not available.');
  const next=Array.from({length:6},()=>null);
  for(const item of data){
   if(!Number.isInteger(item.level)||item.level<0||item.level>5||!Array.isArray(item.questions)||next[item.level])throw Error('Invalid question bank response.');
-  next[item.level]=item.questions;
+  const seen=new Set();
+  next[item.level]=item.questions.map(entry=>{
+   if(typeof entry.id!=='string'||!entry.id||seen.has(entry.id)||!entry.question||entry.question.level!==item.level)throw Error('Invalid slot response.');
+   seen.add(entry.id);slotIds.set(entry.question,entry.id);return entry.question;
+  }).sort((a,b)=>slotId(a).localeCompare(slotId(b),'en',{numeric:true}));
  }
  if(next.some(x=>!x))throw Error('Incomplete question bank.');
  for(let i=0;i<6;i++)group[i]=next[i];
+ renderSlots();
 }
 function values(){
  const [q,ar]=getPair('question');
@@ -131,8 +145,10 @@ function renderQuestion(root,q){
  lines('Source: '+q.ref[0],'المصدر: '+q.ref[1]);
  }
 function preview(q){
- const root=$('previewQuestion');root.replaceChildren();renderQuestion(root,q);
- bilingual($('publishQuestion'),current?'Update question':'Publish question',current?'تحديث السؤال':'نشر السؤال');
+ const root=$('previewQuestion');root.replaceChildren();
+ if(current)node('p',root,'Slot: '+slotId(current)+' · permanent replacement / استبدال دائم');
+ renderQuestion(root,q);
+ bilingual($('publishQuestion'),current?'Replace '+slotId(current):'Publish question',current?'استبدال '+slotId(current):'نشر السؤال');
  $('questionPreview').showModal();
 }
 async function mutate(action,q=null){
@@ -142,7 +158,9 @@ async function mutate(action,q=null){
  status('Saving question bank…','جارٍ حفظ بنك الأسئلة…');
  let changed=false;
  try{
-  const {data,error}=await client.rpc('moon_admin_exam_edit',{p_action:action,p_original:original,p_question:q});
+  const {data,error}=action==='update'
+   ?await client.rpc('moon_admin_exam_replace_slots_v1',{p_level:original.level,p_replacements:[{id:slotId(original),original,question:q}],p_entire:false})
+   :await client.rpc('moon_admin_exam_edit',{p_action:action,p_original:original,p_question:q});
   if(error)throw error;
   changed=true;dirty=false;
   if($('questionPreview').open)$('questionPreview').close();
@@ -150,12 +168,12 @@ async function mutate(action,q=null){
   if(action==='delete'){
    show();status('Question deleted.','تم حذف السؤال.');
   }else{
-   const saved=data?.question;
+   const saved=action==='update'?q:data?.question;
    if(!saved||!Number.isInteger(saved.level))throw Error('Saved, but the response could not be read.');
    $('bankLevel').value=String(saved.level);$('questionSearch').value='';
-   const found=group[saved.level].find(v=>JSON.stringify(v)===JSON.stringify(saved));
+   const found=action==='update'?bySlot(saved.level,slotId(original)):group[saved.level].find(v=>questionKey(v)===questionKey(saved));
    show(found||null);
-   status(action==='create'?'Question published.':'Question updated.',action==='create'?'تم نشر السؤال.':'تم تحديث السؤال.');
+   status(action==='create'?'Question published.':'Question replaced.',action==='create'?'تم نشر السؤال.':'تم استبدال السؤال.');
   }
  }catch(e){
   if(changed){
@@ -231,6 +249,10 @@ function asImport(q){
  return [fmt('Question',[q.q,q.ar]),...q.options.map((p,i)=>fmt(labels[i],p)),
  'Correct answer: '+labels[q.answer],fmt('Explanation',q.explanation),fmt('Reference',q.ref)].join('\n\n');
 }
+function exactQuestion(q){
+ const stable=x=>Array.isArray(x)?x.map(stable):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,stable(x[k])])):x;
+ return JSON.stringify(stable(q));
+}
 function questionKey(q){
  return JSON.stringify([q.level,q.q,q.ar,q.options,q.answer,q.explanation,q.ref]);
 }
@@ -241,6 +263,54 @@ function validateNew(questions){
   if(seen.has(key))throw Error('Question '+(i+1)+' duplicates an existing question or another question in this batch.');
   seen.add(key);
  });
+}
+function importLevel(){return Number($('importLevel').value)}
+function targets(){
+ const mode=$('importMode').value;
+ return sortedSlots(importLevel()).filter(q=>mode==='entire'||selectedSlots.has(slotId(q)));
+}
+function renderSlots(){
+ const mode=$('importMode').value||'add';
+ $('slotPanel').hidden=mode==='add';
+ $('quickFill').hidden=mode!=='add';
+ $('slotControls').hidden=mode!=='selected';
+ bilingual($('bulkReview'),mode==='add'?'Review new questions':'Review replacement',mode==='add'?'مراجعة الأسئلة الجديدة':'مراجعة الاستبدال');
+ const all=sortedSlots(importLevel());
+ const valid=new Set(all.map(slotId));
+ for(const id of selectedSlots)if(!valid.has(id))selectedSlots.delete(id);
+ const list=$('slotList');list.replaceChildren();
+ if(mode==='add')return;
+ if(mode==='entire'){
+  bilingual($('slotCount'),'All '+all.length+' slots selected','تم تحديد جميع الخانات: '+all.length);
+  node('p',list,all.map(slotId).join(' · '));
+ }else{
+  bilingual($('slotCount'),selectedSlots.size+' of '+all.length+' slots selected',selectedSlots.size+' من '+all.length+' خانة محددة');
+  for(const q of all){
+   const row=node('label',list);row.className='slot-choice';
+   const check=node('input',row);check.type='checkbox';check.checked=selectedSlots.has(slotId(q));
+   const caption=node('span',row);node('strong',caption,slotId(q));node('span',caption,' · '+String(q.q||'').slice(0,100));
+   node('small',caption,String(q.ar||'').slice(0,100)).dir='rtl';
+   check.onchange=()=>{
+    if(check.checked)selectedSlots.add(slotId(q));else selectedSlots.delete(slotId(q));
+    bilingual($('slotCount'),selectedSlots.size+' of '+all.length+' slots selected',selectedSlots.size+' من '+all.length+' خانة محددة');
+   };
+  }
+ }
+}
+$('importMode').onchange=()=>{selectedSlots.clear();renderSlots()};
+$('importLevel').onchange=()=>{selectedSlots.clear();renderSlots()};
+$('selectSlots').onclick=()=>{for(const q of sortedSlots(importLevel()))selectedSlots.add(slotId(q));renderSlots()};
+$('clearSlots').onclick=()=>{selectedSlots.clear();renderSlots()};
+function validateReplacement(qs,old){
+ if(!old.length)throw Error('Select at least one question slot.');
+ if(qs.length!==old.length)throw Error('Selected '+old.length+' slots but pasted '+qs.length+' questions. Counts must match.');
+ const ids=new Set(old.map(slotId));
+ const seen=new Set(group.flat().filter(q=>!ids.has(slotId(q))).map(questionKey));
+ for(const [i,q] of qs.entries()){
+  const key=questionKey(q);
+  if(seen.has(key))throw Error('Replacement '+(i+1)+' duplicates another question in the final bank.');
+  seen.add(key);
+ }
 }
 function fillForm(q){
  $('questionLevel').value=String(q.level);
@@ -267,25 +337,74 @@ $('quickFill').onclick=()=>{
 $('bulkReview').onclick=()=>{
  if(!authorized||busy)return;
  try{
-  const qs=parseImport($('importText').value,Number($('importLevel').value));validateNew(qs);
+  const mode=$('importMode').value||'add', qs=parseImport($('importText').value,importLevel());
+  const old=mode==='add'?[]:targets();
+  if(mode==='add')validateNew(qs);else {
+   validateReplacement(qs,old);
+   if(dirty&&!confirm('Discard unsaved manual edits if this replacement succeeds? / تجاهل التعديلات اليدوية غير المحفوظة عند نجاح الاستبدال؟'))return;
+  }
   bulkPending=qs;
-  bilingual($('bulkSummary'),qs.length+' new question(s) · '+levels[qs[0].level][0],qs.length+' سؤال جديد · '+levels[qs[0].level][1]);
+  replacementPending=mode==='add'?null:{level:importLevel(),entire:mode==='entire',entries:old.map((q,i)=>({id:slotId(q),original:q,question:qs[i]}))};
+  bilingual($('bulkTitle'),mode==='add'?'Review new questions':'Review permanent replacement',mode==='add'?'مراجعة الأسئلة الجديدة':'مراجعة الاستبدال الدائم');
+  bilingual($('bulkSummary'),mode==='add'?qs.length+' new question(s) · '+levels[qs[0].level][0]:qs.length+' replacement(s) · '+levels[qs[0].level][0]+' · no slots added or removed',mode==='add'?qs.length+' سؤال جديد · '+levels[qs[0].level][1]:qs.length+' استبدال · '+levels[qs[0].level][1]+' · دون إضافة أو حذف خانات');
   const root=$('bulkQuestions');root.replaceChildren();
   qs.forEach((q,i)=>{
    const detail=node('details',root);detail.className='bulk-item';detail.open=i===0;
-   const summary=node('summary',detail,(i+1)+'. '+q.q);
+   const summary=node('summary',detail,(mode==='add'?(i+1)+'. ':slotId(old[i])+' · ')+q.q);
    node('small',summary,q.ar).dir='rtl';
+   if(mode!=='add'){
+    const prior=node('div',detail);prior.className='slot-old';
+    bilingual(prior,'Current question: '+old[i].q,'السؤال الحالي: '+old[i].ar);
+    const label=node('p',detail);bilingual(label,'Replacement question','السؤال البديل');
+   }
    renderQuestion(detail,q);
   });
   $('bulkProgress').textContent='';
-  bilingual($('publishBulk'),'Publish '+qs.length+' new question(s)','نشر '+qs.length+' سؤال جديد');
+  bilingual($('publishBulk'),mode==='add'?'Publish '+qs.length+' new question(s)':'Permanently replace '+qs.length+' slots',mode==='add'?'نشر '+qs.length+' سؤال جديد':'استبدال '+qs.length+' خانة نهائياً');
   $('bulkPreview').showModal();
- }catch(e){importStatus(e.message,'تحقق من الأسئلة قبل الاستيراد.',true)}
+ }catch(e){importStatus(e.message,'تحقق من الأسئلة والخانات قبل المتابعة.',true)}
 };
 $('closeBulk').onclick=()=>{if(!busy)$('bulkPreview').close()};
 $('bulkPreview').addEventListener('cancel',e=>{if(busy)e.preventDefault()});
+async function publishReplacement(plan){
+ if(!confirm('Permanently replace '+plan.entries.length+' active question(s)? IDs and previous examination results will stay unchanged. / استبدال '+plan.entries.length+' سؤال نهائياً؟ ستبقى المعرفات والنتائج السابقة دون تغيير.'))return;
+ setBusy(true);
+ bilingual($('bulkProgress'),'Replacing all selected slots together…','جارٍ استبدال جميع الخانات المحددة معاً…');
+ const activeId=slotId(current),activeLevel=current?.level;
+ let succeeded=false,requestError=null;
+ try{
+  const {data,error}=await client.rpc('moon_admin_exam_replace_slots_v1',{p_level:plan.level,p_replacements:plan.entries,p_entire:plan.entire});
+  if(error)throw error;
+  succeeded=data?.replaced===plan.entries.length;
+  if(!succeeded)throw Error('Unexpected replacement response. Verify the bank before retrying.');
+ }catch(e){requestError=e}
+ try{
+  if(!signedOut){
+   await fetchBank();
+   // If the response was lost, verify all selected slots against the latest bank.
+   const matches=plan.entries.filter(e=>{const q=bySlot(plan.level,e.id);return q&&exactQuestion(q)===exactQuestion(e.question)}).length;
+   if(succeeded||matches===plan.entries.length){
+    $('importText').value='';selectedSlots.clear();
+    show(activeId?bySlot(activeLevel,activeId)||null:null);renderSlots();
+    importStatus(plan.entries.length+' slots replaced. No questions added or removed.','تم استبدال '+plan.entries.length+' خانة دون إضافة أو حذف أسئلة.');
+   }else{
+    // The preview is stale after any failed request. Keep pasted text and reload
+    // the latest IDs; a new explicit preview is required before retrying.
+    const previous=activeId?bySlot(activeLevel,activeId):null;
+    if(!dirty)show(previous||null);else renderPicker();
+    importStatus('Replacement not confirmed. Review the refreshed bank before retrying. '+(requestError?.message||''),'لم يتم تأكيد الاستبدال. راجع البنك المحدّث قبل المحاولة مجدداً.',true);
+   }
+  }
+ }catch(e){
+  if(!signedOut){authorized=false;$('examStudio').hidden=true;status(succeeded?'Replacement saved. Reload to refresh the bank.':'Replacement not confirmed. Reload and inspect the selected slots before retrying.','أعد تحميل الصفحة وتحقق من الخانات قبل المتابعة.',true);}
+ }
+ if($('bulkPreview').open)$('bulkPreview').close();
+ bulkPending=[];replacementPending=null;$('bulkQuestions').replaceChildren();setBusy(false);
+ if(!signedOut&&authorized)$('importStatus').scrollIntoView({block:'center',behavior:'smooth'});
+}
 $('publishBulk').onclick=async()=>{
  if(!authorized||busy||!bulkPending.length)return;
+ if(replacementPending)return publishReplacement(replacementPending);
  const batch=bulkPending.slice();let saved=0, failure=null;
  setBusy(true);
  try{
@@ -300,7 +419,7 @@ $('publishBulk').onclick=async()=>{
  try{
   if(!signedOut){
    await fetchBank();
-   if(current){const found=group[current.level].find(q=>JSON.stringify(q)===JSON.stringify(current));if(found)current=found;}
+   if(current&&!dirty){const found=bySlot(current.level,slotId(current));if(found)current=found;}
   }
  }catch(e){
   if(!signedOut){
@@ -324,19 +443,20 @@ $('publishBulk').onclick=async()=>{
   $('importStatus').scrollIntoView({block:'center',behavior:'smooth'});
  }
  if($('bulkPreview').open)$('bulkPreview').close();
- bulkPending=[];$('bulkQuestions').replaceChildren();setBusy(false);
+ bulkPending=[];replacementPending=null;$('bulkQuestions').replaceChildren();setBusy(false);
 };
 
 let previousLevel=bankLevel();
+renderSlots();
 $('bankLevel').onchange=()=>{
  if(!canLeave()){$('bankLevel').value=String(previousLevel);return}
- previousLevel=bankLevel();$('importLevel').value=String(previousLevel);$('questionSearch').value='';show();
+ previousLevel=bankLevel();$('importLevel').value=String(previousLevel);selectedSlots.clear();renderSlots();$('questionSearch').value='';show();
 };
 $('questionSearch').oninput=renderPicker;
 $('questionPick').onchange=()=>{
  const value=$('questionPick').value;
  if(value===''||!canLeave()){renderPicker();return}
- const q=group[bankLevel()][Number(value)];if(q)show(q);
+ const q=bySlot(bankLevel(),value);if(q)show(q);
 };
 $('newQuestion').onclick=()=>{if(canLeave())show()};
 $('questionForm').oninput=()=>{dirty=true};
@@ -346,14 +466,14 @@ $('questionForm').onsubmit=e=>{
 };
 $('closePreview').onclick=()=>{if(!busy)$('questionPreview').close()};
 $('questionPreview').addEventListener('cancel',e=>{if(busy)e.preventDefault()});
-$('publishQuestion').onclick=()=>{if(pending&&!busy)mutate(current?'update':'create',pending).then(()=>{previousLevel=bankLevel()})};
+$('publishQuestion').onclick=()=>{if(pending&&!busy&&(!current||confirm('Permanently replace '+slotId(current)+'? / استبدال '+slotId(current)+' نهائياً؟')))mutate(current?'update':'create',pending).then(()=>{previousLevel=bankLevel()})};
 $('deleteQuestion').onclick=()=>{if(current&&!busy&&confirm('Delete this question from future examinations? Past attempts will remain unchanged. / حذف السؤال من الاختبارات القادمة؟ لن تتغير المحاولات السابقة.'))mutate('delete')};
 window.addEventListener('beforeunload',e=>{if(dirty||busy||$('importText').value.trim()){e.preventDefault();e.returnValue=''}});
 client.auth.onAuthStateChange(event=>{
  if(event==='SIGNED_OUT'){
   signedOut=true;authorized=false;current=null;pending=null;dirty=false;for(const list of group)list.length=0;
   $('examStudio').hidden=true;if($('questionPreview').open)$('questionPreview').close();
-  if($('bulkPreview').open)$('bulkPreview').close();bulkPending=[];$('bulkQuestions').replaceChildren();$('importText').value='';
+  if($('bulkPreview').open)$('bulkPreview').close();bulkPending=[];replacementPending=null;selectedSlots.clear();$('slotList').replaceChildren();$('bulkQuestions').replaceChildren();$('importText').value='';
   $('previewQuestion').replaceChildren();$('questionForm').reset();$('questionPick').replaceChildren();
   status('Administrator access required.','يلزم دخول المسؤول.',true);
  }
