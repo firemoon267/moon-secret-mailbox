@@ -1,0 +1,42 @@
+.exam-studio{max-width:840px}
+.exam-studio h1{color:#f2d69d;margin-bottom:14px}
+.exam-studio small{display:block;font-size:.8em;font-weight:400;line-height:1.5}
+.exam-studio h2{font-size:22px;color:#e8c789}
+.exam-studio label small{margin:1px 0 4px;color:#d7c9aa}
+.exam-studio input,.exam-studio textarea,.exam-studio select{min-width:0;max-width:100%;font-size:16px}
+.exam-studio select{overflow:hidden;text-overflow:ellipsis}
+.exam-studio textarea{min-height:80px}
+.exam-studio #examStatus{margin:12px 0;padding:10px 12px;border:1px solid #a88b61;background:#173a2d;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.exam-studio #examStatus[data-error=true]{background:#5a3034}
+.exam-bank-picker, #questionForm{background:#14382c;border:1px solid #796b4c;border-radius:12px;padding:16px;margin:12px 0}
+.exam-bank-picker label:first-child{margin-top:0}
+.exam-bank-picker #bankCount{color:#f0d6a5;font-size:14px;margin:0}
+.exam-pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+.exam-pick label{margin-bottom:0;min-width:0}
+.exam-pick button{min-height:46px}
+.exam-studio #optionsFields{border:1px solid #796b4c;border-radius:10px;padding:12px;min-width:0;margin:16px 0}
+.exam-studio legend{color:#f0d6a5;padding:0 5px}
+.exam-studio .option-pair{border-bottom:1px solid #546b56;padding:9px 0;min-width:0}
+.exam-studio .option-pair:last-child{border-bottom:0}
+.exam-studio .option-pair label{margin:5px 0}
+.exam-studio .option-pair strong{display:block;color:#e8c789}
+.exam-studio .exam-field-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.exam-studio .exam-field-pair label{min-width:0}
+.exam-studio .exam-actions{margin-bottom:0;justify-content:flex-end;position:sticky;bottom:0}
+.exam-actions #deleteQuestion{background:#842f38;color:#fff3e0}
+.exam-actions #reviewQuestion{margin-left:auto}
+.exam-studio dialog{width:min(92vw,650px);max-height:86dvh;padding:18px}
+.exam-studio dialog h2{color:#76501c;margin-top:0}
+.exam-studio dialog .preview-correct{border:1px solid #81a88b;border-radius:8px;padding:8px;background:#deebd9;color:#17482d;font-weight:bold}
+.exam-studio dialog .preview-line{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}
+.preview-actions{display:flex;flex-wrap:wrap;gap:8px;position:sticky;bottom:0;background:#fff5df;padding-top:10px}
+.preview-actions button{flex:1}
+.preview-actions #publishQuestion{background:#224c38;color:#fff0cb}
+@media(max-width:580px){
+ .exam-studio{padding:12px}
+ .exam-bank-picker,#questionForm{padding:12px}
+ .exam-studio .exam-field-pair{grid-template-columns:1fr;gap:0}
+ .exam-pick{grid-template-columns:1fr}
+ .exam-pick button{width:100%}
+ .exam-actions button{flex:1;min-height:44px}
+}

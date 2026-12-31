@@ -42,7 +42,7 @@
   if (!inBloom) return;
   const deskObservatory=document.getElementById('deskObservatoryLink');if(deskObservatory)deskObservatory.hidden=true;
 
-  const sharedPages = new Set(['editor.html', 'welcome-editor.html', 'observatory.html']);
+  const sharedPages = new Set(['editor.html', 'welcome-editor.html', 'observatory.html', 'exam-editor.html']);
   for (const link of document.querySelectorAll('a[href]')) {
     const target = link.getAttribute('href');
     if (target === 'private.html') {

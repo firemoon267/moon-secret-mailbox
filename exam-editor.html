@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moon's Private Exam Editor</title>
+<link rel="stylesheet" href="editor.css?v=planner3">
+<link rel="stylesheet" href="exam-editor.css?v=1">
+</head>
+<body>
+<main class="exam-studio">
+<a id="back" href="editor.html">‹ Private Writing Desk <small lang="ar" dir="rtl">مكتب القمر الخاص</small></a>
+<h1>☾ Exam Question Editor <small lang="ar" dir="rtl">محرر أسئلة الاختبارات</small></h1>
+<p id="examStatus" role="status">Checking access… <small lang="ar" dir="rtl">جارٍ التحقق من الصلاحيات…</small></p>
+<section id="examStudio" hidden>
+  <section class="exam-bank-picker">
+    <label for="bankLevel">Question bank level <small lang="ar" dir="rtl">مستوى بنك الأسئلة</small>
+      <select id="bankLevel"></select>
+    </label>
+    <p id="bankCount" aria-live="polite"></p>
+    <label for="questionSearch">Find a question <small lang="ar" dir="rtl">البحث عن سؤال</small>
+      <input id="questionSearch" type="search" placeholder="Search · بحث">
+    </label>
+    <div class="exam-pick">
+      <label for="questionPick">Existing questions <small lang="ar" dir="rtl">الأسئلة الموجودة</small>
+        <select id="questionPick"></select>
+      </label>
+      <button type="button" id="newQuestion">＋ New question <small lang="ar" dir="rtl">سؤال جديد</small></button>
+    </div>
+  </section>
+  <form id="questionForm">
+    <h2 id="formTitle">New question <small lang="ar" dir="rtl">سؤال جديد</small></h2>
+    <label for="questionLevel">Examination level <small lang="ar" dir="rtl">مستوى الاختبار</small><select id="questionLevel"></select></label>
+    <div id="questionFields"></div>
+    <fieldset id="optionsFields">
+      <legend>Answer options <small lang="ar" dir="rtl">خيارات الإجابة</small></legend>
+    </fieldset>
+    <label for="correctAnswer">Correct answer <small lang="ar" dir="rtl">الإجابة الصحيحة</small>
+      <select id="correctAnswer" required>
+        <option value="">Choose correct answer · اختر الإجابة الصحيحة</option>
+        <option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option>
+      </select>
+    </label>
+    <div id="referenceFields"></div>
+    <div class="actions exam-actions">
+      <button type="button" id="deleteQuestion" hidden>Delete question <small lang="ar" dir="rtl">حذف السؤال</small></button>
+      <button type="submit" id="reviewQuestion">Review &amp; publish <small lang="ar" dir="rtl">مراجعة ونشر</small></button>
+    </div>
+  </form>
+</section>
+<dialog id="questionPreview" aria-labelledby="previewTitle">
+  <h2 id="previewTitle">Question preview <small lang="ar" dir="rtl">معاينة السؤال</small></h2>
+  <article id="previewQuestion"></article>
+  <div class="preview-actions">
+    <button id="closePreview" type="button">Back to edit <small lang="ar" dir="rtl">العودة للتعديل</small></button>
+    <button id="publishQuestion" type="button">Publish question <small lang="ar" dir="rtl">نشر السؤال</small></button>
+  </div>
+</dialog>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="exam-editor.js?v=1"></script>
+</body>
+</html>
