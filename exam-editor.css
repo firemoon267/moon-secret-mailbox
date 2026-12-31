@@ -40,3 +40,24 @@
  .exam-pick button{width:100%}
  .exam-actions button{flex:1;min-height:44px}
 }
+
+/* Shared bilingual authoring, both worlds. */
+.exam-studio .exam-field-pair{display:block}
+.exam-studio .exam-field-pair textarea{width:100%;resize:vertical;white-space:pre-wrap;line-height:1.55;unicode-bidi:plaintext;text-align:start}
+.exam-studio .exam-field-pair .bilingual-short{min-height:88px}
+.exam-studio .exam-field-pair .bilingual-long{min-height:120px}
+.exam-import{background:#14382c;border:1px solid #796b4c;border-radius:12px;padding:16px;margin:12px 0}
+.exam-import h2{margin-top:0}
+.exam-import textarea{width:100%;resize:vertical;min-height:170px;line-height:1.5;unicode-bidi:plaintext}
+.import-format{margin:12px 0;color:#f0d6a5}
+.import-format summary,.bulk-item summary{cursor:pointer;overflow-wrap:anywhere}
+.import-format pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;background:#0c241e;border:1px solid #796b4c;border-radius:8px;font-size:14px;line-height:1.5}
+.import-buttons{display:flex;gap:8px;flex-wrap:wrap}
+.import-buttons button{flex:1;min-height:48px}
+#importStatus{background:#224c38;color:#fff0cb;padding:10px;border-radius:8px;overflow-wrap:anywhere}
+#importStatus[data-error=true]{background:#842f38;color:#fff3e0}
+.bulk-item{border:1px solid #b69e76;border-radius:10px;margin:10px 0;padding:10px;overflow-wrap:anywhere}
+.bulk-item summary{color:#513b1e;font-weight:bold}
+#bulkProgress{font-weight:bold;overflow-wrap:anywhere}
+@media(max-width:580px){.exam-import{padding:12px}.import-buttons button{flex-basis:100%}}
+.bilingual-hint{color:#d7c9aa;font-size:14px;line-height:1.5;margin:12px 0}

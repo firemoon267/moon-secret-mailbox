@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Moon's Private Exam Editor</title>
 <link rel="stylesheet" href="editor.css?v=planner3">
-<link rel="stylesheet" href="exam-editor.css?v=1">
+<link rel="stylesheet" href="exam-editor.css?v=2">
 </head>
 <body>
 <main class="exam-studio">
@@ -28,9 +28,29 @@
       <button type="button" id="newQuestion">＋ New question <small lang="ar" dir="rtl">سؤال جديد</small></button>
     </div>
   </section>
+  <section class="exam-import" aria-labelledby="importTitle">
+    <h2 id="importTitle">Quick Paste &amp; Bulk Import <small lang="ar" dir="rtl">اللصق السريع والاستيراد الجماعي</small></h2>
+    <label for="importLevel">Level for new questions <small lang="ar" dir="rtl">مستوى الأسئلة الجديدة</small><select id="importLevel"></select></label>
+    <label for="importText">Paste one or more questions <small lang="ar" dir="rtl">ألصق سؤالاً واحداً أو أكثر</small>
+      <textarea id="importText" rows="7" spellcheck="false" placeholder="Question: …&#10;…&#10;&#10;A: …&#10;…&#10;&#10;B: …"></textarea>
+    </label>
+    <details class="import-format">
+      <summary>Copyable format <small lang="ar" dir="rtl">تنسيق قابل للنسخ</small></summary>
+      <pre id="importTemplate"></pre>
+      <button type="button" id="copyFormat">Copy format <small lang="ar" dir="rtl">نسخ التنسيق</small></button>
+      <p>English first, Arabic below. Separate questions with a line containing ===. Use the same level for a batch (up to 100 questions).</p>
+      <small lang="ar" dir="rtl">الإنجليزية أولاً ثم العربية. افصل الأسئلة بسطر يحتوي على ===. استخدم المستوى نفسه للمجموعة (حتى ١٠٠ سؤال).</small>
+    </details>
+    <div class="import-buttons">
+      <button type="button" id="quickFill">Fill editor <small lang="ar" dir="rtl">ملء المحرر</small></button>
+      <button type="button" id="bulkReview">Review new questions <small lang="ar" dir="rtl">مراجعة الأسئلة الجديدة</small></button>
+    </div>
+    <p id="importStatus" role="status" hidden></p>
+  </section>
   <form id="questionForm">
     <h2 id="formTitle">New question <small lang="ar" dir="rtl">سؤال جديد</small></h2>
     <label for="questionLevel">Examination level <small lang="ar" dir="rtl">مستوى الاختبار</small><select id="questionLevel"></select></label>
+    <p class="bilingual-hint">English first, then a blank line and Arabic. For paragraphs, put --- on its own line between languages. <small lang="ar" dir="rtl">الإنجليزية أولاً ثم سطر فارغ ثم العربية. للفقرات، ضع --- في سطر مستقل بين اللغتين.</small></p>
     <div id="questionFields"></div>
     <fieldset id="optionsFields">
       <legend>Answer options <small lang="ar" dir="rtl">خيارات الإجابة</small></legend>
@@ -56,9 +76,19 @@
     <button id="publishQuestion" type="button">Publish question <small lang="ar" dir="rtl">نشر السؤال</small></button>
   </div>
 </dialog>
+<dialog id="bulkPreview" aria-labelledby="bulkTitle">
+  <h2 id="bulkTitle">Review new questions <small lang="ar" dir="rtl">مراجعة الأسئلة الجديدة</small></h2>
+  <p id="bulkSummary"></p>
+  <article id="bulkQuestions"></article>
+  <p id="bulkProgress" role="status" aria-live="polite"></p>
+  <div class="preview-actions">
+    <button id="closeBulk" type="button">Back <small lang="ar" dir="rtl">رجوع</small></button>
+    <button id="publishBulk" type="button">Publish new questions <small lang="ar" dir="rtl">نشر الأسئلة الجديدة</small></button>
+  </div>
+</dialog>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="exam-editor.js?v=1"></script>
+<script src="exam-editor.js?v=2"></script>
 </body>
 </html>

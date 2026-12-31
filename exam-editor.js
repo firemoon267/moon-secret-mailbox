@@ -11,34 +11,51 @@ const client=supabase.createClient(MOON_CONFIG.url,MOON_CONFIG.key,{
  auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true}
 });
 const group=Array.from({length:6},()=>[]);
-let current=null,dirty=false,busy=false,authorized=false,pending=null,signedOut=false;
+let current=null,dirty=false,busy=false,authorized=false,pending=null,signedOut=false,bulkPending=[];
 const labels='ABCD';
 const bilingual=(el,en,ar)=>{el.textContent=en;const small=document.createElement('small');small.lang='ar';small.dir='rtl';small.textContent=ar;el.append(small)};
 const status=(en,ar,error=false)=>{bilingual($('examStatus'),en,ar);$('examStatus').dataset.error=String(error)};
 const node=(tag,root,text='')=>{const el=document.createElement(tag);el.textContent=text;root.append(el);return el};
 const option=(root,value,text)=>{const el=node('option',root,text);el.value=String(value);return el};
 for(const [i,l] of levels.entries()){
- for(const id of ['bankLevel','questionLevel'])option($(id),i,l[0]+' · '+l[1]);
+ for(const id of ['bankLevel','questionLevel','importLevel'])option($(id),i,l[0]+' · '+l[1]);
+}
+// A single box per bilingual value. A line containing --- is an optional
+// explicit language separator when either language contains paragraph breaks.
+function splitPair(text){
+ const t=String(text||'').replace(/\r\n?/g,'\n').trim();
+ const explicit=t.split(/^\s*---[ \t]*$/m);
+ if(explicit.length===2)return explicit.map(v=>v.trim());
+ if(explicit.length>2)return ['', ''];
+ const blank=t.match(/\n[ \t]*\n/);
+ if(blank)return [t.slice(0,blank.index).trim(),t.slice(blank.index+blank[0].length).trim()];
+ const lines=t.split('\n');
+ if(lines.length===2)return lines.map(v=>v.trim());
+ // A single language or ambiguous multiline text is not valid.
+ return [t,''];
+}
+function formatPair(p){
+ const a=Array.isArray(p)?String(p[0]??''):'', b=Array.isArray(p)?String(p[1]??''):'';
+ if(!a&&!b)return '';
+ return a+((/\n[ \t]*\n/.test(a)||/\n[ \t]*\n/.test(b))?'\n---\n':'\n\n')+b;
 }
 function pair(root,key,en,ar,multiline=true){
  const wrap=node('div',root);wrap.className='exam-field-pair';
- for(const [lang,label] of [['en',en+' — English'],['ar',ar+' — العربية']]){
-  const labelEl=node('label',wrap,label);
-  const input=node(multiline?'textarea':'input',labelEl);input.id=key+'_'+lang;input.required=true;
-  if(!multiline)input.type='text';
-  if(lang==='ar'){input.dir='rtl';input.lang='ar'}
- }
+ const labelEl=node('label',wrap);
+ bilingual(labelEl,en,ar);
+ const input=node('textarea',labelEl);input.id=key;input.required=true;
+ input.rows=multiline?4:2;input.className=multiline?'bilingual-long':'bilingual-short';
+ input.dir='auto';input.placeholder='English text\n\nالنص العربي';
 }
 pair($('questionFields'),'question','Question','السؤال');
 for(let i=0;i<4;i++){
  const wrap=node('div',$('optionsFields'));wrap.className='option-pair';
- node('strong',wrap,labels[i]);
  pair(wrap,'option_'+i,'Answer '+labels[i],'الإجابة '+labels[i],false);
 }
 pair($('referenceFields'),'explanation','Explanation','الشرح');
 pair($('referenceFields'),'reference','Book reference','مرجع الكتاب',false);
-function setPair(key,value){for(const [i,lang] of ['en','ar'].entries())$(key+'_'+lang).value=Array.isArray(value)?value[i]??'':''}
-function getPair(key){return ['en','ar'].map(l=>$(key+'_'+l).value.trim())}
+function setPair(key,value){$(key).value=formatPair(value)}
+function getPair(key){return splitPair($(key).value)}
 function bankLevel(){return Number($('bankLevel').value)}
 function canLeave(){return !busy&&(!dirty||confirm('Discard unsaved changes? / تجاهل التغييرات غير المحفوظة؟'))}
 function renderPicker(){
@@ -74,6 +91,8 @@ function setBusy(value){
  for(const el of $('examStudio').querySelectorAll('input,select,textarea,button'))el.disabled=value;
  $('closePreview').disabled=value;
  $('publishQuestion').disabled=value;
+ $('closeBulk').disabled=value;
+ $('publishBulk').disabled=value;
 }
 async function fetchBank(){
  const {data,error}=await client.rpc('moon_admin_exam_export',{p_level:null});
@@ -97,8 +116,7 @@ function values(){
   throw Error('Complete both languages and choose the correct answer.');
  return {level,q,ar,options,answer,explanation,ref};
 }
-function preview(q){
- const root=$('previewQuestion');root.replaceChildren();
+function renderQuestion(root,q){
  const heading=node('h3',root,levels[q.level][0]);
  node('small',heading,levels[q.level][1]).dir='rtl';
  function lines(en,ar,cls=''){
@@ -111,6 +129,9 @@ function preview(q){
  lines('Correct answer: '+labels[q.answer],'الإجابة الصحيحة: '+labels[q.answer]);
  lines('Explanation: '+q.explanation[0],'الشرح: '+q.explanation[1]);
  lines('Source: '+q.ref[0],'المصدر: '+q.ref[1]);
+ }
+function preview(q){
+ const root=$('previewQuestion');root.replaceChildren();renderQuestion(root,q);
  bilingual($('publishQuestion'),current?'Update question':'Publish question',current?'تحديث السؤال':'نشر السؤال');
  $('questionPreview').showModal();
 }
@@ -148,10 +169,168 @@ async function mutate(action,q=null){
   }
  }finally{setBusy(false)}
 }
+
+const importTemplate=`Question: English question
+السؤال بالعربية
+
+A: English choice A
+الخيار أ
+
+B: English choice B
+الخيار ب
+
+C: English choice C
+الخيار ج
+
+D: English choice D
+الخيار د
+
+Correct answer: B
+
+Explanation: English explanation
+الشرح بالعربية
+
+Reference: English book and page
+الكتاب والصفحة بالعربية`;
+$('importTemplate').textContent=importTemplate;
+function importStatus(en,ar,error=false){
+ const el=$('importStatus');el.hidden=false;el.dataset.error=String(error);bilingual(el,en,ar);
+}
+function parseImport(raw,level){
+ const clean=String(raw).replace(/\r\n?/g,'\n').trim();
+ if(!clean)throw Error('Paste a question first.');
+ const blocks=clean.split(/^\s*={3,}[ \t]*$/m).map(x=>x.trim());
+ if(blocks.some(b=>!b))throw Error('Remove empty question blocks.');
+ if(blocks.length>100)throw Error('Import up to 100 questions at a time.');
+ const keys=['question','a','b','c','d','correct answer','explanation','reference'];
+ return blocks.map((block,index)=>{
+  const f={};let active=null;
+  for(const line of block.split('\n')){
+   const m=line.match(/^\s*(?:\*\*)?(question|[abcd]|correct answer|explanation|(?:book )?reference)\s*:\s*(?:\*\*)?\s*(.*)$/i);
+   if(m){
+    active=m[1].toLowerCase().replace(/^book /,'');
+    if(Object.hasOwn(f,active))throw Error('Question '+(index+1)+': repeated '+active+'.');
+    f[active]=m[2];
+   }else if(active){f[active]+='\n'+line;}
+   else if(line.trim())throw Error('Question '+(index+1)+': start with Question:.');
+  }
+  for(const key of keys)if(!Object.hasOwn(f,key))throw Error('Question '+(index+1)+': missing '+key+'.');
+  const pair=key=>{
+   const p=splitPair(f[key]);
+   if(p.some(v=>!v))throw Error('Question '+(index+1)+': '+key+' needs English and Arabic on separate lines.');
+   return p;
+  };
+  const answer=labels.indexOf(f['correct answer'].trim().toUpperCase());
+  if(answer<0||f['correct answer'].trim().length!==1)throw Error('Question '+(index+1)+': correct answer must be A, B, C or D.');
+  const [q,ar]=pair('question');
+  return {level,q,ar,options:['a','b','c','d'].map(pair),answer,explanation:pair('explanation'),ref:pair('reference')};
+ });
+}
+function asImport(q){
+ const fmt=(label,p)=>label+': '+formatPair(p);
+ return [fmt('Question',[q.q,q.ar]),...q.options.map((p,i)=>fmt(labels[i],p)),
+ 'Correct answer: '+labels[q.answer],fmt('Explanation',q.explanation),fmt('Reference',q.ref)].join('\n\n');
+}
+function questionKey(q){
+ return JSON.stringify([q.level,q.q,q.ar,q.options,q.answer,q.explanation,q.ref]);
+}
+function validateNew(questions){
+ const seen=new Set(group.flat().map(questionKey));
+ questions.forEach((q,i)=>{
+  const key=questionKey(q);
+  if(seen.has(key))throw Error('Question '+(i+1)+' duplicates an existing question or another question in this batch.');
+  seen.add(key);
+ });
+}
+function fillForm(q){
+ $('questionLevel').value=String(q.level);
+ setPair('question',[q.q,q.ar]);
+ for(let i=0;i<4;i++)setPair('option_'+i,q.options[i]);
+ $('correctAnswer').value=String(q.answer);
+ setPair('explanation',q.explanation);setPair('reference',q.ref);
+ dirty=true;pending=null;
+}
+$('copyFormat').onclick=async()=>{
+ try{await navigator.clipboard.writeText(importTemplate);importStatus('Format copied.','تم نسخ التنسيق.')}
+ catch{importStatus('Select and copy the format shown above.','حدد التنسيق أعلاه وانسخه.',true)}
+};
+$('quickFill').onclick=()=>{
+ if(!authorized||busy)return;
+ try{
+  const qs=parseImport($('importText').value,current?Number($('questionLevel').value):Number($('importLevel').value));
+  if(qs.length!==1)throw Error('Use Review new questions for a batch.');
+  if((dirty||current)&&!confirm('Replace the current form contents? Nothing is saved until you review and publish. / استبدال محتوى النموذج الحالي؟ لن يتم الحفظ حتى المراجعة والنشر.'))return;
+  fillForm(qs[0]);$('importText').value='';importStatus('Filled the editor. Review before saving.','تم ملء المحرر. راجع قبل الحفظ.');
+  $('questionForm').scrollIntoView({block:'start',behavior:'smooth'});
+ }catch(e){importStatus(e.message,'تحقق من تنسيق السؤال.',true)}
+};
+$('bulkReview').onclick=()=>{
+ if(!authorized||busy)return;
+ try{
+  const qs=parseImport($('importText').value,Number($('importLevel').value));validateNew(qs);
+  bulkPending=qs;
+  bilingual($('bulkSummary'),qs.length+' new question(s) · '+levels[qs[0].level][0],qs.length+' سؤال جديد · '+levels[qs[0].level][1]);
+  const root=$('bulkQuestions');root.replaceChildren();
+  qs.forEach((q,i)=>{
+   const detail=node('details',root);detail.className='bulk-item';detail.open=i===0;
+   const summary=node('summary',detail,(i+1)+'. '+q.q);
+   node('small',summary,q.ar).dir='rtl';
+   renderQuestion(detail,q);
+  });
+  $('bulkProgress').textContent='';
+  bilingual($('publishBulk'),'Publish '+qs.length+' new question(s)','نشر '+qs.length+' سؤال جديد');
+  $('bulkPreview').showModal();
+ }catch(e){importStatus(e.message,'تحقق من الأسئلة قبل الاستيراد.',true)}
+};
+$('closeBulk').onclick=()=>{if(!busy)$('bulkPreview').close()};
+$('bulkPreview').addEventListener('cancel',e=>{if(busy)e.preventDefault()});
+$('publishBulk').onclick=async()=>{
+ if(!authorized||busy||!bulkPending.length)return;
+ const batch=bulkPending.slice();let saved=0, failure=null;
+ setBusy(true);
+ try{
+  for(const q of batch){
+   if(signedOut||!authorized)throw Error('Administrator access required.');
+   bilingual($('bulkProgress'),'Saving '+(saved+1)+' of '+batch.length+'…','جارٍ الحفظ '+(saved+1)+' من '+batch.length+'…');
+   const {error}=await client.rpc('moon_admin_exam_edit',{p_action:'create',p_original:null,p_question:q});
+   if(error)throw error;
+   saved++;
+  }
+ }catch(e){failure=e}
+ try{
+  if(!signedOut){
+   await fetchBank();
+   if(current){const found=group[current.level].find(q=>JSON.stringify(q)===JSON.stringify(current));if(found)current=found;}
+  }
+ }catch(e){
+  if(!signedOut){
+   authorized=false;$('examStudio').hidden=true;
+   status('Confirmed '+saved+' of '+batch.length+' saved. Reload before retrying; the last request may have reached the server.','تم تأكيد حفظ '+saved+' من '+batch.length+' سؤال. أعد تحميل الصفحة قبل المحاولة مجدداً.',true);
+  }
+  failure=failure||e;
+ }
+ if(!signedOut&&authorized){
+  if(failure){
+   // Reconcile against the refreshed bank, including a save whose response was lost.
+   const existing=new Set(group.flat().map(questionKey));
+   const remaining=batch.filter(q=>!existing.has(questionKey(q)));
+   $('importText').value=remaining.map(asImport).join('\n\n===\n\n');
+   importStatus((batch.length-remaining.length)+' of '+batch.length+' found in bank. '+remaining.length+' remain. '+(failure.message||'Import interrupted.')+' Review remaining questions before retrying.','تم العثور على '+(batch.length-remaining.length)+' من '+batch.length+' في البنك. المتبقي '+remaining.length+'. راجع الأسئلة المتبقية قبل المحاولة مجدداً.',true);
+  }else{
+   $('importText').value='';
+   importStatus('Published '+saved+' new question(s).','تم نشر '+saved+' سؤال جديد.');
+  }
+  renderPicker();
+  $('importStatus').scrollIntoView({block:'center',behavior:'smooth'});
+ }
+ if($('bulkPreview').open)$('bulkPreview').close();
+ bulkPending=[];$('bulkQuestions').replaceChildren();setBusy(false);
+};
+
 let previousLevel=bankLevel();
 $('bankLevel').onchange=()=>{
  if(!canLeave()){$('bankLevel').value=String(previousLevel);return}
- previousLevel=bankLevel();$('questionSearch').value='';show();
+ previousLevel=bankLevel();$('importLevel').value=String(previousLevel);$('questionSearch').value='';show();
 };
 $('questionSearch').oninput=renderPicker;
 $('questionPick').onchange=()=>{
@@ -169,11 +348,12 @@ $('closePreview').onclick=()=>{if(!busy)$('questionPreview').close()};
 $('questionPreview').addEventListener('cancel',e=>{if(busy)e.preventDefault()});
 $('publishQuestion').onclick=()=>{if(pending&&!busy)mutate(current?'update':'create',pending).then(()=>{previousLevel=bankLevel()})};
 $('deleteQuestion').onclick=()=>{if(current&&!busy&&confirm('Delete this question from future examinations? Past attempts will remain unchanged. / حذف السؤال من الاختبارات القادمة؟ لن تتغير المحاولات السابقة.'))mutate('delete')};
-window.addEventListener('beforeunload',e=>{if(dirty||busy){e.preventDefault();e.returnValue=''}});
+window.addEventListener('beforeunload',e=>{if(dirty||busy||$('importText').value.trim()){e.preventDefault();e.returnValue=''}});
 client.auth.onAuthStateChange(event=>{
  if(event==='SIGNED_OUT'){
   signedOut=true;authorized=false;current=null;pending=null;dirty=false;for(const list of group)list.length=0;
   $('examStudio').hidden=true;if($('questionPreview').open)$('questionPreview').close();
+  if($('bulkPreview').open)$('bulkPreview').close();bulkPending=[];$('bulkQuestions').replaceChildren();$('importText').value='';
   $('previewQuestion').replaceChildren();$('questionForm').reset();$('questionPick').replaceChildren();
   status('Administrator access required.','يلزم دخول المسؤول.',true);
  }
